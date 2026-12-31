@@ -1029,10 +1029,10 @@ jobs:
 
                   case "${{ matrix.arch }}" in
                       x64)
-                          APP_PATH="dist/executables/mac/IPTVnator.app"
+                          APP_PATH="dist/executables/mac/Vivantia Nova.app"
                           ;;
                       arm64)
-                          APP_PATH="dist/executables/mac-arm64/IPTVnator.app"
+                          APP_PATH="dist/executables/mac-arm64/Vivantia Nova.app"
                           ;;
                       *)
                           echo "::error::Unsupported macOS arch: ${{ matrix.arch }}"
@@ -1133,14 +1133,14 @@ jobs:
               if: matrix.os == 'macos'
               timeout-minutes: 20
               env:
-                  APP_BUNDLE: ${{ github.workspace }}/dist/executables/${{ matrix.arch == 'x64' && 'mac' || 'mac-arm64' }}/IPTVnator.app
+                  APP_BUNDLE: ${{ github.workspace }}/dist/executables/${{ matrix.arch == 'x64' && 'mac' || 'mac-arm64' }}/Vivantia Nova.app
               run: |
                   # PR packages are unsigned, and Apple silicon refuses to start
                   # them. The uploaded dmg and zip were built before this.
                   if [ "${GITHUB_EVENT_NAME}" = pull_request ]; then
                       codesign --force --deep --sign - "${APP_BUNDLE}"
                   fi
-                  IPTVNATOR_E2E_PACKAGED_EXECUTABLE="${APP_BUNDLE}/Contents/MacOS/IPTVnator" \
+                  IPTVNATOR_E2E_PACKAGED_EXECUTABLE="${APP_BUNDLE}/Contents/MacOS/Vivantia Nova" \
                       pnpm nx run electron-backend-e2e:packaged-native-view-smoke \
                       --skip-nx-cache --output-style=static
 
