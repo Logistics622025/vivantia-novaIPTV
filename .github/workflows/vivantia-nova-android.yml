@@ -101,8 +101,17 @@ jobs:
   # (PWA bundle, Media3/FFmpeg, backend tests) instead of duplicating it.
   # Its release job only runs on manual dispatch with create_release, which
   # a workflow_call never sets, so this stays artifacts-only.
+  # contents: write here is required for validation, not for publishing:
+  # build-tv-shell-apk.yml declares contents: write at its top level (its
+  # release job inherits it on a direct dispatch), and GitHub validates a
+  # called workflow's requested permissions — top-level included — against
+  # the caller job's grant, even for jobs whose `if:` would skip them.
+  # Granting only contents: read failed validation before any job ran
+  # (runs 53027447797 and 53032222308). The called build job pins itself
+  # back to contents: read, and its release job stays skipped when called,
+  # so no running job in this workflow uses the write grant.
   tv:
     name: Android TV APK (com.vivantianova.tv)
     uses: ./.github/workflows/build-tv-shell-apk.yml
     permissions:
-      contents: read
+      contents: write

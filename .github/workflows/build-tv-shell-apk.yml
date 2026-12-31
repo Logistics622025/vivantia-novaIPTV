@@ -43,14 +43,17 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # The release job needs contents: write to publish a GitHub release, and it
-# inherits it from here. It must not declare it at the job level: GitHub
-# validates a called workflow's job permissions against the caller's grant
-# even when the job's `if:` would skip it, so a job-level contents: write
-# makes this workflow uncallable from a read-only caller such as
-# vivantia-nova-android.yml (run 53027447797 failed validation that way).
-# The build job pins itself back to contents: read below, and the release
-# job only runs on a direct manual dispatch with create_release ticked —
-# when called, it inherits the caller's read-only token and stays skipped.
+# inherits it from here. Callers via workflow_call must therefore grant
+# contents: write on the calling job: GitHub validates a called workflow's
+# requested permissions — top-level and job-level alike — against the
+# caller job's grant, even for jobs whose `if:` would skip them. A
+# read-only caller failed validation before any job ran, first with a
+# job-level grant on the release job (run 53027447797), then with this
+# top-level grant (run 53032222308). vivantia-nova-android.yml grants
+# contents: write on its tv job for this reason; the build job pins itself
+# back to contents: read below, and the release job only runs on a direct
+# manual dispatch with create_release ticked, so when called it stays
+# skipped and no running job uses the write grant.
 # Do not add jobs without an explicit permissions block: they would inherit
 # contents: write.
 permissions:
@@ -265,8 +268,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # No job-level permissions: inherits contents: write from the top level
-    # on a direct dispatch (see the note there). Declaring it here would
-    # break read-only workflow_call callers.
+    # (see the note there). workflow_call callers must grant contents: write
+    # on the calling job for validation, even though this job stays skipped
+    # when called.
     steps:
       - name: Download the APK
         uses: actions/download-artifact@v7
