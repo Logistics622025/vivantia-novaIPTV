@@ -42,10 +42,19 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# The build job only reads the repository; the release job raises itself to
-# contents: write at the job level.
+# The release job needs contents: write to publish a GitHub release, and it
+# inherits it from here. It must not declare it at the job level: GitHub
+# validates a called workflow's job permissions against the caller's grant
+# even when the job's `if:` would skip it, so a job-level contents: write
+# makes this workflow uncallable from a read-only caller such as
+# vivantia-nova-android.yml (run 53027447797 failed validation that way).
+# The build job pins itself back to contents: read below, and the release
+# job only runs on a direct manual dispatch with create_release ticked —
+# when called, it inherits the caller's read-only token and stays skipped.
+# Do not add jobs without an explicit permissions block: they would inherit
+# contents: write.
 permissions:
-  contents: read
+  contents: write
 
 env:
   SHELL_DIR: tv-shell
@@ -54,6 +63,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    permissions:
+      contents: read
     outputs:
       apk_name: ${{ steps.apk.outputs.name }}
       apk_version: ${{ steps.apk.outputs.version }}
@@ -253,8 +264,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: write
+    # No job-level permissions: inherits contents: write from the top level
+    # on a direct dispatch (see the note there). Declaring it here would
+    # break read-only workflow_call callers.
     steps:
       - name: Download the APK
         uses: actions/download-artifact@v7
