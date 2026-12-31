@@ -544,16 +544,16 @@ test('Linux CI verifies every package family and exercises intended environments
     assert.match(buildWorkflow, /archlinux:latest/);
     assert.match(
         buildWorkflow,
-        /snap run iptvnator --embedded-mpv-runtime-probe/
+        /snap run vivantia-nova --embedded-mpv-runtime-probe/
     );
-    assert.doesNotMatch(buildWorkflow, /snap run --shell iptvnator/);
+    assert.doesNotMatch(buildWorkflow, /snap run --shell vivantia-nova/);
     assert.match(
         buildWorkflow,
-        /flatpak run --command=sh com\.fourgray\.iptvnator/
+        /flatpak run --command=sh com\.vivantianova\.app/
     );
     assert.match(
         flatpakVerificationStep,
-        /flatpak run\s+\\\s+--env=LIBGL_ALWAYS_SOFTWARE=1\s+\\\s+--env=ELECTRON_ENABLE_LOGGING=1\s+\\\s+com\.fourgray\.iptvnator\s+\\\s+--embedded-mpv-runtime-probe/
+        /flatpak run\s+\\\s+--env=LIBGL_ALWAYS_SOFTWARE=1\s+\\\s+--env=ELECTRON_ENABLE_LOGGING=1\s+\\\s+com\.vivantianova\.app\s+\\\s+--embedded-mpv-runtime-probe/
     );
     assert.doesNotMatch(
         flatpakVerificationStep,
@@ -586,12 +586,12 @@ test('Flatpak application runtime probe runs under an isolated D-Bus session', (
 
     assert.match(
         flatpakVerificationStep,
-        /xvfb-run -a dbus-run-session -- timeout --verbose -k 10 300 flatpak run\s+\\\s+--env=LIBGL_ALWAYS_SOFTWARE=1\s+\\\s+--env=ELECTRON_ENABLE_LOGGING=1\s+\\\s+com\.fourgray\.iptvnator\s+\\\s+--embedded-mpv-runtime-probe/
+        /xvfb-run -a dbus-run-session -- timeout --verbose -k 10 300 flatpak run\s+\\\s+--env=LIBGL_ALWAYS_SOFTWARE=1\s+\\\s+--env=ELECTRON_ENABLE_LOGGING=1\s+\\\s+com\.vivantianova\.app\s+\\\s+--embedded-mpv-runtime-probe/
     );
     assert.match(installStep, /^\s+dbus-daemon\s+\\$/m);
     assert.match(
         flatpakVerificationStep,
-        /xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1\s+\\\s+flatpak run --command=sh com\.fourgray\.iptvnator/
+        /xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1\s+\\\s+flatpak run --command=sh com\.vivantianova\.app/
     );
 });
 
@@ -602,7 +602,7 @@ test('Flatpak CI verifies the direct Zypak ELF and preserves probe status', () =
 
     assert.match(
         flatpakVerificationStep,
-        /LAUNCHER_PATH="\$\(readlink -f \/app\/bin\/iptvnator\)"/
+        /LAUNCHER_PATH="\$\(readlink -f \/app\/bin\/vivantia-nova\)"/
     );
     assert.match(
         flatpakVerificationStep,
@@ -622,7 +622,7 @@ test('Flatpak CI verifies the direct Zypak ELF and preserves probe status', () =
     );
     assert.doesNotMatch(
         flatpakVerificationStep,
-        /grep -q .*exec "\$SCRIPT_DIR\/iptvnator\.bin"/
+        /grep -q .*exec "\$SCRIPT_DIR\/vivantia-nova\.bin"/
     );
 
     assert.match(
@@ -649,7 +649,7 @@ test('packaged runtime probes are time-boxed and report a hung app distinctly', 
         'Verify Flatpak payload, launcher, and sandboxed runtime'
     );
     const probeInvocation =
-        /timeout --verbose -k 10 300 \\\s+snap run iptvnator --embedded-mpv-runtime-probe 2>&1/g;
+        /timeout --verbose -k 10 300 \\\s+snap run vivantia-nova --embedded-mpv-runtime-probe 2>&1/g;
     const timeoutFailure =
         /if probe_timed_out "\$\{(\w+)\}" "\$\{\w+\}"; then\s+echo "::error::[^"]*did not exit within 300 seconds[^"]*"\s+exit 1\s+fi/g;
     // 124 is SIGTERM; 137 counts only when timeout announced its own KILL.
@@ -660,7 +660,7 @@ test('packaged runtime probes are time-boxed and report a hung app distinctly', 
     // blocked uncaught-exception dialog cannot hold the job until its
     // 120-minute limit and the output still reaches the log.
     assert.equal(
-        snapStep.match(/snap run iptvnator --embedded-mpv-runtime-probe/g)
+        snapStep.match(/snap run vivantia-nova --embedded-mpv-runtime-probe/g)
             .length,
         2
     );
@@ -924,31 +924,31 @@ test('Snap verifier preserves fail-closed status while exposing captured diagnos
     );
     assert.match(
         snapStep,
-        /sudo snap connect iptvnator:graphics-core22 mesa-core22:graphics-core22/
+        /sudo snap connect vivantia-nova:graphics-core22 mesa-core22:graphics-core22/
     );
     assert.match(
         snapStep,
-        /sudo snap connect iptvnator:gnome-3-28-1804 gnome-3-28-1804:gnome-3-28-1804/
+        /sudo snap connect vivantia-nova:gnome-3-28-1804 gnome-3-28-1804:gnome-3-28-1804/
     );
     assert.match(
         snapStep,
-        /\$2 == "iptvnator:graphics-core22" && \$3 == "mesa-core22:graphics-core22"/
+        /\$2 == "vivantia-nova:graphics-core22" && \$3 == "mesa-core22:graphics-core22"/
     );
     assert.match(
         snapStep,
-        /\$2 == "iptvnator:gnome-3-28-1804" && \$3 == "gnome-3-28-1804:gnome-3-28-1804"/
+        /\$2 == "vivantia-nova:gnome-3-28-1804" && \$3 == "gnome-3-28-1804:gnome-3-28-1804"/
     );
     assert.match(
         snapStep,
-        /\$1 == "shared-memory" && \$2 == "iptvnator:shared-memory" && \$3 == ":shared-memory"/
+        /\$1 == "shared-memory" && \$2 == "vivantia-nova:shared-memory" && \$3 == ":shared-memory"/
     );
     assert.match(
         snapStep,
-        /sudo snap disconnect iptvnator:graphics-core22 mesa-core22:graphics-core22/
+        /sudo snap disconnect vivantia-nova:graphics-core22 mesa-core22:graphics-core22/
     );
     assert.match(
         snapStep,
-        /\$2 == "iptvnator:graphics-core22" && \$3 == "-" \{ found=1 \} END \{ exit !found \}/
+        /\$2 == "vivantia-nova:graphics-core22" && \$3 == "-" \{ found=1 \} END \{ exit !found \}/
     );
     assert.match(snapStep, /disconnected_probe="\$\(/);
     assert.match(snapStep, /disconnected_status=\$\?/);
@@ -959,13 +959,13 @@ test('Snap verifier preserves fail-closed status while exposing captured diagnos
         )
     );
     const firstGraphicsConnect = snapStep.indexOf(
-        'sudo snap connect iptvnator:graphics-core22'
+        'sudo snap connect vivantia-nova:graphics-core22'
     );
     const graphicsDisconnect = snapStep.indexOf(
-        'sudo snap disconnect iptvnator:graphics-core22'
+        'sudo snap disconnect vivantia-nova:graphics-core22'
     );
     const secondGraphicsConnect = snapStep.indexOf(
-        'sudo snap connect iptvnator:graphics-core22',
+        'sudo snap connect vivantia-nova:graphics-core22',
         firstGraphicsConnect + 1
     );
     assert.ok(firstGraphicsConnect < graphicsDisconnect);
@@ -975,19 +975,19 @@ test('Snap verifier preserves fail-closed status while exposing captured diagnos
             secondGraphicsConnect
     );
     const firstRuntimeProbe = snapStep.indexOf(
-        'snap run iptvnator --embedded-mpv-runtime-probe'
+        'snap run vivantia-nova --embedded-mpv-runtime-probe'
     );
     const successfulRuntimeProbe = snapStep.lastIndexOf(
-        'snap run iptvnator --embedded-mpv-runtime-probe'
+        'snap run vivantia-nova --embedded-mpv-runtime-probe'
     );
     const graphicsConnectionAssertion = snapStep.indexOf(
-        '$2 == "iptvnator:graphics-core22" && $3 == "mesa-core22:graphics-core22"'
+        '$2 == "vivantia-nova:graphics-core22" && $3 == "mesa-core22:graphics-core22"'
     );
     const gnomeConnectionAssertion = snapStep.indexOf(
-        '$2 == "iptvnator:gnome-3-28-1804" && $3 == "gnome-3-28-1804:gnome-3-28-1804"'
+        '$2 == "vivantia-nova:gnome-3-28-1804" && $3 == "gnome-3-28-1804:gnome-3-28-1804"'
     );
     const sharedMemoryConnectionAssertion = snapStep.indexOf(
-        '$1 == "shared-memory" && $2 == "iptvnator:shared-memory" && $3 == ":shared-memory"'
+        '$1 == "shared-memory" && $2 == "vivantia-nova:shared-memory" && $3 == ":shared-memory"'
     );
     assert.ok(firstRuntimeProbe < secondGraphicsConnect);
     assert.ok(firstRuntimeProbe < successfulRuntimeProbe);
@@ -996,7 +996,7 @@ test('Snap verifier preserves fail-closed status while exposing captured diagnos
     assert.ok(graphicsConnectionAssertion < gnomeConnectionAssertion);
     assert.ok(gnomeConnectionAssertion < sharedMemoryConnectionAssertion);
     assert.ok(sharedMemoryConnectionAssertion < successfulRuntimeProbe);
-    assert.match(snapStep, /snap run iptvnator --embedded-mpv-runtime-probe/);
+    assert.match(snapStep, /snap run vivantia-nova --embedded-mpv-runtime-probe/);
     for (const traceSelector of [
         'IPTVNATOR_TRACE_PLAYER=1',
         'EGL_LOG_LEVEL=debug',
@@ -1065,7 +1065,7 @@ test('dedicated packaged x64 smoke cannot silently skip', () => {
     );
     assert.match(
         packagedSmoke,
-        /IPTVNATOR_E2E_PACKAGED_EXECUTABLE: \$\{\{ github\.workspace \}\}\/dist\/executables\/linux-unpacked\/iptvnator/
+        /IPTVNATOR_E2E_PACKAGED_EXECUTABLE: \$\{\{ github\.workspace \}\}\/dist\/executables\/linux-unpacked\/vivantia-nova/
     );
     assert.match(
         packagedSmoke,
@@ -1088,11 +1088,11 @@ test('macOS builds play a clip with the packaged native-view runtime', () => {
     assert.match(smoke, /if: matrix\.os == 'macos'\n/);
     assert.match(
         smoke,
-        /executables\/\$\{\{ matrix\.arch == 'x64' && 'mac' \|\| 'mac-arm64' \}\}\/IPTVnator\.app/
+        /executables\/\$\{\{ matrix\.arch == 'x64' && 'mac' \|\| 'mac-arm64' \}\}\/Vivantia Nova\.app/
     );
     assert.match(
         smoke,
-        /IPTVNATOR_E2E_PACKAGED_EXECUTABLE="\$\{APP_BUNDLE\}\/Contents\/MacOS\/IPTVnator"/
+        /IPTVNATOR_E2E_PACKAGED_EXECUTABLE="\$\{APP_BUNDLE\}\/Contents\/MacOS\/Vivantia Nova"/
     );
     // Only PR packages are unsigned: never replace a release signature.
     assert.match(

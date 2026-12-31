@@ -1152,7 +1152,7 @@ function inspectSnapPayload(
         }
         const payloadPath = canonicalPayloads[0];
         const resourcesDirectory = path.join(extractionRoot, 'resources');
-        const electronPath = path.join(extractionRoot, 'iptvnator.bin');
+        const electronPath = path.join(extractionRoot, 'vivantia-nova.bin');
         const electronStat = fs.lstatSync(electronPath);
         if (
             !electronStat.isFile() ||
