@@ -3,40 +3,40 @@
  * Type: nothing below 22px; Atkinson Hyperlegible Next for text, Archivo for
  * content and channel titles. Both are bundled, so every TV renders the same.
  * Spacing: 8px base, 64×48 safe area, one left content edge.
- * Colour: the main app's graphite with its selection blue for brand and
- * progress; focus is a light plate (see focus.css).
+ * Colour: Vivantia Nova deep ink with gold for brand, progress and
+ * the focus plate (see focus.css).
  */
 :root {
     /* Colour */
-    --tv-bg: #0b1018;
+    --tv-bg: #05070d;
     /* The same colour as channels, for scrims: rgba(var(--tv-bg-rgb), a). */
-    --tv-bg-rgb: 11, 16, 24;
-    --tv-surface: #141a26;
-    --tv-control: #1e2533;
-    --tv-control-hover: #283142;
-    --tv-raised: #212c45;
-    --tv-field-line: #3e4657;
-    --tv-text: #f2f5fa;
-    --tv-muted: #a9b4c8;
-    --tv-accent: #78adff;
-    --tv-on-accent: #0b1018;
-    --tv-live: #e5484d;
-    --tv-line: #262e3d;
-    --tv-scroll-thumb: #55617a;
-    --tv-selected: #303b52;
-    --tv-focus-bg: #f2f5fa;
-    --tv-focus-rgb: 242, 245, 250;
-    --tv-on-focus: #0b1018;
-    --tv-on-focus-muted: #3d4658;
+    --tv-bg-rgb: 5, 7, 13;
+    --tv-surface: #0e1424;
+    --tv-control: #141b30;
+    --tv-control-hover: #1e2947;
+    --tv-raised: #1e2947;
+    --tv-field-line: #2a375c;
+    --tv-text: #f7f3e8;
+    --tv-muted: #c9c2b0;
+    --tv-accent: #ebbb66;
+    --tv-on-accent: #1a1204;
+    --tv-live: #ff4d5e;
+    --tv-line: #1e2947;
+    --tv-scroll-thumb: #a9782e;
+    --tv-selected: #2a375c;
+    --tv-focus-bg: #ffdf92;
+    --tv-focus-rgb: 255, 223, 146;
+    --tv-on-focus: #1a1204;
+    --tv-on-focus-muted: #5c4510;
 
     /* Type families */
     /* Bundled (Latin); other scripts fall back to the TV's system sans. */
     --tv-font-sans:
-        'Atkinson Hyperlegible Next Variable', 'IPTVnator TV Symbols',
-        'IPTVnator TV Pictographs', 'IPTVnator TV Math', sans-serif;
+        'Atkinson Hyperlegible Next Variable', 'Vivantia Nova TV Symbols',
+        'Vivantia Nova TV Pictographs', 'Vivantia Nova TV Math', sans-serif;
     --tv-font-display:
-        'Archivo Variable', 'IPTVnator TV Symbols', 'IPTVnator TV Pictographs',
-        'IPTVnator TV Math', sans-serif;
+        'Archivo Variable', 'Vivantia Nova TV Symbols', 'Vivantia Nova TV Pictographs',
+        'Vivantia Nova TV Math', sans-serif;
 
     /* Type scale */
     --tv-type-display: 88px;

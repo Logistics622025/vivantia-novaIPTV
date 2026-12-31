@@ -437,7 +437,7 @@ describe('ElectronService', () => {
     it('forwards URL import User-Agent alongside trust options and dispatches the persisted value', async () => {
         const playlist = {
             _id: 'ua-playlist',
-            userAgent: 'IPTVnator-Test/1.0',
+            userAgent: 'Vivantia Nova-Test/1.0',
         };
         electronBridge.fetchPlaylistByUrl.mockResolvedValue(playlist);
         service.sendIpcEvent(PLAYLIST_PARSE_BY_URL, {

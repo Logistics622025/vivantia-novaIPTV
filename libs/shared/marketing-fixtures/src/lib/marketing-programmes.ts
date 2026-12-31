@@ -11,7 +11,7 @@ export function marketingProgramme(title: string, station: string) {
     return {
         description:
             item?.description ??
-            `${title} on ${station}, part of the fictional IPTVnator demo schedule.`,
+            `${title} on ${station}, part of the fictional Vivantia Nova demo schedule.`,
         poster: item ? `/assets/marketing/poster/${item.slug}.webp` : undefined,
     };
 }

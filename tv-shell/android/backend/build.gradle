@@ -1,4 +1,4 @@
-// Pure-Java library: the embedded IPTVnator web-backend port and the site
+// Pure-Java library: the embedded Vivantia Nova web-backend port and the site
 // server logic. No Android dependencies, so it is unit-tested on the JVM.
 plugins {
     id 'java-library'

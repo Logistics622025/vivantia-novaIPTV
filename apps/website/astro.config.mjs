@@ -13,8 +13,8 @@ const { version } = JSON.parse(
 // @astrojs/tailwind integration only supports Astro <= 5.
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://4gray.github.io',
-  base: '/iptvnator',
+  site: 'https://logistics622025.github.io',
+  base: '/vivantia-novaIPTV',
   outDir: '../../dist/apps/website',
   integrations: [sitemap(), mdx()],
   vite: {

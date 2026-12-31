@@ -24,7 +24,7 @@ test(
             path.join(os.tmpdir(), 'stapler-validation-')
         );
         t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-        fs.mkdirSync(path.join(root, 'dist/executables/mac/IPTVnator.app'), {
+        fs.mkdirSync(path.join(root, 'dist/executables/mac/Vivantia Nova.app'), {
             recursive: true,
         });
         const step = buildWorkflowConfig.jobs[
@@ -36,7 +36,7 @@ test(
         sleep() { echo "wait $1"; }
         xattr() { :; }
         xcrun() {
-            test "$*" = 'stapler validate dist/executables/mac/IPTVnator.app' || return 99
+            test "$*" = 'stapler validate dist/executables/mac/Vivantia Nova.app' || return 99
             echo attempt >> attempts
             if [ "$(wc -l < attempts)" -eq 1 ]; then
                 echo "$STAPLER_ERROR" >&2

@@ -1,7 +1,7 @@
 # TV companion backend
 
 This optional development deployment adds the matching TV API and phone setup
-alongside an existing self-hosted IPTVnator. It never mounts the existing database.
+alongside an existing self-hosted Vivantia Nova. It never mounts the existing database.
 `/api` serves the new TV backend; `/library/v1` forwards only GET/PUT/OPTIONS to the
 existing library API. Its server token passes through unchanged. CORS allows the
 packaged Stable and Nightly TV origins, `null` for webOS file origins and the configured web origin.
@@ -53,5 +53,5 @@ URL, once the existing service is deliberately upgraded.
 
 Rollback: disconnect the server library on TV (downloaded sources stay local),
 restore the previous backend URL, then run `docker compose down` in this companion
-project. Do not run it in the existing IPTVnator project. The original PWA and data
+project. Do not run it in the existing Vivantia Nova project. The original PWA and data
 volume remain independent.

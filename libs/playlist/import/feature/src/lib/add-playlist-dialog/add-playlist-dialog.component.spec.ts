@@ -106,7 +106,7 @@ describe('AddPlaylistDialogComponent', () => {
                 enable: jest.fn(),
                 getRawValue: () => ({
                     playlistName: '  My Playlist  ',
-                    userAgent: '  IPTVnator-Test/1.0  ',
+                    userAgent: '  Vivantia Nova-Test/1.0  ',
                     playlistUrl: ' https://example.com/list.m3u ',
                 }),
             },
@@ -116,7 +116,7 @@ describe('AddPlaylistDialogComponent', () => {
 
         expect(dataService.fetchPlaylistDefinition).toHaveBeenCalledWith(
             'https://example.com/list.m3u',
-            'IPTVnator-Test/1.0',
+            'Vivantia Nova-Test/1.0',
             { signal: expect.any(AbortSignal) }
         );
         expect(store.dispatch).toHaveBeenCalledWith(

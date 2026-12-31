@@ -81,7 +81,7 @@ describe('EmbeddedMpvFrameCopyAdapter Linux loader environment', () => {
     });
 
     it('skips the incompatible Freedesktop OpenSSL config for Flatpak playback', () => {
-        const environment = { FLATPAK_ID: 'com.fourgray.iptvnator' };
+        const environment = { FLATPAK_ID: 'com.vivantianova.app' };
         ({ adapter } = createFrameCopyAdapter('/app/iptvnator/native/helper', {
             runtimeMode: 'bundled',
             environment,

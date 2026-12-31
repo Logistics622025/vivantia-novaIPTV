@@ -32,7 +32,7 @@ export interface ServerDatabase {
 }
 
 /**
- * Opens the shared IPTVnator database (full schema and migrations, the
+ * Opens the shared Vivantia Nova database (full schema and migrations, the
  * same as the desktop app) and adds the server-only tables. The path comes
  * from `IPTVNATOR_DATA_DIR`.
  */

@@ -137,7 +137,7 @@ describe('StreamResolverService', () => {
                             },
                             http: {
                                 referrer: 'https://ref.example.com',
-                                'user-agent': 'IPTVnator',
+                                'user-agent': 'Vivantia Nova',
                                 origin: 'https://origin.example.com',
                             },
                             radio: 'false',
@@ -179,7 +179,7 @@ describe('StreamResolverService', () => {
             }),
             playback: expect.objectContaining({
                 streamUrl: 'https://example.com/live.m3u8',
-                userAgent: 'IPTVnator',
+                userAgent: 'Vivantia Nova',
                 referer: 'https://ref.example.com',
                 origin: 'https://origin.example.com',
             }),
@@ -211,7 +211,7 @@ describe('StreamResolverService', () => {
                             },
                             http: {
                                 referrer: 'https://ref.example.com',
-                                'user-agent': 'IPTVnator',
+                                'user-agent': 'Vivantia Nova',
                                 origin: 'https://origin.example.com',
                             },
                             radio: 'false',
@@ -680,7 +680,7 @@ describe('StreamResolverService', () => {
                 portalUrl: 'https://stalker.example.com/portal.php',
                 macAddress: '00:11:22:33:44:55',
                 isFullStalkerPortal: false,
-                userAgent: 'IPTVnator',
+                userAgent: 'Vivantia Nova',
                 referrer: 'https://ref.example.com',
                 origin: 'https://origin.example.com',
             } satisfies Partial<Playlist>)

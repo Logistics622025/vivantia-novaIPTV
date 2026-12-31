@@ -109,7 +109,7 @@ test('the signed package is named by application ID and version, without spaces'
     const { root } = fixture(t);
     assert.equal(
         tizenPackageName(stageTizenPackage(root)),
-        'IPTVnatorT.TV_0.1.25.wgt'
+        'VivantiaNV.TV_0.1.25.wgt'
     );
 });
 
@@ -205,7 +205,7 @@ for (const [name, change] of [
 test('separate webOS native state package cannot replace the ordinary Tizen input', (t) => {
     const { root, build } = fixture(t);
     const app = JSON.parse(readFileSync(join(build, 'appinfo.json'), 'utf8'));
-    app.id = 'com.iptvnator.tv.serverclient';
+    app.id = 'com.vivantianova.tv.serverclient';
     writeFileSync(join(build, 'appinfo.json'), JSON.stringify(app));
     assert.throws(() => stageTizenPackage(root), /requires webOS/);
 });

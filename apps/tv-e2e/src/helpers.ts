@@ -130,7 +130,7 @@ export async function addSource(
         .getByRole('button', { name: type.toUpperCase(), exact: true })
         .click();
     await fillTvField(
-        page.getByLabel('IPTVnator backend URL'),
+        page.getByLabel('Vivantia Nova backend URL'),
         options.backend ?? backend
     );
     await fillTvField(

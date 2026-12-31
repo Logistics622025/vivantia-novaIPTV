@@ -2,7 +2,7 @@
 /**
  * Generates the M3U parser fixtures used by the Android JVM unit tests:
  * every input is run through the real iptv-playlist-parser fork (the one
- * IPTVnator bundles) and the JSON result becomes the expected output of the
+ * Vivantia Nova bundles) and the JSON result becomes the expected output of the
  * Java port.
  *
  *   node tools/gen-parser-fixtures.mjs --parser ../iptv-playlist-parser
@@ -27,7 +27,7 @@ function findParserDir() {
         join(__dirname, '..', '..', 'iptv-playlist-parser'),
     ].filter(Boolean);
     for (const candidate of candidates) if (existsSync(join(candidate, 'src', 'index.js'))) return resolve(candidate);
-    throw new Error('iptv-playlist-parser not found; pass --parser <dir> (pnpm install in the IPTVnator repo, or git clone https://github.com/4gray/iptv-playlist-parser)');
+    throw new Error('iptv-playlist-parser not found; pass --parser <dir> (pnpm install in the Vivantia Nova repo, or git clone https://github.com/4gray/iptv-playlist-parser)');
 }
 const PARSER_DIR = findParserDir();
 const OUT = resolve(opt('--out', join(__dirname, '..', 'android', 'backend', 'src', 'test', 'resources', 'm3u-fixtures')));
@@ -40,7 +40,7 @@ const inputDir = join(PARSER_DIR, 'tests', '__data__', 'input');
 for (const file of readdirSync(inputDir).sort()) {
     if (file.endsWith('.m3u')) inputs['repo_' + file.replace(/\.m3u$/, '')] = readFileSync(join(inputDir, file), 'utf8');
 }
-// 2. the edge cases from tests/edge-cases.test.js, plus IPTVnator's contract spec
+// 2. the edge cases from tests/edge-cases.test.js, plus Vivantia Nova's contract spec
 const bigJwt = 'e'.repeat(2100);
 Object.assign(inputs, {
     edge_no_comma: "#EXTM3U\n#EXTINF:-1 tvg-id=\"Synthetic2\"\nhttp://synthetic.example/Synthetic1.ts",

@@ -1,4 +1,4 @@
-# IPTVnator for Android TV and Fire TV
+# Vivantia Nova for Android TV and Fire TV
 
 The APK runs the Angular PWA from `apps/web` in an Android WebView. Its embedded
 Java backend serves the PWA and provider APIs over loopback, so the installed app

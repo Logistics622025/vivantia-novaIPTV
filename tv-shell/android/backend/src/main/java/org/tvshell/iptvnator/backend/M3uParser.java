@@ -7,7 +7,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Java port of the iptv-playlist-parser fork IPTVnator bundles
+ * Java port of the iptv-playlist-parser fork Vivantia Nova bundles
  * (github:4gray/iptv-playlist-parser, tag v0.15.2-iptvnator.2). The output is
  * the same JSON structure, field for field, so the PWA receives from the
  * shell exactly what the self-hosted web backend would send.

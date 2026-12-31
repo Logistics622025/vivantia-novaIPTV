@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copies a built IPTVnator PWA (dist/apps/web of `pnpm nx build web --configuration=pwa`)
+# Copies a built Vivantia Nova PWA (dist/apps/web of `pnpm nx build web --configuration=pwa`)
 # into the Android project's assets so the APK ships it.
 #   tv-shell/scripts/bundle-pwa.sh /path/to/iptvnator/dist/apps/web
 set -euo pipefail

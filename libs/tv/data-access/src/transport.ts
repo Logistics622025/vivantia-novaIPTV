@@ -12,7 +12,7 @@ import {
     ProviderRequestError,
     ProviderRoute,
 } from './gateway';
-/** Provider routes of an IPTVnator backend: a home server or a device service. */
+/** Provider routes of a Vivantia Nova backend: a home server or a device service. */
 export class ProviderTransport implements ProviderGateway {
     private targets = new Map<string, string>();
     constructor(

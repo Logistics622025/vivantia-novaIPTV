@@ -85,7 +85,7 @@ export function phoneClient() {
             configured = true;
             settings = response.purpose === 'settings';
             const title = settings ? 'Change TV settings' : 'Add a TV source';
-            document.title = `${title} · IPTVnator TV`;
+            document.title = `${title} · Vivantia Nova TV`;
             document.querySelector('h1')!.textContent = title;
             if (settings && response.defaults) {
                 settingsForm(form, response.defaults);

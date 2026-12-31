@@ -1,15 +1,14 @@
 {
-    "name": "iptvnator",
+    "name": "vivantia-nova",
     "version": "0.26.0",
     "engines": {
         "node": "^22.23.4 || ^24.22.1"
     },
     "license": "MIT",
-    "description": "IPTV player application.",
-    "homepage": "https://github.com/4gray/iptvnator",
+    "description": "Vivantia Nova — cinema-grade IPTV player for M3U, Xtream Codes and Stalker portals.",
+    "homepage": "https://github.com/Logistics622025/vivantia-novaIPTV",
     "author": {
-        "name": "4gray",
-        "email": "fourgray@proton.me"
+        "name": "Vivantia Nova"
     },
     "keywords": [
         "angular",

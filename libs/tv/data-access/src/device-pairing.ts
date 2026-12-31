@@ -127,7 +127,7 @@ export async function startDevicePairing(
     const reply = await pairingPost(
         backend,
         'start',
-        { name: 'IPTVnator TV' },
+        { name: 'Vivantia Nova TV' },
         instanceId,
         signal
     );

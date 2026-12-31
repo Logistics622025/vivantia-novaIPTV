@@ -190,7 +190,7 @@ const MPV_FORCE_WINDOW_ARGUMENT = '--force-window=yes';
 /**
  * mpv only creates its window once it has video, so an audio-only radio
  * stream plays with no window to control it unless the window is forced. A
- * user argument decides the question itself: IPTVnator must not append its
+ * user argument decides the question itself: Vivantia Nova must not append its
  * own value after one, because mpv keeps the last occurrence.
  */
 function mpvArgumentsSetForceWindow(

@@ -179,7 +179,7 @@ https://stream.example/news.m3u8`);
         );
     });
 
-    it.each(['  IPTVnator-Test/1.0  ', '', '   '])(
+    it.each(['  Vivantia Nova-Test/1.0  ', '', '   '])(
         'forwards and persists the optional playlist User-Agent: %s',
         async (userAgent) => {
             const httpClient = new StubHttpClient();

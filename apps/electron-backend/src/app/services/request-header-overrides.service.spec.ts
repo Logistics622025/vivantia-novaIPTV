@@ -396,7 +396,7 @@ describe('request header overrides', () => {
             'https://www.youtube-nocookie.com/embed/abc123'
         );
 
-        expect(headers['Referer']).toBe('https://4gray.github.io/iptvnator/');
+        expect(headers['Referer']).toBe('https://github.com/Logistics622025/vivantia-novaIPTV');
     });
 
     it('keeps an existing Referer on YouTube embed requests', async () => {

@@ -35,7 +35,7 @@ import {
     prepareContentTitleFts,
 } from './content-title-fts';
 /**
- * Database connection and initialization for IPTVnator
+ * Database connection and initialization for Vivantia Nova
  * Uses Drizzle ORM with better-sqlite3
  * Stores database file under ~/.iptvnator/databases/ by default.
  * E2E tests can override the root with IPTVNATOR_E2E_DATA_DIR.
@@ -107,14 +107,14 @@ function isSqlTraceEnabled(): boolean {
 
 function traceSql(scope: string, message: string, payload?: unknown): void {
     if (payload === undefined) {
-        // eslint-disable-next-line no-console -- opt-in trace sink: E2E and CDP tooling parse the bare `[IPTVnator Trace]` line; the payload is redacted below
-        console.log(`[IPTVnator Trace][${scope}] ${message}`);
+        // eslint-disable-next-line no-console -- opt-in trace sink: E2E and CDP tooling parse the bare `[Vivantia Nova Trace]` line; the payload is redacted below
+        console.log(`[Vivantia Nova Trace][${scope}] ${message}`);
         return;
     }
 
     // eslint-disable-next-line no-console -- opt-in trace sink, see above
     console.log(
-        `[IPTVnator Trace][${scope}] ${message} ${JSON.stringify(
+        `[Vivantia Nova Trace][${scope}] ${message} ${JSON.stringify(
             redactSensitiveData(payload)
         )}`
     );

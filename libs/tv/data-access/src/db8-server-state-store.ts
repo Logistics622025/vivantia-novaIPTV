@@ -147,7 +147,7 @@ export function nativeFreshStateStore(expectedOwner: string) {
     if (
         !hasLunaBus() ||
         typeof window === 'undefined' ||
-        expectedOwner !== 'com.iptvnator.tv.serverclient'
+        expectedOwner !== 'com.vivantianova.tv.serverclient'
     )
         return undefined;
     const runtime = window as unknown as {

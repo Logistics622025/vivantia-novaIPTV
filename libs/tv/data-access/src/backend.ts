@@ -5,7 +5,7 @@ export interface BackendInfo {
     pairing: boolean;
     auth: 'none' | 'token';
 }
-const INCOMPATIBLE = 'This address is not a compatible IPTVnator backend.';
+const INCOMPATIBLE = 'This address is not a compatible Vivantia Nova backend.';
 export function backendUrl(value: string) {
     let url: URL;
     try {

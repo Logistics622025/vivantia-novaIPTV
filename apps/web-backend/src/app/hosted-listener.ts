@@ -17,8 +17,8 @@ import { isWebOsHostedRequest } from './hosted-tv-oauth-request';
 // webOS app IDs from the stable and nightly package manifests. The packaged
 // app needs API CORS, not access to browser pages or owner-only endpoints.
 const packagedTvOrigins = new Set([
-    'file://com.iptvnator.tv.prototype-webos',
-    'file://com.iptvnator.tv.nightly-webos',
+    'file://com.vivantianova.tv-webos',
+    'file://com.vivantianova.tv.nightly-webos',
 ]);
 
 function allowedOrigin(request: IncomingMessage, expected: string) {

@@ -486,7 +486,7 @@ test('lets a paired phone approve a TV and revokes access per device', async ({
             await device.goto(invite.href);
             const deepLink = new URL(
                 (await device
-                    .getByRole('link', { name: 'Open IPTVnator' })
+                    .getByRole('link', { name: 'Open Vivantia Nova' })
                     .getAttribute('href'))!
             );
             expect(deepLink.protocol).toBe('iptvnator:');
@@ -755,7 +755,7 @@ test('approves and revokes a TV over native HTTPS', async ({ browser }) => {
         expect(excluded('/workspace/dashboard')).toBe(false);
         const state = 'q'.repeat(43);
         const pairingLink = httpsOrigin + '/approve-tv#' + state;
-        const openApp = approval.getByRole('link', { name: 'Open IPTVnator' });
+        const openApp = approval.getByRole('link', { name: 'Open Vivantia Nova' });
         for (const link of [
             pairingLink,
             httpsOrigin +

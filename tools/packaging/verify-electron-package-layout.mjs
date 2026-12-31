@@ -50,7 +50,7 @@ const flatpakMetainfoPath = path.join(
     workspaceRoot,
     'dist',
     'packaging',
-    'com.fourgray.iptvnator.metainfo.xml'
+    'com.vivantianova.app.metainfo.xml'
 );
 const packageMetadata = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
 const electronBuilderConfig = JSON.parse(
@@ -118,7 +118,7 @@ function getMacResourceDirs() {
             directory: path.join(
                 outputRoot,
                 'mac',
-                'IPTVnator.app',
+                'Vivantia Nova.app',
                 'Contents',
                 'Resources'
             ),
@@ -128,7 +128,7 @@ function getMacResourceDirs() {
             directory: path.join(
                 outputRoot,
                 'mac-arm64',
-                'IPTVnator.app',
+                'Vivantia Nova.app',
                 'Contents',
                 'Resources'
             ),

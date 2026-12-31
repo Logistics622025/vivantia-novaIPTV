@@ -56,7 +56,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Full-screen WebView showing the bundled IPTVnator PWA from the embedded
+ * Full-screen WebView showing the bundled Vivantia Nova PWA from the embedded
  * server. Remote-control keys that the page cannot see as plain key events
  * (Back, Menu, media keys) are forwarded to the TV layer (tv.js).
  */
@@ -255,7 +255,7 @@ public class MainActivity extends ComponentActivity {
         s.setAllowContentAccess(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         s.setJavaScriptCanOpenWindowsAutomatically(false);
-        s.setUserAgentString(s.getUserAgentString() + " IPTVnator/" + versionName());
+        s.setUserAgentString(s.getUserAgentString() + " Vivantia Nova/" + versionName());
         webView.setBackgroundColor(Color.BLACK);
         webView.setFocusable(true);
         webView.setFocusableInTouchMode(true);

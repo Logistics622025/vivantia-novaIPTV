@@ -28,7 +28,7 @@ const CONFIG_HWDEC_LINE = /^\s*(?:--)?(?:no-)?hwdec\s*(?:=|$)/m;
 /**
  * mpv decodes in software unless `hwdec` is set, which costs 100–330 mW of CPU
  * per stream. The user's own choice wins: a `hwdec` in the custom arguments
- * or in the `mpv.conf` mpv will read keeps IPTVnator from adding one, because
+ * or in the `mpv.conf` mpv will read keeps Vivantia Nova from adding one, because
  * the command line would override the config file. When that config cannot be
  * located, nothing is added.
  */

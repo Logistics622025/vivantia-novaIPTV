@@ -186,7 +186,7 @@ describe('PwaService', () => {
             const pending = service.sendIpcEvent(event, {
                 id: 'playlist-1',
                 url: 'https://provider.example/list.m3u',
-                userAgent: '  IPTVnator-Test/1.0  ',
+                userAgent: '  Vivantia Nova-Test/1.0  ',
             });
             await new Promise((resolve) => setTimeout(resolve));
             http.expectOne((req) =>
@@ -195,15 +195,15 @@ describe('PwaService', () => {
             await new Promise((resolve) => setTimeout(resolve));
             const parse = http.expectOne((req) => req.url.endsWith('/parse'));
             expect(parse.request.params.get('userAgent')).toBe(
-                'IPTVnator-Test/1.0'
+                'Vivantia Nova-Test/1.0'
             );
             expect(parse.request.headers.has('User-Agent')).toBe(false);
-            parse.flush({ _id: 'playlist-1', userAgent: 'IPTVnator-Test/1.0' });
+            parse.flush({ _id: 'playlist-1', userAgent: 'Vivantia Nova-Test/1.0' });
             await pending;
             expect(TestBed.inject(Store).dispatch).toHaveBeenCalledWith(
                 expect.objectContaining({
                     playlist: expect.objectContaining({
-                        userAgent: 'IPTVnator-Test/1.0',
+                        userAgent: 'Vivantia Nova-Test/1.0',
                     }),
                 })
             );

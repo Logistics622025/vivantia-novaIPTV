@@ -222,7 +222,7 @@ describe('autoUpdatePlaylists', () => {
         mockFetchPlaylistFromUrl.mockResolvedValue(createPlaylist());
         const playlist = createPlaylist({
             url: 'https://example.test/list.m3u',
-            userAgent: 'IPTVnator-Test/1.0',
+            userAgent: 'Vivantia Nova-Test/1.0',
         });
         await autoUpdatePlaylists([playlist]);
         expect(mockFetchPlaylistFromUrl).toHaveBeenCalledWith(

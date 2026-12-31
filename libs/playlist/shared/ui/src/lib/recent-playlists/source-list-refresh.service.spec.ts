@@ -567,7 +567,7 @@ describe('SourceListRefreshService', () => {
             password: undefined,
             filePath: undefined,
             url: 'https://example.com/test.m3u',
-            userAgent: 'IPTVnator-Test/1.0',
+            userAgent: 'Vivantia Nova-Test/1.0',
         });
 
         component.refresh(item);
@@ -647,7 +647,7 @@ describe('SourceListRefreshService', () => {
             username: undefined,
             password: undefined,
             filePath: '/tmp/test.m3u',
-            userAgent: 'IPTVnator-Test/1.0',
+            userAgent: 'Vivantia Nova-Test/1.0',
         });
 
         lateComponent.refresh(item);

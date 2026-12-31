@@ -58,8 +58,8 @@ export function isWebOsHostedRequest(request: IncomingMessage): boolean {
     if (
         ![
             'null',
-            'file://com.iptvnator.tv.prototype-webos',
-            'file://com.iptvnator.tv.nightly-webos',
+            'file://com.vivantianova.tv-webos',
+            'file://com.vivantianova.tv.nightly-webos',
         ].includes(request.headers.origin ?? '')
     )
         return false;

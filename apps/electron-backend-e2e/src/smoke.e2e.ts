@@ -26,7 +26,7 @@ test.describe('Electron App Smoke Test', () => {
                 .toBe(expectsVisibleWindow);
             await expect
                 .poll(async () => app.mainWindow.title())
-                .toContain('IPTVnator');
+                .toContain('Vivantia Nova');
             await expect(
                 app.mainWindow.getByRole('link', {
                     name: 'Dashboard',

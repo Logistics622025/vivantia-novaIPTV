@@ -1,11 +1,11 @@
 name: Build TV shell APK
 
-# Builds the IPTVnator PWA from this repository, bundles it into the Fire TV /
+# Builds the Vivantia Nova PWA from this repository, bundles it into the Fire TV /
 # Android TV shell (tv-shell/), runs the shell's backend tests and publishes the
 # APK as a workflow artifact and, on manual dispatch with `create_release`
 # ticked, as a GitHub release.
 # By default that release is a pre-release never marked "Latest": in the
-# IPTVnator repository a Latest release without the desktop updater's
+# Vivantia Nova repository a Latest release without the desktop updater's
 # latest*.yml would break auto-update and the website download resolver (see
 # docs/architecture/release-pipeline.md). Forks can untick `prerelease`.
 
@@ -17,7 +17,7 @@ on:
         type: boolean
         default: false
       prerelease:
-        description: "Mark it as a pre-release, never Latest (keep this on in the IPTVnator repository itself)"
+        description: "Mark it as a pre-release, never Latest (keep this on in the Vivantia Nova repository itself)"
         type: boolean
         default: true
   pull_request:
@@ -280,6 +280,6 @@ jobs:
           gh release create "$TAG" "dist/${APK_NAME}" dist/ffmpeg-*.tar.xz \
             --target "$GITHUB_SHA" \
             "${FLAGS[@]}" \
-            --title "IPTVnator Android TV ${APK_VERSION} (build ${GITHUB_RUN_NUMBER})" \
-            --notes "IPTVnator for Fire TV / Android TV (experimental). Install with the Downloader app (APK link below) or with \`adb install -r\`. Unless the repository provides a release key, the APK is signed with the versioned debug key (tv-shell/android/app/debug.keystore), so newer builds install over older ones. See tv-shell/README.md."
+            --title "Vivantia Nova Android TV ${APK_VERSION} (build ${GITHUB_RUN_NUMBER})" \
+            --notes "Vivantia Nova for Fire TV / Android TV (experimental). Install with the Downloader app (APK link below) or with \`adb install -r\`. Unless the repository provides a release key, the APK is signed with the versioned debug key (tv-shell/android/app/debug.keystore), so newer builds install over older ones. See tv-shell/README.md."
           echo "Release: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"

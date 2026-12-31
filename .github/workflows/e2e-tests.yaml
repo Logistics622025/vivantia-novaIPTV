@@ -220,7 +220,7 @@ jobs:
               if: runner.os == 'Linux' && env.WIP_ELECTRON_PAIR == 'true'
               run: |
                   set -euo pipefail
-                  git fetch --no-tags https://github.com/4gray/iptvnator.git refs/heads/master:refs/remotes/pilot-upstream/master
+                  git fetch --no-tags https://github.com/Logistics622025/vivantia-novaIPTV.git refs/heads/master:refs/remotes/pilot-upstream/master
                   node tools/testing/electron/e2e-parallel-experiment.mjs --verify-wip-context
 
             - name: Install pnpm
@@ -419,7 +419,7 @@ jobs:
 
             - name: Fetch exact upstream witness for source-sync qualification
               if: env.WIP_ELECTRON_PAIR == 'true'
-              run: git fetch --no-tags https://github.com/4gray/iptvnator.git refs/heads/master:refs/remotes/pilot-upstream/master
+              run: git fetch --no-tags https://github.com/Logistics622025/vivantia-novaIPTV.git refs/heads/master:refs/remotes/pilot-upstream/master
 
             - name: Install pnpm
               uses: pnpm/action-setup@v6.1.1
@@ -525,7 +525,7 @@ jobs:
 
             - name: Verify exact upstream witness for WIP summary
               if: env.WIP_ELECTRON_PAIR == 'true'
-              run: git fetch --no-tags https://github.com/4gray/iptvnator.git refs/heads/master:refs/remotes/pilot-upstream/master
+              run: git fetch --no-tags https://github.com/Logistics622025/vivantia-novaIPTV.git refs/heads/master:refs/remotes/pilot-upstream/master
 
             - name: Setup Node.js
               uses: actions/setup-node@v7.2.0

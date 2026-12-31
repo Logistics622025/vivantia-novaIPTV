@@ -48,7 +48,7 @@ export function Hero({
                 <span class="eyebrow">
                     {progress
                         ? 'Continue watching'
-                        : (item && kindLabel[item.kind]) || 'IPTVnator'}
+                        : (item && kindLabel[item.kind]) || 'Vivantia Nova'}
                 </span>
                 <h1>
                     {item

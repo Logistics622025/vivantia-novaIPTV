@@ -18,17 +18,17 @@ const stageCopy = {
   windows: {
     guess: 'Looks like a Windows PC',
     summary: 'Installer for Windows 10 and 11, 64-bit.',
-    help: { question: 'SmartScreen shows a warning?', label: 'Why that happens', href: '/iptvnator/download/windows/#install' },
+    help: { question: 'SmartScreen shows a warning?', label: 'Why that happens', href: '/vivantia-novaIPTV/download/windows/#install' },
   },
   macos: {
     guess: 'Looks like a Mac',
     summary: 'Signed and notarized. Pick the chip your Mac has. Not sure? Apple menu, About This Mac.',
-    help: { question: 'macOS says the app is damaged?', label: 'See the fix', href: '/iptvnator/blog/macos-arm-app-damaged-fix/' },
+    help: { question: 'macOS says the app is damaged?', label: 'See the fix', href: '/vivantia-novaIPTV/blog/macos-arm-app-damaged-fix/' },
   },
   linux: {
     guess: 'Looks like Linux',
     summary: 'AppImage, .deb, .rpm, pacman, Flatpak and Snap for x86_64 and ARM.',
-    help: { question: 'Arch, Fedora or ARM?', label: 'All packages and commands', href: '/iptvnator/download/linux/#packages' },
+    help: { question: 'Arch, Fedora or ARM?', label: 'All packages and commands', href: '/vivantia-novaIPTV/download/linux/#packages' },
   },
 } as const;
 
@@ -48,14 +48,14 @@ const stages = DOWNLOAD_PLATFORMS.map((platform) => {
 const tvBuilds = [
   {
     title: 'Fire TV & Android TV',
-    description: 'The same IPTVnator app you use in the browser, packaged as an APK with an embedded backend. Designed for Fire TV Stick and Android TV remotes. You can try it on Android tablets. Compact phone screens still need layout work.',
+    description: 'The same Vivantia Nova app you use in the browser, packaged as an APK with an embedded backend. Designed for Fire TV Stick and Android TV remotes. You can try it on Android tablets. Compact phone screens still need layout work.',
     guides: [{ label: 'Build and install the APK', href: `${REPO_URL}/blob/master/tv-shell/README.md#building-the-apk` }],
   },
   {
     title: 'LG webOS & Samsung Tizen',
-    description: 'LG and Samsung share a dedicated TV client. Build the package for your TV, install it in Developer Mode, and connect it to a compatible IPTVnator web backend.',
+    description: 'LG and Samsung share a dedicated TV client. Build the package for your TV, install it in Developer Mode, and connect it to a compatible Vivantia Nova web backend.',
     guides: [
-      { label: 'Use it without a home server', href: '/iptvnator/blog/tv-without-server-guide/' },
+      { label: 'Use it without a home server', href: '/vivantia-novaIPTV/blog/tv-without-server-guide/' },
       { label: 'LG webOS installation', href: `${REPO_URL}/blob/master/apps/tv/README.md#installation` },
       { label: 'Samsung Tizen installation', href: `${REPO_URL}/blob/master/apps/tv/tizen/README.md` },
     ],
@@ -65,26 +65,26 @@ const tvBuilds = [
     description: 'Dreaminator is a standalone IPTV plugin with a browser-based playlist manager. Tested on the Dreambox DM520 and Vu+ Uno 4K SE.',
     guides: [
       { label: 'Dreaminator on GitHub', href: 'https://github.com/4gray/dreaminator' },
-      { label: 'Read the blog post', href: '/iptvnator/blog/dreaminator-enigma2/' },
+      { label: 'Read the blog post', href: '/vivantia-novaIPTV/blog/dreaminator-enigma2/' },
     ],
   },
 ];
 
 const screens = [
   ...stages.map((stage) => ({ id: stage.platform as string, label: stage.label, href: stage.href, text: stage.summary as string })),
-  { id: 'browser', label: 'In a browser', href: '/iptvnator/download/docker/', text: 'One Docker container on a home server, for any device that cannot install the app.' },
+  { id: 'browser', label: 'In a browser', href: '/vivantia-novaIPTV/download/docker/', text: 'One Docker container on a home server, for any device that cannot install the app.' },
   { id: 'tv', label: 'TV', href: '#tv', text: 'LG and Samsung, Fire TV and Android TV, Enigma2 receivers. Experimental.' },
 ];
 
-const title = 'Download IPTVnator – Windows, macOS and Linux';
+const title = 'Download Vivantia Nova – Windows, macOS and Linux';
 const description =
-  'Download IPTVnator, the free open-source IPTV player, for Windows, macOS and Linux. Direct installers, Homebrew, Snap, AUR and a self-hosted browser version.';
+  'Download Vivantia Nova, the free open-source IPTV player, for Windows, macOS and Linux. Direct installers, Homebrew, Snap, AUR and a self-hosted browser version.';
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'IPTVnator',
+    name: 'Vivantia Nova',
     applicationCategory: 'MultimediaApplication',
     applicationSubCategory: 'IPTV player',
     operatingSystem: 'Windows, macOS, Linux',
@@ -94,14 +94,14 @@ const jsonLd = [
     isAccessibleForFree: true,
     license: `${REPO_URL}/blob/master/LICENSE`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    author: { '@type': 'Person', name: '4gray', url: 'https://github.com/4gray' },
+    author: { '@type': 'Organization', name: 'Vivantia Nova', url: 'https://github.com/Logistics622025/vivantia-novaIPTV' },
     description,
   },
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'IPTVnator', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 1, name: 'Vivantia Nova', item: absoluteUrl('/') },
       { '@type': 'ListItem', position: 2, name: 'Download', item: pageUrl },
     ],
   },
@@ -111,14 +111,14 @@ const jsonLd = [
 <BaseLayout
   title={title}
   description={description}
-  keywords={['IPTVnator download', 'IPTV player download', 'IPTV player Windows', 'IPTV player Mac', 'IPTV player Linux', 'open-source IPTV player']}
+  keywords={['Vivantia Nova download', 'IPTV player download', 'IPTV player Windows', 'IPTV player Mac', 'IPTV player Linux', 'open-source IPTV player']}
   jsonLd={jsonLd}
 >
   <section class="relative overflow-hidden pb-14 pt-32 lg:pt-40">
     <div class="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
       <div>
         <div data-stage="generic">
-          <h1 class="font-display text-5xl font-extrabold text-surface-50 sm:text-7xl">Get IPTVnator</h1>
+          <h1 class="font-display text-5xl font-extrabold text-surface-50 sm:text-7xl">Get Vivantia Nova</h1>
           <p class="mt-5 max-w-xl text-lg leading-relaxed text-surface-200">
             Free, with no account. Pick your screen for a direct download, install steps and the answers to the usual questions.
           </p>
@@ -130,7 +130,7 @@ const jsonLd = [
           <div data-stage={stage.platform} hidden>
             <p class="text-base text-surface-200">{stage.guess}</p>
             {/* Becomes the page's h1 when the script shows this block, so there is always exactly one. */}
-            <p data-stage-title class="mt-2 font-display text-5xl font-extrabold text-surface-50 [font-stretch:80%] sm:text-7xl">IPTVnator for {stage.label}</p>
+            <p data-stage-title class="mt-2 font-display text-5xl font-extrabold text-surface-50 [font-stretch:80%] sm:text-7xl">Vivantia Nova for {stage.label}</p>
             <p class="mt-5 max-w-xl text-lg leading-relaxed text-surface-200">{stage.summary}</p>
             <div class:list={['mt-8 grid max-w-xl gap-3', stage.buttons.length > 1 && 'sm:grid-cols-2']}>
               {stage.buttons.map((download) => <DownloadButton download={download} primary={download.recommended === true} />)}
@@ -164,7 +164,7 @@ const jsonLd = [
     </div>
   </section>
 
-  <DownloadSection id="tv" title="IPTVnator for TV" lead="Experimental builds. Expect a few manual steps the first time.">
+  <DownloadSection id="tv" title="Vivantia Nova for TV" lead="Experimental builds. Expect a few manual steps the first time.">
     <div class="grid gap-x-14 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
       {tvBuilds.map(({ title, description, guides }) => (
         <div>
@@ -189,7 +189,7 @@ const jsonLd = [
           single Docker image for devices that cannot install the desktop app.
         </p>
         <p class="mt-4 text-base text-surface-300">
-          <a href="/iptvnator/download/docker/" class="text-link">Self-host the browser version with Docker</a>
+          <a href="/vivantia-novaIPTV/download/docker/" class="text-link">Self-host the browser version with Docker</a>
         </p>
       </div>
       <div class="-mt-6">

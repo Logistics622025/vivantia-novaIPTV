@@ -51,7 +51,7 @@ test('native PKCE proof exact verifier challenge and owning sender, typed OAuth 
     const start={origin,url:origin+'/api/v1/device-pairing/tv-oauth/start',method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({codeChallenge:key,callbackMode:'android'})};
     assert.equal((await api.call('secureRequest',start)).returnValue,true);
     assert.throws(()=>decode({...start,body:JSON.stringify({codeChallenge:key,callbackMode:'android',redirect:'evil'})}));
-    const reg={origin,url:origin+'/api/v1/device-pairing/cloudflare',method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token,'x-iptvnator-device-key':key,'x-iptvnator-instance-id':'fixture'},body:JSON.stringify({inviteId:key,name:'IPTVnator TV'})};
+    const reg={origin,url:origin+'/api/v1/device-pairing/cloudflare',method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token,'x-iptvnator-device-key':key,'x-iptvnator-instance-id':'fixture'},body:JSON.stringify({inviteId:key,name:'Vivantia Nova TV'})};
     assert.equal((await api.call('secureRequest',reg)).status,204);
     assert.equal(calls[1].path,'/api/v1/instance');assert.equal(calls[1].headers['X-IPTVnator-Device-Key'],undefined);
     assert.equal(calls[2].headers['X-IPTVnator-Device-Key'],key);
@@ -64,10 +64,10 @@ test('existing-device reauthorization allows only exact empty invite and identit
         calls.push({target,path,method,headers,body});
         process.nextTick(()=>cb(null,{status:path.endsWith('/cloudflare')?403:200,headers:{},body:path.endsWith('/instance')?JSON.stringify({service:'iptvnator',apiVersion:1,storage:'server',instanceId:'fixture'}):'{"code":"revoked"}'}));return ()=>{};
     });
-    const reg={origin,url:origin+'/api/v1/device-pairing/cloudflare',method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token,'x-iptvnator-device-key':key,'x-iptvnator-instance-id':'fixture'},body:JSON.stringify({inviteId:'',name:'IPTVnator TV'})};
+    const reg={origin,url:origin+'/api/v1/device-pairing/cloudflare',method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token,'x-iptvnator-device-key':key,'x-iptvnator-instance-id':'fixture'},body:JSON.stringify({inviteId:'',name:'Vivantia Nova TV'})};
     assert.equal((await api.call('secureRequest',reg)).status,403);
     assert.equal(calls.length,2);assert.equal(calls[1].body,reg.body);assert.equal(calls[1].headers['X-IPTVnator-Device-Key'],key);
-    for (const inviteId of [null,'not-an-invite',undefined])assert.throws(()=>decode({...reg,body:JSON.stringify({inviteId,name:'IPTVnator TV'})}));
+    for (const inviteId of [null,'not-an-invite',undefined])assert.throws(()=>decode({...reg,body:JSON.stringify({inviteId,name:'Vivantia Nova TV'})}));
     assert.equal((await api.call('secureRequest',reg,'foreign')).returnValue,false);
     assert.equal((await api.call('secureRequest',{...reg,headers:{...reg.headers,'x-iptvnator-instance-id':'wrong'}})).returnValue,false);
     assert.equal(calls.length,3);

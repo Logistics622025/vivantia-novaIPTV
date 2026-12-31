@@ -10,7 +10,7 @@ const {
     decodeOperation,
     registerNativeLibrary,
 } = require('./native-library.cjs');
-const owner = 'com.iptvnator.tv.prototype';
+const owner = 'com.vivantianova.tv';
 const base = {
     backend: 'https://synthetic.example/api',
     instanceId: 'synthetic',

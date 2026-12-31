@@ -28,9 +28,9 @@ $my-typography: mat.m2-define-typography-config(
 @include mat.typography-hierarchy($my-typography);
 
 // ─── M3 Themes ───────────────────────────────────────────────────────────────
-// One primary color across the app. Azure is the closest M3 prebuilt to the
-// product's "active/selection" blue (#2f7bff / #78adff), so checkboxes, radio
-// buttons, raised CTAs, etc. now read as the same blue as rail selection.
+// One primary color across the app. Yellow is the closest M3 prebuilt to the
+// Vivantia Nova gold (#d19841 / #ebbb66), so checkboxes, radio
+// buttons, raised CTAs, etc. now read as the same gold as rail selection.
 //
 // Cyan stays on tertiary so the EPG "now" indicator (which uses Material
 // tertiary surfaces) keeps its existing visual role.
@@ -39,7 +39,7 @@ $light-theme: mat.define-theme(
         color: (
             theme-type: light,
             use-system-variables: true,
-            primary: mat.$azure-palette,
+            primary: mat.$yellow-palette,
             tertiary: mat.$cyan-palette,
         ),
         typography: (
@@ -54,7 +54,7 @@ $dark-theme: mat.define-theme(
         color: (
             theme-type: dark,
             use-system-variables: true,
-            primary: mat.$azure-palette,
+            primary: mat.$yellow-palette,
             tertiary: mat.$cyan-palette,
         ),
         typography: (

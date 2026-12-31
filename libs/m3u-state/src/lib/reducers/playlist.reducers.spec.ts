@@ -668,7 +668,7 @@ describe('playlistReducers', () => {
         (userAgent) => {
             const existing = {
                 _id: 'playlist-1',
-                userAgent: 'IPTVnator-Test/1.0',
+                userAgent: 'Vivantia Nova-Test/1.0',
             } as PlaylistMeta;
             const state = {
                 ...initialState,

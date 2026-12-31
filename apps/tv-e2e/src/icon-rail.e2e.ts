@@ -123,7 +123,7 @@ test('a pointer can click anywhere on an open rail row', async ({ page }) => {
 
 test('the icon rail stays under the phone setup dialog', async ({ page }) => {
     await start(page);
-    await fillTvField(page.getByLabel('IPTVnator backend URL'), backend);
+    await fillTvField(page.getByLabel('Vivantia Nova backend URL'), backend);
     await page.getByRole('button', { name: 'Check and connect' }).click();
     await expect(page.locator('.connection-status')).toHaveText('Connected');
     await nav(page, 'Settings');

@@ -204,7 +204,7 @@ async function verifyApprovedInstance(
         typeof instance.instanceId !== 'string' ||
         !instance.instanceId
     )
-        throw new Error('The tunnel did not return an IPTVnator library.');
+        throw new Error('The tunnel did not return a Vivantia Nova library.');
     return instance.instanceId as string;
 }
 
@@ -228,7 +228,7 @@ async function confirmDevice(
                 'X-IPTVnator-Device-Key': deviceKey,
                 'X-IPTVnator-Instance-Id': instanceId,
             },
-            body: JSON.stringify({ inviteId, name: 'IPTVnator TV' }),
+            body: JSON.stringify({ inviteId, name: 'Vivantia Nova TV' }),
         },
         origin
     );

@@ -32,7 +32,7 @@ async function createFixture(t) {
 test('Flatpak dates stable, nightly and unindexed development builds', async (t) => {
     const { appDir } = await createFixture(t);
     const config = require('../../electron-builder.json');
-    const name = 'com.fourgray.iptvnator.metainfo.xml';
+    const name = 'com.vivantianova.app.metainfo.xml';
     const [source] = config.flatpak.files.find(
         ([, dest]) => dest === `/share/metainfo/${name}`
     );

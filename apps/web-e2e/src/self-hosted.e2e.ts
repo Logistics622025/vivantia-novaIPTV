@@ -553,7 +553,7 @@ async function abortNextPlaylistWrite(page: Page, playlistId: string) {
 test('@self-hosted M3U User-Agent reaches the provider on import and refresh', async ({
     page,
 }) => {
-    const userAgent = 'IPTVnator-Test/1.0';
+    const userAgent = 'Vivantia Nova-Test/1.0';
     const received: (string | undefined)[] = [];
     let channel = 'Initial UA Channel';
     const server = createServer((req, res) => {

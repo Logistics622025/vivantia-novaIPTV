@@ -22,7 +22,7 @@ assert.doesNotMatch(
     'LG Luna service names cannot contain hyphens or period-number'
 );
 const out = 'dist/apps/tv-webos-service';
-const description = 'IPTVnator provider requests for this TV';
+const description = 'Vivantia Nova provider requests for this TV';
 const libraries = resolve('libs') + sep;
 
 /**

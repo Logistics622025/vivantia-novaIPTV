@@ -1,10 +1,10 @@
-# IPTVnator TV symbol font fallbacks
+# Vivantia Nova TV symbol font fallbacks
 
 The TV uses static, locally bundled WOFF2 subsets of **Noto Sans Symbols 2**
 and **Noto Sans Math**, copyright 2022 The Noto Project Authors, licensed under
 the SIL Open Font License 1.1. See the corresponding full OFL documents here.
-The modified subsets have distinct family/PostScript names (IPTVnator TV
-Symbols, IPTVnator TV Pictographs and IPTVnator TV Math). The original Latin face remains first in the
+The modified subsets have distinct family/PostScript names (Vivantia Nova TV
+Symbols, Vivantia Nova TV Pictographs and Vivantia Nova TV Math). The original Latin face remains first in the
 font stacks, and other scripts retain system fallback.
 
 Source: official Google Fonts repository, immutable commit

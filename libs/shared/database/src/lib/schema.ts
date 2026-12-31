@@ -1,5 +1,5 @@
 /**
- * Drizzle ORM schema for IPTVnator database
+ * Drizzle ORM schema for Vivantia Nova database
  * This schema defines the structure for Xtream Codes API data storage
  */
 

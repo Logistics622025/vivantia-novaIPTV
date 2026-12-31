@@ -208,8 +208,8 @@ describe('startup phase counting', () => {
 
         expect(result.counters).toEqual({});
         expect(result.lines).toEqual([
-            '[IPTVnator Trace][startup] bootstrap-app',
-            '[IPTVnator Trace][startup] deferred-events:start {"source":"did-start-loading"}',
+            '[Vivantia Nova Trace][startup] bootstrap-app',
+            '[Vivantia Nova Trace][startup] deferred-events:start {"source":"did-start-loading"}',
         ]);
     });
 });

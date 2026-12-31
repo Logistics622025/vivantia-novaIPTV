@@ -9,7 +9,7 @@
     --app-widget-bg: #ffffff;
     --app-heading-color: #1a1d23;
     --app-muted-color: #535d6d;
-    --app-selection-color: #2f7bff;
+    --app-selection-color: #a9782e;
 
     @if not $preview {
         // ── Light theme design tokens ─────────────────────────────────────────
@@ -19,8 +19,8 @@
         --app-hover-overlay: rgba(0, 0, 0, 0.06);
         --app-search-bg: rgba(255, 255, 255, 0.7);
         --app-search-border: rgba(0, 0, 0, 0.1);
-        --app-selection-text-color: #164fa3;
-        --app-selection-on-color: #eef4ff;
+        --app-selection-text-color: #7a4a00;
+        --app-selection-on-color: #fff3d6;
         --app-selection-surface: color-mix(
             in srgb,
             var(--app-selection-color) 14%,
@@ -48,7 +48,7 @@
         // outside the focused element. A deeper blue than the selection colour:
         // at least 3.6:1 on every light surface and selection tint, where
         // #2f7bff falls to 2.6:1 on the stronger tint.
-        --app-focus-ring: #1d63e0;
+        --app-focus-ring: #a9782e;
 
         // Status hues (`--app-status-*`, libs/ui/styles/_scales.scss).
         @include scales.status-light;
@@ -96,10 +96,10 @@
         // Hero
         --app-accent-gradient: linear-gradient(
             135deg,
-            rgba(47, 123, 255, 0.08) 0%,
-            rgba(92, 214, 255, 0.05) 100%
+            rgba(209, 152, 65, 0.14) 0%,
+            rgba(255, 223, 146, 0.08) 100%
         );
-        --app-hero-surface: rgba(47, 123, 255, 0.04);
+        --app-hero-surface: rgba(209, 152, 65, 0.06);
 
         // Detail / hero call to action. The dark theme's light primary (#f2f4f8
         // on #0a0e14) inverts to a dark button on the light theme, so it reads as
@@ -131,13 +131,13 @@
 }
 
 @mixin dark($preview: false) {
-    --app-shell-bg: #0d0f12;
-    --app-rail-bg: #111318;
-    --app-content-bg: #161a22;
-    --app-widget-bg: #1e2330;
-    --app-heading-color: #d8dce8;
-    --app-muted-color: #a1aabd;
-    --app-selection-color: #78adff;
+    --app-shell-bg: #05070d;
+    --app-rail-bg: #0a0e1a;
+    --app-content-bg: #0e1424;
+    --app-widget-bg: #141b30;
+    --app-heading-color: #f7f3e8;
+    --app-muted-color: #c9c2b0;
+    --app-selection-color: #ebbb66;
 
     @if not $preview {
         // ── Dark graphite theme ────────────────────────────────────────────
@@ -146,14 +146,14 @@
         // Darkest → lightest: #0d0f12 → #141720 → #1c2030 → #222840
 
         // App shell & navigation
-        --app-header-bg: #111318;
+        --app-header-bg: #0a0e1a;
         --app-rail-border: transparent;
-        --app-on-surface: #e6e1e5;
+        --app-on-surface: #f7f3e8;
         --app-hover-overlay: rgba(255, 255, 255, 0.08);
         --app-search-bg: rgba(255, 255, 255, 0.05);
         --app-search-border: rgba(255, 255, 255, 0.09);
-        --app-selection-text-color: #a9caff;
-        --app-selection-on-color: #071225;
+        --app-selection-text-color: #ffdf92;
+        --app-selection-on-color: #1a1204;
         --app-selection-surface: color-mix(
             in srgb,
             var(--app-selection-color) 18%,
@@ -179,7 +179,7 @@
         --app-progress-color: var(--app-selection-color);
         // Keyboard focus ring: at least 4.1:1 on every dark surface and
         // selection tint.
-        --app-focus-ring: #8cbaff;
+        --app-focus-ring: #ffdf92;
 
         // Status hues (`--app-status-*`, libs/ui/styles/_scales.scss).
         @include scales.status-dark;
@@ -189,18 +189,18 @@
 
         // Widget surfaces — NO border, surface contrast does the work
         // Widgets sit on content-bg (#161a22), so widget-bg is notably lighter
-        --app-widget-header-bg: #232840;
+        --app-widget-header-bg: #1e2947;
         --app-widget-border: transparent;
         --app-widget-shadow: none;
         --app-widget-header-border: rgba(255, 255, 255, 0.05);
-        --app-card-hover-bg: #252b3a;
+        --app-card-hover-bg: #1e2947;
         --app-separator: rgba(255, 255, 255, 0.14);
 
         // Typography — NOT pure white. Warm graphite-tinted whites
         // soft off-white, not #fff
-        --app-body-color: #8b93a8; // muted blue-grey
+        --app-body-color: #c9c2b0; // muted blue-grey
         // readable secondary metadata
-        --app-eyebrow-color: #a1aabd; // eyebrow labels
+        --app-eyebrow-color: #8e94a8; // eyebrow labels
         // Re-declared so it resolves against this context's colours.
         --app-muted-on-tint-color: color-mix(
             in srgb,
@@ -226,17 +226,17 @@
         // Hero section
         --app-accent-gradient: linear-gradient(
             135deg,
-            rgba(120, 173, 255, 0.12) 0%,
-            rgba(92, 214, 255, 0.07) 100%
+            rgba(235, 187, 102, 0.16) 0%,
+            rgba(209, 152, 65, 0.08) 100%
         );
-        --app-hero-surface: rgba(30, 35, 48, 0.9);
+        --app-hero-surface: rgba(20, 27, 48, 0.9);
 
         // Detail / hero call to action (light primary) and rating accent
-        --app-cta-bg: #f2f4f8;
-        --app-cta-fg: #0a0e14;
-        --app-cta-hover-bg: #ffffff;
-        --app-cta-meta-fg: #5a6274;
-        --app-rating-color: #ffcf5c;
+        --app-cta-bg: #ebbb66;
+        --app-cta-fg: #1a1204;
+        --app-cta-hover-bg: #ffdf92;
+        --app-cta-meta-fg: rgba(26, 18, 4, 0.72);
+        --app-rating-color: #ebbb66;
 
         // Source lists and popovers. The selected-row tokens are
         // re-declared so they resolve against this context's selection

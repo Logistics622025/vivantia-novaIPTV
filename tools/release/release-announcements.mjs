@@ -42,7 +42,7 @@ export const REDDIT_TITLE_LIMIT = 300;
  * @returns {string}
  */
 export function buildRedditTitle(version, highlights) {
-    const prefix = `IPTVnator v${version}`;
+    const prefix = `Vivantia Nova v${version}`;
 
     if (highlights.length === 0) {
         return `${prefix} released`;
@@ -157,7 +157,7 @@ export function renderTelegramPost(notes, { version }) {
         const more = hiddenCount > 0 ? moreLine(hiddenCount) : null;
 
         return [
-            `🎉 IPTVnator v${version} is out!`,
+            `🎉 Vivantia Nova v${version} is out!`,
             lines.join('\n'),
             more,
             footer,

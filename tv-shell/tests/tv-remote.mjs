@@ -1,5 +1,5 @@
 /**
- * Drives the real IPTVnator PWA (served by devserver/server.mjs) in Chromium
+ * Drives the real Vivantia Nova PWA (served by devserver/server.mjs) in Chromium
  * using nothing but remote-control keys, through the TV layer.
  *
  *   node tests/tv-remote.mjs [--url http://127.0.0.1:43330] [--shots dir]

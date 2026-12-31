@@ -1,5 +1,5 @@
 /**
- * Pure helpers ported from IPTVnator's shared libraries so the dev server and
+ * Pure helpers ported from Vivantia Nova's shared libraries so the dev server and
  * the Java backend can be checked against the same behaviour:
  *   - libs/shared/interfaces/.../xtream-portal.utils.ts        normalizeXtreamServerUrl
  *   - libs/shared/interfaces/.../stalker-request-identity.util.ts  buildStalkerIdentityRequestContext

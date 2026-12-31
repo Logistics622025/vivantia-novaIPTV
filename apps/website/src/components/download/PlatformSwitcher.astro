@@ -7,9 +7,9 @@ interface Props {
 }
 
 const links = [
-  ...DOWNLOAD_PLATFORMS.map((id) => ({ id, label: `IPTVnator for ${PLATFORM_LABELS[id]}`, href: PLATFORM_PAGES[id] })),
-  { id: 'docker', label: 'Browser version with Docker', href: '/iptvnator/download/docker/' },
-  { id: 'all', label: 'All downloads', href: '/iptvnator/download/' },
+  ...DOWNLOAD_PLATFORMS.map((id) => ({ id, label: `Vivantia Nova for ${PLATFORM_LABELS[id]}`, href: PLATFORM_PAGES[id] })),
+  { id: 'docker', label: 'Browser version with Docker', href: '/vivantia-novaIPTV/download/docker/' },
+  { id: 'all', label: 'All downloads', href: '/vivantia-novaIPTV/download/' },
 ].filter((link) => link.id !== Astro.props.current);
 ---
 

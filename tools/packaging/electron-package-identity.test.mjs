@@ -229,7 +229,7 @@ test('macOS packaging separates the launcher UUID from Electron before signing',
     const x64 = 0x01000007;
     const uuid = await pack(arm64);
     // UUIDv5 reference value for this fixture's namespace, bundle ID and CPU.
-    assert.equal(uuid.toString('hex'), '9db58be7ca745eeba8d356acae771a63');
+    assert.equal(uuid.toString('hex'), '298195f41824517cab03d57f007d93b7');
     assert.deepEqual(await pack(arm64), uuid);
     assert.notDeepEqual(await pack(x64), uuid);
     assert.notDeepEqual(await pack(arm64, 'test.example.other'), uuid);
@@ -263,11 +263,11 @@ test('macOS packaging rejects malformed launchers without editing them', (t) => 
 });
 
 test('Linux package identity does not expose the internal Electron backend project name', () => {
-    assert.equal(electronBuilderConfig.productName, 'IPTVnator');
-    assert.equal(electronBuilderConfig.extraMetadata?.name, 'iptvnator');
-    assert.equal(electronBuilderConfig.extraMetadata?.productName, 'IPTVnator');
-    assert.equal(electronBuilderConfig.linux?.executableName, 'iptvnator');
-    assert.equal(electronBuilderConfig.extraMetadata?.desktopName, 'iptvnator');
+    assert.equal(electronBuilderConfig.productName, 'Vivantia Nova');
+    assert.equal(electronBuilderConfig.extraMetadata?.name, 'vivantia-nova');
+    assert.equal(electronBuilderConfig.extraMetadata?.productName, 'Vivantia Nova');
+    assert.equal(electronBuilderConfig.linux?.executableName, 'vivantia-nova');
+    assert.equal(electronBuilderConfig.extraMetadata?.desktopName, 'vivantia-nova');
     assert.ok(
         electronBuilderConfig.linux?.executableArgs?.includes(
             '--ozone-platform=x11'
@@ -323,17 +323,17 @@ test('AppImage desktop metadata supports AppManager without changing other Linux
                     ];
                 })
         );
-        assert.equal(fields['X-AppImage-Name'], 'IPTVnator');
+        assert.equal(fields['X-AppImage-Name'], 'Vivantia Nova');
         assert.equal(fields['X-AppImage-Version'], version);
         assert.equal(
             fields['X-AppImage-Homepage'],
-            'https://github.com/4gray/iptvnator'
+            'https://github.com/Logistics622025/vivantia-novaIPTV'
         );
         assert.equal(
             fields['X-AppImage-UpdateURL'],
-            'https://github.com/4gray/iptvnator'
+            'https://github.com/Logistics622025/vivantia-novaIPTV'
         );
-        assert.equal(fields.StartupWMClass, 'iptvnator');
+        assert.equal(fields.StartupWMClass, 'vivantia-nova');
         assert.equal(fields.Categories, 'AudioVideo;Video;');
         assert.equal(fields.Exec, 'AppRun --ozone-platform=x11 %U');
         assert.equal(
@@ -344,12 +344,12 @@ test('AppImage desktop metadata supports AppManager without changing other Linux
         assert.equal(fields['X-AppImage-Arch'], undefined);
         const otherDesktop = await helper.computeDesktopEntry(
             config.linux,
-            'iptvnator %U'
+            'vivantia-nova %U'
         );
         assert.doesNotMatch(otherDesktop, /^X-AppImage-/m);
         assert.match(otherDesktop, /^Categories=AudioVideo;Video;$/m);
-        assert.match(otherDesktop, /^StartupWMClass=iptvnator$/m);
-        assert.equal(helper.getDesktopFileName(), 'iptvnator');
+        assert.match(otherDesktop, /^StartupWMClass=vivantia-nova$/m);
+        assert.equal(helper.getDesktopFileName(), 'vivantia-nova');
     }
 });
 
@@ -405,8 +405,8 @@ test('GitHub Releases auto-update metadata is generated and uploaded', () => {
     assert.deepEqual(electronBuilderConfig.publish, [
         {
             provider: 'github',
-            owner: '4gray',
-            repo: 'iptvnator',
+            owner: 'Logistics622025',
+            repo: 'vivantia-novaIPTV',
         },
     ]);
     assert.deepEqual(electronBuilderConfig.mac?.target, [
@@ -508,7 +508,7 @@ test('nx-electron packaging prepares metadata before make/package', () => {
         electronProjectConfig.targets['generate-builder-metadata'].outputs,
         [
             `{workspaceRoot}/${generatedMetadataConfigPath}`,
-            '{workspaceRoot}/dist/packaging/com.fourgray.iptvnator.metainfo.xml',
+            '{workspaceRoot}/dist/packaging/com.vivantianova.app.metainfo.xml',
             '{workspaceRoot}/dist/apps/electron-backend/package.json',
         ]
     );

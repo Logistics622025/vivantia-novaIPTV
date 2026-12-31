@@ -1,7 +1,7 @@
 ---
 services:
-  iptvnator:
-    image: 4gray/iptvnator:latest
+  vivantia-nova:
+    image: vivantia-nova:latest
     build:
       context: ..
       dockerfile: docker/Dockerfile

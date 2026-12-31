@@ -190,7 +190,7 @@ needs — the same movie present in two different playlists.
 
 ### PWA CORS Proxy Endpoint
 
-IPTVnator's PWA routes Xtream calls through a backend proxy:
+Vivantia Nova's PWA routes Xtream calls through a backend proxy:
 
 ```
 GET /xtream?url=<serverUrl>&action=<action>&username=<u>&password=<p>

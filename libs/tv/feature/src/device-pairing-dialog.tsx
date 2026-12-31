@@ -227,7 +227,7 @@ function PairingInstructions({
         <>
             <img class="pairing-qr" src={qr} alt="Scan to approve this TV" />
             <p>
-                Scan with an approved IPTVnator phone and confirm that the codes
+                Scan with an approved Vivantia Nova phone and confirm that the codes
                 match. You can also approve this TV in Server settings on your
                 computer. Browser approval requires HTTPS.
             </p>

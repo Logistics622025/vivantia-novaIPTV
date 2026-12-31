@@ -12,7 +12,7 @@ const {
     registerNativePairing,
     pairingBackend,
 } = require('./native-pairing.cjs');
-const owner = 'com.iptvnator.tv.prototype';
+const owner = 'com.vivantianova.tv';
 const instanceId = 'synthetic-library';
 const backend = 'http://10.0.0.5:4334/api';
 type Reply = {

@@ -31,7 +31,7 @@ export interface DeviceServiceLocator {
 declare const __TV_BUILD_INFO__: { appId: string };
 const DEFAULT_WEBOS_APP_ID =
     typeof __TV_BUILD_INFO__ === 'undefined'
-        ? 'com.iptvnator.tv.prototype'
+        ? 'com.vivantianova.tv'
         : __TV_BUILD_INFO__.appId;
 
 /**
@@ -52,7 +52,7 @@ export function webOsDeviceServiceUri(): string {
 }
 
 export const DEVICE_SERVICE_UNAVAILABLE =
-    'IPTVnator’s service on this TV did not start. Retry, restart the app, or add a home server in Settings.';
+    'Vivantia Nova’s service on this TV did not start. Retry, restart the app, or add a home server in Settings.';
 const START_TIMEOUT_MS = 15_000;
 
 function deviceService(reply?: LunaReply): DeviceService | undefined {

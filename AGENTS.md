@@ -1,6 +1,6 @@
 # Repository guidance
 
-IPTVnator is an Angular/Electron IPTV player with a browser/PWA runtime.
+Vivantia Nova is an Angular/Electron IPTV player with a browser/PWA runtime.
 These are the common instructions for all coding agents. Read the relevant
 contracts below before changing a subsystem; do not load every document.
 Many contracts exceed 100 KB: list a document's headings first

@@ -149,7 +149,7 @@ test('Cloudflare TV uses short phone QR, PKCE-only claim/token exchange and inst
             );
             assert.deepEqual(JSON.parse(String(init.body)), {
                 inviteId,
-                name: 'IPTVnator TV',
+                name: 'Vivantia Nova TV',
             });
             return new Response(null, { status: 204 });
         }

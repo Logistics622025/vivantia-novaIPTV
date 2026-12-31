@@ -123,7 +123,7 @@ test('fresh private transaction abort, oversize and rejected DB8 save preserve t
 test('foreign owner is refused before DB8; ordinary unreadable storage is not interpreted as empty', async (t) => {
     const fixture = nativeFixture(t);
     await assert.rejects(
-        freshClientStateDatabase('com.iptvnator.tv.nightly'),
+        freshClientStateDatabase('com.vivantianova.tv.nightly'),
         /could not be verified/
     );
     assert.equal(fixture.calls.length, 0);

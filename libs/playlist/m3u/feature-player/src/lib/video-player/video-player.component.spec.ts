@@ -725,7 +725,7 @@ describe('VideoPlayerComponent', () => {
         syncStoreState({
             ...sampleChannel,
             http: {
-                'user-agent': 'IPTVnator Test',
+                'user-agent': 'Vivantia Nova Test',
                 referrer: 'https://referrer.example.com',
                 origin: 'https://origin.example.com',
             },
@@ -736,7 +736,7 @@ describe('VideoPlayerComponent', () => {
             title: 'Sample TV',
             isLive: true,
             headers: {
-                'user-agent': 'IPTVnator Test',
+                'user-agent': 'Vivantia Nova Test',
                 Referer: 'https://referrer.example.com',
                 Origin: 'https://origin.example.com',
             },
@@ -763,7 +763,7 @@ describe('VideoPlayerComponent', () => {
             {
                 url: 'https://archive.example.com/live.m3u8?utc=1',
                 title: 'Sample TV',
-                'user-agent': 'IPTVnator Test',
+                'user-agent': 'Vivantia Nova Test',
                 referer: 'https://referrer.example.com',
                 origin: 'https://origin.example.com',
             }

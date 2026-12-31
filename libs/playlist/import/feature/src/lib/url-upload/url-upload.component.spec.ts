@@ -87,7 +87,7 @@ describe('UrlUploadComponent', () => {
 
     it('clears the url playlist form', () => {
         component.form.setValue({
-            userAgent: 'IPTVnator-Test/1.0',
+            userAgent: 'Vivantia Nova-Test/1.0',
             playlistName: 'News',
             playlistUrl: 'http://example.org/playlist.m3u',
         });

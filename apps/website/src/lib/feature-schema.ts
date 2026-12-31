@@ -21,7 +21,7 @@ export function buildFeaturePageSchema(input: FeaturePageSchemaInput): Array<Rec
     {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
-      name: 'IPTVnator',
+      name: 'Vivantia Nova',
       applicationCategory: 'MultimediaApplication',
       applicationSubCategory: 'IPTV player',
       operatingSystem: 'Windows, macOS, Linux',
@@ -31,8 +31,8 @@ export function buildFeaturePageSchema(input: FeaturePageSchemaInput): Array<Rec
       isAccessibleForFree: true,
       license: `${REPO_URL}/blob/master/LICENSE`,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      author: { '@type': 'Person', name: '4gray', url: 'https://github.com/4gray' },
-      sameAs: [REPO_URL, 'https://t.me/iptvnator'],
+      author: { '@type': 'Organization', name: 'Vivantia Nova', url: 'https://github.com/Logistics622025/vivantia-novaIPTV' },
+      sameAs: [REPO_URL],
       description,
     },
     {
@@ -48,8 +48,8 @@ export function buildFeaturePageSchema(input: FeaturePageSchemaInput): Array<Rec
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'IPTVnator', item: absoluteUrl('/') },
-        { '@type': 'ListItem', position: 2, name: 'Features', item: absoluteUrl(FEATURES_HUB_HREF.replace('/iptvnator', '')) },
+        { '@type': 'ListItem', position: 1, name: 'Vivantia Nova', item: absoluteUrl('/') },
+        { '@type': 'ListItem', position: 2, name: 'Features', item: absoluteUrl(FEATURES_HUB_HREF.replace('/vivantia-novaIPTV', '')) },
         { '@type': 'ListItem', position: 3, name: feature.label, item: pageUrl },
       ],
     },

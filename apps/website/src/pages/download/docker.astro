@@ -23,17 +23,17 @@ const pageUrl = absoluteUrl('/download/docker/');
 const includeDrafts = import.meta.env.DEV || import.meta.env.PUBLIC_INCLUDE_DRAFTS === 'true';
 const GUIDE_SLUG = 'self-hosted-server-storage-guide';
 const guidePost = (await getCollection('blog')).find((post) => post.id === GUIDE_SLUG);
-const guideHref = guidePost && (includeDrafts || !guidePost.data.draft) ? `/iptvnator/blog/${GUIDE_SLUG}/` : null;
-const DOCKER_HUB_URL = 'https://hub.docker.com/r/4gray/iptvnator';
+const guideHref = guidePost && (includeDrafts || !guidePost.data.draft) ? `/vivantia-novaIPTV/blog/${GUIDE_SLUG}/` : null;
+const DOCKER_HUB_URL = 'https://github.com/Logistics622025/vivantia-novaIPTV/tree/master/docker';
 const DOCKER_README_URL = `${REPO_URL}/blob/master/docker/README.md`;
 const COMPOSE_URL = `${REPO_URL}/blob/master/docker/docker-compose.yml`;
 
-const title = 'Self-Host IPTVnator with Docker – The Browser Version';
+const title = 'Self-Host Vivantia Nova with Docker – The Browser Version';
 const description =
-  'Run IPTVnator in your browser from one Docker container: the web app and its backend in a single image, published for amd64 and arm64. One compose command, a library kept on the server for every device, the ports and variables that matter, what the browser version leaves out, and how to keep it updated.';
+  'Run Vivantia Nova in your browser from one Docker container: the web app and its backend in a single image, published for amd64 and arm64. One compose command, a library kept on the server for every device, the ports and variables that matter, what the browser version leaves out, and how to keep it updated.';
 
 const quickStart = [
-  'Install Docker and Docker Compose on the machine that will host IPTVnator. A home server, a NAS or a spare computer all work; the image is published for amd64 and arm64.',
+  'Install Docker and Docker Compose on the machine that will host Vivantia Nova. A home server, a NAS or a spare computer all work; the image is published for amd64 and arm64.',
   'Save the compose file from the repository, or copy the command below into a directory of your choice. It mounts a volume for the library database.',
   'Start the container. On the first run Docker pulls the image and creates the database; later runs start in seconds.',
   'Open the address in any browser and add your first source: an M3U playlist, an Xtream Codes login or a Stalker portal. Every other device that opens the same address sees the same library.',
@@ -41,7 +41,7 @@ const quickStart = [
 
 const composeSnippet = `services:
   iptvnator:
-    image: 4gray/iptvnator:latest
+    build: .  # from the repository docker/ folder; no published image yet
     restart: unless-stopped
     ports:
       - "4333:80"
@@ -89,7 +89,7 @@ const included = [
 ];
 
 const config = [
-  { term: 'Image', value: '4gray/iptvnator on Docker Hub, built for linux/amd64 and linux/arm64.' },
+  { term: 'Image', value: 'Build from source with Docker Compose; a published Vivantia Nova image is not available yet.' },
   { term: 'Port', value: 'The container listens on 80; the compose file maps it to 4333 on the host. Change the host side to taste.' },
   { term: 'CLIENT_URL', value: 'The origin browsers use to open the app, for CORS. Set it to your public URL behind a reverse proxy; several origins can be comma-separated.' },
   { term: 'BACKEND_URL', value: 'Where the app finds its backend. Keep the default /api for the bundled proxy.' },
@@ -142,7 +142,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'IPTVnator',
+    name: 'Vivantia Nova',
     applicationCategory: 'MultimediaApplication',
     applicationSubCategory: 'IPTV player',
     operatingSystem: 'Docker (linux/amd64, linux/arm64); any modern browser',
@@ -152,7 +152,7 @@ const jsonLd = [
     isAccessibleForFree: true,
     license: `${REPO_URL}/blob/master/LICENSE`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    author: { '@type': 'Person', name: '4gray', url: 'https://github.com/4gray' },
+    author: { '@type': 'Organization', name: 'Vivantia Nova', url: 'https://github.com/Logistics622025/vivantia-novaIPTV' },
     sameAs: [REPO_URL, DOCKER_HUB_URL],
     description,
   },
@@ -169,7 +169,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'IPTVnator', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 1, name: 'Vivantia Nova', item: absoluteUrl('/') },
       { '@type': 'ListItem', position: 2, name: 'Download', item: absoluteUrl('/download/') },
       { '@type': 'ListItem', position: 3, name: 'Docker', item: pageUrl },
     ],
@@ -180,24 +180,24 @@ const jsonLd = [
 <BaseLayout
   title={title}
   description={description}
-  keywords={['IPTVnator docker', 'self-hosted IPTV player', 'IPTV player docker', 'IPTV web player self-hosted', 'IPTV player browser', 'docker compose IPTV', 'open-source IPTV player']}
+  keywords={['Vivantia Nova docker', 'self-hosted IPTV player', 'IPTV player docker', 'IPTV web player self-hosted', 'IPTV player browser', 'docker compose IPTV', 'open-source IPTV player']}
   jsonLd={jsonLd}
 >
   <ScreenHero
-    trail={[{ label: 'Download', href: '/iptvnator/download/' }, { label: 'Docker' }]}
-    title="IPTVnator in a container"
-    lede="The browser version of IPTVnator ships as one Docker image: the web app plus the backend that fetches playlists and talks to portals. Run it on a home server, open it from any device on your network, and keep the desktop app for the features a browser cannot offer."
+    trail={[{ label: 'Download', href: '/vivantia-novaIPTV/download/' }, { label: 'Docker' }]}
+    title="Vivantia Nova in a container"
+    lede="The browser version of Vivantia Nova ships as one Docker image: the web app plus the backend that fetches playlists and talks to portals. Run it on a home server, open it from any device on your network, and keep the desktop app for the features a browser cannot offer."
     facts={['One image, no extra backend', 'One library for every device', 'amd64 & arm64', 'Port 4333 by default', 'Free & open source']}
     screenshot={{
-      src: '/iptvnator/screenshots/dashboard-cinematic.webp',
-      alt: 'The IPTVnator dashboard, which the browser version renders identically',
+      src: '/vivantia-novaIPTV/screenshots/dashboard-cinematic.webp',
+      alt: 'The Vivantia Nova dashboard, which the browser version renders identically',
       width: 1600,
       height: 1100,
     }}
   >
     <div slot="actions" class="flex flex-wrap gap-3">
       <a href="#quick-start" class="btn-primary">Quick start</a>
-      <a href={DOCKER_HUB_URL} rel="noopener" class="btn-secondary">4gray/iptvnator on Docker Hub</a>
+      <a href={DOCKER_HUB_URL} rel="noopener" class="btn-secondary">Docker setup in the repository</a>
     </div>
   </ScreenHero>
 
@@ -223,7 +223,7 @@ const jsonLd = [
     </div>
   </DownloadSection>
 
-  <DownloadSection id="included" title="One image," accent="two halves" lead="Everything the browser needs to run IPTVnator on its own, and nothing that needs a desktop.">
+  <DownloadSection id="included" title="One image," accent="two halves" lead="Everything the browser needs to run Vivantia Nova on its own, and nothing that needs a desktop.">
     <FeatureList items={included} />
   </DownloadSection>
 
@@ -238,7 +238,7 @@ const jsonLd = [
         </p>
         <p>
           The full side-by-side table is on the{' '}
-          <a href="/iptvnator/compare/desktop-vs-browser/" class="text-link">desktop vs browser comparison</a>.
+          <a href="/vivantia-novaIPTV/compare/desktop-vs-browser/" class="text-link">desktop vs browser comparison</a>.
         </p>
       </div>
       <Alert type="info" title="Data lives on the server">
@@ -296,8 +296,8 @@ const jsonLd = [
           ? [{ label: 'Self-hosting guide', href: guideHref, hint: 'Compose file for a NAS, the access token, HTTPS behind a reverse proxy, backups and updates.', icon: 'docs' as const }]
           : []),
         { label: 'docker/README.md', href: DOCKER_README_URL, hint: 'Runtime configuration, image tags, IPv6 and VPN notes, local validation.', icon: 'github' },
-        { label: 'Desktop app vs browser version', href: '/iptvnator/compare/desktop-vs-browser/', hint: 'The full capability table for the two editions.', icon: 'docs' },
-        { label: 'Download the desktop app', href: '/iptvnator/download/', hint: 'Windows, macOS and Linux builds with every desktop feature.', icon: 'download' },
+        { label: 'Desktop app vs browser version', href: '/vivantia-novaIPTV/compare/desktop-vs-browser/', hint: 'The full capability table for the two editions.', icon: 'docs' },
+        { label: 'Download the desktop app', href: '/vivantia-novaIPTV/download/', hint: 'Windows, macOS and Linux builds with every desktop feature.', icon: 'download' },
       ]}
     />
     <div class="mt-10">

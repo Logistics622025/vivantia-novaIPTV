@@ -127,7 +127,7 @@ export function CloudflarePairingDialog({
                         alt="Scan to sign in on your phone"
                     />
                     <p>
-                        On your paired Android phone, open IPTVnator Settings
+                        On your paired Android phone, open Vivantia Nova Settings
                         and select Scan QR code. Scan this code, approve the TV
                         and finish signing in on your phone.
                     </p>

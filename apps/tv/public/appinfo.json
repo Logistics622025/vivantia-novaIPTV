@@ -1,9 +1,9 @@
 {
-    "id": "com.iptvnator.tv.prototype",
-    "vendor": "IPTVnator",
+    "id": "com.vivantianova.tv",
+    "vendor": "Vivantia Nova",
     "type": "web",
     "main": "index.html",
-    "title": "IPTVnator TV",
+    "title": "Vivantia Nova TV",
     "icon": "icon.png",
     "largeIcon": "large-icon.png",
     "resolution": "1920x1080",
