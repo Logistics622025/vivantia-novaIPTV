@@ -110,7 +110,7 @@ const formatDate = (date: Date) =>
             <ol class="blocks">
               {lane.blocks.map((block) => (
                 <li style={`--x:${block.x}px;--row:${block.row}`} data-search={block.search}>
-                  <a href={`/iptvnator/blog/${block.id}/`} class:list={['block-link', block.isNew && 'is-new']} title={block.title}>
+                  <a href={`/vivantia-novaIPTV/blog/${block.id}/`} class:list={['block-link', block.isNew && 'is-new']} title={block.title}>
                     <span class="block-title">{block.title}</span>
                     <span class="block-date">
                       <time datetime={block.date.toISOString()}>{formatDate(block.date)}</time>

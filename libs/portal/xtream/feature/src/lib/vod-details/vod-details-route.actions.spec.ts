@@ -81,7 +81,7 @@ describe('VodDetailsRouteComponent fallback actions', () => {
     const activeSession = signal<unknown>(null);
     const currentPlaylist = signal({
         id: 'playlist-1',
-        userAgent: 'IPTVnator',
+        userAgent: 'Vivantia Nova',
         referrer: 'https://referrer.example',
         origin: 'https://origin.example',
     });
@@ -146,7 +146,7 @@ describe('VodDetailsRouteComponent fallback actions', () => {
         isFavorite.set(false);
         currentPlaylist.set({
             id: 'playlist-1',
-            userAgent: 'IPTVnator',
+            userAgent: 'Vivantia Nova',
             referrer: 'https://referrer.example',
             origin: 'https://origin.example',
         });
@@ -345,7 +345,7 @@ describe('VodDetailsRouteComponent fallback actions', () => {
     it('ignores catalog data owned by another playlist', () => {
         currentPlaylist.set({
             id: 'playlist-b',
-            userAgent: 'IPTVnator',
+            userAgent: 'Vivantia Nova',
             referrer: 'https://referrer.example',
             origin: 'https://origin.example',
         });
@@ -514,7 +514,7 @@ describe('VodDetailsRouteComponent fallback actions', () => {
                 headers: {
                     origin: 'https://origin.example',
                     referer: 'https://referrer.example',
-                    userAgent: 'IPTVnator',
+                    userAgent: 'Vivantia Nova',
                 },
                 title: 'Catalog movie',
                 posterUrl: 'https://example.com/catalog-poster.jpg',

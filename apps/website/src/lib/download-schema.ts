@@ -30,7 +30,7 @@ export function buildDownloadPageSchema(input: DownloadPageSchemaInput): Array<R
     {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
-      name: 'IPTVnator',
+      name: 'Vivantia Nova',
       applicationCategory: 'MultimediaApplication',
       applicationSubCategory: 'IPTV player',
       operatingSystem,
@@ -42,8 +42,8 @@ export function buildDownloadPageSchema(input: DownloadPageSchemaInput): Array<R
       isAccessibleForFree: true,
       license: `${REPO_URL}/blob/master/LICENSE`,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      author: { '@type': 'Person', name: '4gray', url: 'https://github.com/4gray' },
-      sameAs: [REPO_URL, 'https://t.me/iptvnator'],
+      author: { '@type': 'Organization', name: 'Vivantia Nova', url: 'https://github.com/Logistics622025/vivantia-novaIPTV' },
+      sameAs: [REPO_URL],
       description,
     },
     {
@@ -59,7 +59,7 @@ export function buildDownloadPageSchema(input: DownloadPageSchemaInput): Array<R
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'IPTVnator', item: absoluteUrl('/') },
+        { '@type': 'ListItem', position: 1, name: 'Vivantia Nova', item: absoluteUrl('/') },
         { '@type': 'ListItem', position: 2, name: 'Download', item: absoluteUrl('/download/') },
         { '@type': 'ListItem', position: 3, name: PLATFORM_LABELS[platform], item: pageUrl },
       ],

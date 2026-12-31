@@ -1,10 +1,10 @@
 ---
 const navLinks = [
-  { label: 'Features', href: '/iptvnator/features/' },
-  { label: 'Guides', href: '/iptvnator/guides/' },
-  { label: 'Compare', href: '/iptvnator/compare/' },
-  { label: 'Download', href: '/iptvnator/download/' },
-  { label: 'Blog', href: '/iptvnator/blog/' },
+  { label: 'Features', href: '/vivantia-novaIPTV/features/' },
+  { label: 'Guides', href: '/vivantia-novaIPTV/guides/' },
+  { label: 'Compare', href: '/vivantia-novaIPTV/compare/' },
+  { label: 'Download', href: '/vivantia-novaIPTV/download/' },
+  { label: 'Blog', href: '/vivantia-novaIPTV/blog/' },
 ].map((link) => ({ ...link, current: Astro.url.pathname.startsWith(link.href) ? ('page' as const) : undefined }));
 
 const GITHUB_ICON =
@@ -13,9 +13,9 @@ const GITHUB_ICON =
 
 <header id="site-header" class="fixed top-0 z-50 w-full transition-colors duration-200">
   <nav aria-label="Main" class="wrap flex items-center gap-8 py-3">
-    <a href="/iptvnator/" class="flex min-h-11 items-center gap-2.5">
-      <img src="/iptvnator/favicon-256x256.png" alt="" width="28" height="28" class="h-7 w-7" />
-      <span class="font-display text-xl font-bold text-surface-50">IPTVnator</span>
+    <a href="/vivantia-novaIPTV/" class="flex min-h-11 items-center gap-2.5">
+      <img src="/vivantia-novaIPTV/favicon-256x256.png" alt="" width="28" height="28" class="h-7 w-7" />
+      <span class="font-display text-xl font-bold text-surface-50">Vivantia Nova</span>
     </a>
 
     <div class="hidden items-center gap-1 lg:flex">
@@ -29,7 +29,7 @@ const GITHUB_ICON =
     </div>
 
     <a
-      href="https://github.com/4gray/iptvnator"
+      href="https://github.com/Logistics622025/vivantia-novaIPTV"
       target="_blank"
       rel="noopener noreferrer"
       class="nav-link ml-auto hidden gap-2 lg:inline-flex"
@@ -65,7 +65,7 @@ const GITHUB_ICON =
         </a>
       ))
     }
-    <a href="https://github.com/4gray/iptvnator" target="_blank" rel="noopener noreferrer" class="nav-link flex w-full text-lg">GitHub</a>
+    <a href="https://github.com/Logistics622025/vivantia-novaIPTV" target="_blank" rel="noopener noreferrer" class="nav-link flex w-full text-lg">GitHub</a>
   </div>
 </header>
 

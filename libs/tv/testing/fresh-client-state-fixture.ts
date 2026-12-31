@@ -1,7 +1,7 @@
 import type { TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 
-export const owner = 'com.iptvnator.tv.serverclient';
+export const owner = 'com.vivantianova.tv.serverclient';
 export const kind = owner + '.serverclient-state:1';
 const global = globalThis as Record<string, unknown>;
 

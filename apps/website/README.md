@@ -1,6 +1,6 @@
-# IPTVnator Website
+# Vivantia Nova Website
 
-The website is an Astro static site deployed to GitHub Pages at `https://4gray.github.io/iptvnator/`.
+The website is an Astro static site deployed to GitHub Pages at `https://github.com/Logistics622025/vivantia-novaIPTV`.
 
 ## Homepage and README screenshots
 
@@ -74,7 +74,7 @@ channels or provider content (`epg.png`, `v0-19-xtream-category-grid.png`).
 ## Blog Comments
 
 Blog posts render Giscus comments from `apps/website/src/components/GiscusComments.astro`.
-Giscus stores comments in GitHub Discussions for `4gray/iptvnator` and maps each page to a discussion by `pathname`, including the GitHub Pages base path such as `/iptvnator/blog/why-external-players-help/`.
+Giscus stores comments in GitHub Discussions for `4gray/iptvnator` and maps each page to a discussion by `pathname`, including the GitHub Pages base path such as `/vivantia-novaIPTV/blog/why-external-players-help/`.
 
 The embed is **click-to-load**: the configuration sits as `data-*` attributes on a
 "Show comments" button and the `giscus.app` script is created only when a reader
@@ -128,7 +128,7 @@ the site from needing a consent banner.
 `/download/` plus `/download/windows/`, `/download/macos/`, `/download/linux/`
 and `/download/docker/` (the self-hosted browser version: quick start, variables,
 tags, FAQ, with `docker/README.md` as the reference behind it) are landing pages (`apps/website/src/pages/download/`). They exist for
-search visibility on "IPTVnator <OS> download" style queries and help users
+search visibility on "Vivantia Nova <OS> download" style queries and help users
 choose among the GitHub release assets. Each carries OS-specific install steps,
 requirements, an FAQ and `SoftwareApplication` / `FAQPage` / `BreadcrumbList`
 structured data. Shared pieces live in `src/components/download/` and reuse the
@@ -143,8 +143,8 @@ outside the desktop release resolver.
 
 After the Astro build, the Pages workflow runs
 `node tools/release/webos-repository.mjs` on Ubuntu with authenticated
-`gh`, `ar` and `tar`. It adds the [Stable catalog](https://4gray.github.io/iptvnator/webos/repo.json)
-and icon to `dist/apps/website/webos/` and the [Nightly catalog](https://4gray.github.io/iptvnator/webos/nightly/repo.json)
+`gh`, `ar` and `tar`. It adds the [Stable catalog](https://github.com/Logistics622025/vivantia-novaIPTVwebos/repo.json)
+and icon to `dist/apps/website/webos/` and the [Nightly catalog](https://github.com/Logistics622025/vivantia-novaIPTVwebos/nightly/repo.json)
 and icon to its `nightly/` subdirectory. Each links to its own verified IPK
 on GitHub Releases. Offline site builds skip this network step. See the
 [release pipeline](../../docs/architecture/release-pipeline.md#nightly-homebrew-channel-repository)
@@ -155,7 +155,7 @@ for triggers and retries.
 Direct asset links need the release version, so `src/lib/downloads.ts`
 resolves it at build time:
 
-1. `GET https://api.github.com/repos/4gray/iptvnator/releases/latest` (8 s
+1. `GET https://api.github.com/repos/Logistics622025/vivantia-novaIPTV/releases/latest` (8 s
    timeout). The asset list from the *published* release is authoritative:
    options whose file is missing are dropped, sizes and the publish date come
    from the API. `deploy-website.yml` passes `GITHUB_TOKEN` to the build so
@@ -216,7 +216,7 @@ Evergreen how-to posts live in the blog collection next to release notes
 
 - **`ContentDisclaimer`.** Every guide opens with
   `src/components/blog/ContentDisclaimer.astro` right after its intro: the
-  `general` variant states that IPTVnator ships no content, the `offline`
+  `general` variant states that Vivantia Nova ships no content, the `offline`
   variant (downloads, recordings) adds what the feature is for and that keeping
   a copy is governed by the provider's terms and local law. Reuse it instead of
   rewriting the notice per post, and keep the surrounding prose to "content you
@@ -330,7 +330,7 @@ screenshots that show real channel names.
 (`m3u-vs-xtream-vs-stalker`, `playback-engines`, `desktop-vs-browser`,
 `iptvnator-vs-vlc`, `iptvnator-vs-kodi`, `computer-vs-tv-box`) live in
 `apps/website/src/pages/compare/`; the registry is
-`src/lib/comparisons.ts`. Most of them compare IPTVnator's own options against
+`src/lib/comparisons.ts`. Most of them compare Vivantia Nova's own options against
 each other, so every claim is checkable against this repository.
 
 Each page opens with a one-paragraph verdict (`CompareHero`), carries at least
@@ -355,7 +355,7 @@ technical one. Where it has been made, the page follows stricter rules, and
   that something is missing unless it was actually checked,
 - no third-party logos, brand styling, download links or affiliate links.
 
-Prefer describing what IPTVnator does and letting the difference speak. The
+Prefer describing what Vivantia Nova does and letting the difference speak. The
 comparison that works best is the one where the other project is a partner
 rather than a rival: `iptvnator-vs-vlc` ends on the external-player
 integration, because that is the honest answer.

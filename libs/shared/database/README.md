@@ -1,6 +1,6 @@
 # Database
 
-Shared database library for IPTVnator providing Drizzle ORM schema and connection utilities.
+Shared database library for Vivantia Nova providing Drizzle ORM schema and connection utilities.
 
 ## Usage
 

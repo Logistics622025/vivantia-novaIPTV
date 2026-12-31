@@ -225,7 +225,7 @@ test('legacy packaged webOS uses typed native claim transport with no browser fa
         call(uri: string, body: string) {
             assert.equal(
                 uri,
-                'luna://com.iptvnator.tv.prototype.service/libraryPairing'
+                'luna://com.vivantianova.tv.service/libraryPairing'
             );
             const input = JSON.parse(body);
             requests.push(input);
@@ -251,9 +251,9 @@ test('legacy packaged webOS uses typed native claim transport with no browser fa
         value: {
             location: {
                 protocol: 'file:',
-                origin: 'file://com.iptvnator.tv.prototype',
+                origin: 'file://com.vivantianova.tv',
             },
-            PalmSystem: { identifier: 'com.iptvnator.tv.prototype' },
+            PalmSystem: { identifier: 'com.vivantianova.tv' },
             PalmServiceBridge: Bridge,
             __IPTVNATOR_LEGACY_FETCH__: true,
         },

@@ -129,7 +129,7 @@ for (const outcome of [
                 );
                 assert.deepEqual(JSON.parse(String(init.body)), {
                     inviteId: '',
-                    name: 'IPTVnator TV',
+                    name: 'Vivantia Nova TV',
                 });
                 if (outcome === 'cancelled') abort.abort();
                 return new Response(null, {

@@ -1,6 +1,6 @@
 {
-    "appId": "com.fourgray.iptvnator",
-    "productName": "IPTVnator",
+    "appId": "com.vivantianova.app",
+    "productName": "Vivantia Nova",
     "artifactName": "${name}-${version}-${os}-${arch}.${ext}",
     "fileAssociations": [
         {
@@ -21,8 +21,8 @@
     "publish": [
         {
             "provider": "github",
-            "owner": "4gray",
-            "repo": "iptvnator"
+            "owner": "Logistics622025",
+            "repo": "vivantia-novaIPTV"
         }
     ],
     "directories": {
@@ -67,9 +67,9 @@
         "**/embedded-mpv-runtime.json"
     ],
     "extraMetadata": {
-        "name": "iptvnator",
-        "productName": "IPTVnator",
-        "desktopName": "iptvnator",
+        "name": "vivantia-nova",
+        "productName": "Vivantia Nova",
+        "desktopName": "vivantia-nova",
         "main": "electron-backend/main.js"
     },
     "extraResources": ["dist/apps/electron-backend/workers"],
@@ -86,7 +86,7 @@
         ],
         "category": "public.app-category.video",
         "extendInfo": {
-            "NSLocalNetworkUsageDescription": "IPTVnator connects to servers and media sources on your local network."
+            "NSLocalNetworkUsageDescription": "Vivantia Nova connects to servers and media sources on your local network."
         },
         "forceCodeSigning": true,
         "gatekeeperAssess": false,
@@ -98,7 +98,7 @@
     },
     "linux": {
         "category": "AudioVideo;Video",
-        "executableName": "iptvnator",
+        "executableName": "vivantia-nova",
         "executableArgs": ["--ozone-platform=x11"],
         "target": [
             {
@@ -135,9 +135,9 @@
     "appImage": {
         "desktop": {
             "entry": {
-                "X-AppImage-Name": "IPTVnator",
-                "X-AppImage-Homepage": "https://github.com/4gray/iptvnator",
-                "X-AppImage-UpdateURL": "https://github.com/4gray/iptvnator"
+                "X-AppImage-Name": "Vivantia Nova",
+                "X-AppImage-Homepage": "https://github.com/Logistics622025/vivantia-novaIPTV",
+                "X-AppImage-UpdateURL": "https://github.com/Logistics622025/vivantia-novaIPTV"
             }
         }
     },
@@ -161,8 +161,8 @@
         ],
         "files": [
             [
-                "dist/packaging/com.fourgray.iptvnator.metainfo.xml",
-                "/share/metainfo/com.fourgray.iptvnator.metainfo.xml"
+                "dist/packaging/com.vivantianova.app.metainfo.xml",
+                "/share/metainfo/com.vivantianova.app.metainfo.xml"
             ]
         ]
     },

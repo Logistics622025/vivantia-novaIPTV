@@ -44,7 +44,7 @@ export function TvApp({ buildInfo }: { buildInfo: TvBuildInfo }) {
                         class="source-form storage-recovery"
                         aria-label="Saved TV data"
                     >
-                        <h1>IPTVnator TV</h1>
+                        <h1>Vivantia Nova TV</h1>
                         {session.storageError ? (
                             <>
                                 <p role="alert">{session.storageError}</p>

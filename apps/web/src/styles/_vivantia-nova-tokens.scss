@@ -1,0 +1,32 @@
+// Vivantia Nova design tokens — single source of truth for the rebrand.
+// Gold gradient sampled from the logo: #ffdf92 -> #ebbb66 -> #d19841 on
+// deep ink. Consumed via the --app-* variables in ../_theme-palettes.scss
+// (web/desktop) and mirrored in apps/tv/src/tokens.css (LG/Samsung TV).
+$vn-gold-100: #fff3d6;
+$vn-gold-200: #ffdf92;
+$vn-gold-300: #f5ce7e;
+$vn-gold-400: #ebbb66;
+$vn-gold-500: #dfa94f;
+$vn-gold-600: #d19841;
+$vn-gold-700: #a9782e;
+$vn-ink-950: #05070d;
+$vn-ink-900: #0a0e1a;
+$vn-ink-850: #0e1424;
+$vn-ink-800: #141b30;
+$vn-ink-700: #1e2947;
+$vn-ink-600: #2a375c;
+$vn-text-primary: #f7f3e8;
+$vn-text-secondary: #c9c2b0;
+$vn-text-muted: #8e94a8;
+$vn-text-on-gold: #1a1204;
+$vn-live: #ff4d5e;
+$vn-success: #2ed3a3;
+$vn-warning: #ffb020;
+$vn-danger: #ff5a5a;
+$vn-gradient-gold: linear-gradient(135deg, #ffdf92 0%, #ebbb66 48%, #d19841 100%);
+$vn-radius-sm: 10px;
+$vn-radius-md: 16px;
+$vn-radius-lg: 22px;
+$vn-radius-xl: 28px;
+$vn-shadow-card: 0 18px 50px rgba(0, 0, 0, 0.45);
+$vn-shadow-focus-tv: 0 0 0 3px #ffdf92, 0 0 0 6px rgba(209, 152, 65, 0.45);

@@ -53,7 +53,7 @@ const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', {
 });
 
 /** Served from the site: an avatar fetched from GitHub would report every reader to them. */
-const AUTHOR_AVATAR_URL = '/iptvnator/author-4gray.jpg';
+const AUTHOR_AVATAR_URL = '/vivantia-novaIPTV/favicon-256x256.png';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 const blogPostSchema = {
   '@context': 'https://schema.org',
@@ -65,15 +65,15 @@ const blogPostSchema = {
   author: {
     '@type': 'Person',
     name: author,
-    url: 'https://github.com/4gray',
+    url: 'https://github.com/Logistics622025/vivantia-novaIPTV',
   },
   publisher: {
     '@type': 'Organization',
-    name: 'IPTVnator',
-    url: 'https://4gray.github.io/iptvnator/',
+    name: 'Vivantia Nova',
+    url: 'https://github.com/Logistics622025/vivantia-novaIPTV',
     logo: {
       '@type': 'ImageObject',
-      url: 'https://4gray.github.io/iptvnator/favicon-256x256.png',
+      url: 'https://github.com/Logistics622025/vivantia-novaIPTVfavicon-256x256.png',
     },
   },
   mainEntityOfPage: canonicalURL,
@@ -95,7 +95,7 @@ const jsonLd = faqSchema ? [blogPostSchema, faqSchema] : blogPostSchema;
 ---
 
 <BaseLayout
-  title={`${title} | IPTVnator Blog`}
+  title={`${title} | Vivantia Nova Blog`}
   description={description}
   image={heroImage}
   type="article"
@@ -107,7 +107,7 @@ const jsonLd = faqSchema ? [blogPostSchema, faqSchema] : blogPostSchema;
   <article class="wrap pb-24 pt-28 lg:pt-32">
     <div class:list={['mx-auto max-w-3xl', toc.length > 0 && 'post-grid']}>
       <div class="min-w-0">
-        <a href="/iptvnator/blog/" class="inline-flex min-h-11 items-center text-base text-surface-300 transition-colors hover:text-surface-50">Back to blog</a>
+        <a href="/vivantia-novaIPTV/blog/" class="inline-flex min-h-11 items-center text-base text-surface-300 transition-colors hover:text-surface-50">Back to blog</a>
 
         <header class="mt-5">
           <h1 class="font-display text-4xl font-extrabold text-surface-50 sm:text-5xl">{title}</h1>

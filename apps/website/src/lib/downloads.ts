@@ -15,7 +15,7 @@ import type { DownloadPlatform } from './platforms';
 
 const FALLBACK_VERSION = __IPTVNATOR_RELEASED_VERSION__;
 
-export const GITHUB_REPO = '4gray/iptvnator';
+export const GITHUB_REPO = 'Logistics622025/vivantia-novaIPTV';
 export const REPO_URL = `https://github.com/${GITHUB_REPO}`;
 export const RELEASES_URL = `${REPO_URL}/releases`;
 export const LATEST_RELEASE_URL = `${RELEASES_URL}/latest`;

@@ -5,7 +5,7 @@ import {
     type ServerStateStore,
 } from './db8-server-state-store';
 
-const owner = 'com.iptvnator.tv.serverclient';
+const owner = 'com.vivantianova.tv.serverclient';
 const invalid = () =>
     new Error('Private beta TV storage could not be verified.');
 type State = Record<string, unknown>;

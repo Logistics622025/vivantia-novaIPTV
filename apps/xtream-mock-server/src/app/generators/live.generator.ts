@@ -90,7 +90,7 @@ export function generateEpgListings(streamId: number): RawEpgListing[] {
             id: programme.id,
             epgId: channelId,
             title: programme.title,
-            description: `${programme.title}, part of the fictional IPTVnator schedule.`,
+            description: `${programme.title}, part of the fictional Vivantia Nova schedule.`,
             startTimestamp: programme.start,
             stopTimestamp: programme.stop,
             channelId,

@@ -24,8 +24,8 @@ const GOLD = '#ffcf5c';
 const VIOLET = '#a99bff';
 const WARM = '#ff8a5c';
 
-const SHOTS = '/iptvnator/screenshots';
-const GUIDE_SHOTS = '/iptvnator/blog/guides/screenshots';
+const SHOTS = '/vivantia-novaIPTV/screenshots';
+const GUIDE_SHOTS = '/vivantia-novaIPTV/blog/guides/screenshots';
 const published = new Set((await getCollection('blog', (post) => !post.data.draft)).map((post) => post.id));
 const guideCount = GUIDE_GROUPS.flatMap((group) => group.posts).filter((id) => published.has(id)).length;
 
@@ -33,12 +33,12 @@ export const CHANNELS: readonly Channel[] = [
   {
     id: 'on-air',
     name: 'On air',
-    note: 'What IPTVnator is',
+    note: 'What Vivantia Nova is',
     color: BLUE,
     title: 'Every playlist, one player.',
     text: 'Paste the link, login or MAC address your provider gave you. Live TV with a guide, movies and series, on your computer, your TV or in a browser.',
-    image: { src: `${SHOTS}/dashboard-cinematic.webp`, alt: 'IPTVnator dashboard with a featured film, continue watching and live favorites', width: 1600, height: 1100 },
-    more: { label: 'All platforms', href: '/iptvnator/download/' },
+    image: { src: `${SHOTS}/dashboard-cinematic.webp`, alt: 'Vivantia Nova dashboard with a featured film, continue watching and live favorites', width: 1600, height: 1100 },
+    more: { label: 'All platforms', href: '/vivantia-novaIPTV/download/' },
   },
   {
     id: 'live-tv',
@@ -77,7 +77,7 @@ export const CHANNELS: readonly Channel[] = [
     color: WARM,
     title: 'The couch is a channel too.',
     text: 'LG and Samsung apps that need no home server, and your phone as the remote.',
-    image: { src: `${SHOTS}/tv-home-cinematic.webp`, alt: 'IPTVnator TV Home featuring The Bellora Job above a row of film posters', width: 1600, height: 900 },
+    image: { src: `${SHOTS}/tv-home-cinematic.webp`, alt: 'Vivantia Nova TV Home featuring The Bellora Job above a row of film posters', width: 1600, height: 900 },
     more: { label: 'More on TVs', href: '#tv' },
   },
   {
@@ -87,8 +87,8 @@ export const CHANNELS: readonly Channel[] = [
     color: VIOLET,
     title: 'Pick a task, start there.',
     text: 'Connect a source, fix the schedule, get a stubborn stream to play. Each guide covers one job.',
-    image: { src: `${SHOTS}/favorites-cinematic.webp`, alt: 'Favorite films in IPTVnator with the Movies tab selected', width: 1600, height: 1000 },
-    more: { label: 'Open the guides', href: '/iptvnator/guides/' },
+    image: { src: `${SHOTS}/favorites-cinematic.webp`, alt: 'Favorite films in Vivantia Nova with the Movies tab selected', width: 1600, height: 1000 },
+    more: { label: 'Open the guides', href: '/vivantia-novaIPTV/guides/' },
   },
   {
     id: 'download',
@@ -98,7 +98,7 @@ export const CHANNELS: readonly Channel[] = [
     title: 'Free, with no account.',
     text: 'Installers for Windows, macOS and Linux, a Docker image for the browser, and builds for your TV.',
     image: { src: `${SHOTS}/dashboard-themes.webp`, alt: 'The dashboard split diagonally between the light and the dark theme', width: 1600, height: 1100 },
-    more: { label: 'See every download', href: '/iptvnator/download/' },
+    more: { label: 'See every download', href: '/vivantia-novaIPTV/download/' },
   },
 ];
 

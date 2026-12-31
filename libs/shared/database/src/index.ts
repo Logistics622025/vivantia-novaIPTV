@@ -1,5 +1,5 @@
 /**
- * Shared Database module for IPTVnator
+ * Shared Database module for Vivantia Nova
  * Provides Drizzle ORM schema and connection utilities for SQLite database
  */
 

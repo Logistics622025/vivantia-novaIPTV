@@ -10,9 +10,9 @@ export const PLATFORM_LABELS: Record<DownloadPlatform, string> = {
 
 /** Site-relative download page per platform (includes the GitHub Pages base). */
 export const PLATFORM_PAGES: Record<DownloadPlatform, string> = {
-  windows: '/iptvnator/download/windows/',
-  macos: '/iptvnator/download/macos/',
-  linux: '/iptvnator/download/linux/',
+  windows: '/vivantia-novaIPTV/download/windows/',
+  macos: '/vivantia-novaIPTV/download/macos/',
+  linux: '/vivantia-novaIPTV/download/linux/',
 };
 
 /** 24×24 `fill="currentColor"` icon paths shared by the download CTA and the download pages. */

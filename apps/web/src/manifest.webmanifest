@@ -1,13 +1,15 @@
 {
-    "name": "IPTVnator",
-    "description": "IPTVnator is a tool to watch and manage your IPTV playlists.",
-    "short_name": "IPTVnator",
-    "theme_color": "#1b1c1c",
-    "background_color": "#1b1c1c",
+    "name": "Vivantia Nova",
+    "description": "Vivantia Nova is a cinema-grade player for your IPTV playlists.",
+    "short_name": "Vivantia Nova",
+    "theme_color": "#05070D",
+    "background_color": "#05070D",
     "display": "standalone",
     "scope": "./",
     "start_url": "./",
-    "categories": ["video"],
+    "categories": [
+        "video"
+    ],
     "icons": [
         {
             "src": "assets/icons/android-chrome-192x192.png",

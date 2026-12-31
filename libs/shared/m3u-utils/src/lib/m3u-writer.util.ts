@@ -25,7 +25,7 @@ function clean(value: string): string {
     return value.replace(/[\r\n"]+/g, ' ').trim();
 }
 
-/** Writes a playlist that other players and IPTVnator itself can import. */
+/** Writes a playlist that other players and Vivantia Nova itself can import. */
 export function buildM3uPlaylist(entries: readonly M3uExportEntry[]): string {
     const blocks = entries
         .filter((entry) => entry.url.trim())

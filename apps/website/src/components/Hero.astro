@@ -69,11 +69,11 @@ const progress = elapsed === null ? null : Math.min(Math.max(elapsed * 100, 3), 
       <p class="mt-5 max-w-xl text-lg leading-relaxed text-surface-100 sm:text-xl sm:leading-relaxed" data-hero-text>{first.text}</p>
 
       <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" data-hero-cta>
-        <a href="/iptvnator/download/" class="btn-primary sm:px-6" data-hero-primary>
+        <a href="/vivantia-novaIPTV/download/" class="btn-primary sm:px-6" data-hero-primary>
           <span data-hero-primary-label>Download for desktop</span>
         </a>
         <a href={first.more.href} class="btn-secondary" data-hero-secondary>{first.more.label}</a>
-        <a href="/iptvnator/download/docker/" class="text-link inline-flex min-h-11 items-center sm:ml-2" data-hero-docker>Self-host the web app</a>
+        <a href="/vivantia-novaIPTV/download/docker/" class="text-link inline-flex min-h-11 items-center sm:ml-2" data-hero-docker>Self-host the web app</a>
       </div>
     </div>
 
@@ -150,7 +150,7 @@ const progress = elapsed === null ? null : Math.min(Math.max(elapsed * 100, 3), 
       primary.href = PLATFORM_PAGES[platform];
       primaryLabel.textContent = `Download for ${PLATFORM_LABELS[platform]}`;
     } else if (isPhone()) {
-      primary.href = '/iptvnator/download/#tv';
+      primary.href = '/vivantia-novaIPTV/download/#tv';
       primaryLabel.textContent = 'Put it on your TV';
       secondary.textContent = 'Desktop downloads';
     }

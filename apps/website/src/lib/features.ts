@@ -33,44 +33,44 @@ export const FEATURES: readonly FeatureEntry[] = [
     label: 'M3U playlist player',
     summary:
       'Load M3U and M3U8 playlists from a link, a file or text, and browse tens of thousands of channels with groups, favorites and search.',
-    href: '/iptvnator/features/m3u-player/',
-    guide: { href: '/iptvnator/blog/m3u-playlist-epg-setup-guide/', label: 'M3U and EPG setup guide' },
+    href: '/vivantia-novaIPTV/features/m3u-player/',
+    guide: { href: '/vivantia-novaIPTV/blog/m3u-playlist-epg-setup-guide/', label: 'M3U and EPG setup guide' },
   },
   {
     slug: 'xtream-codes-player',
     label: 'Xtream Codes player',
     summary:
       'Sign in with server URL, username and password for live TV, movies and series with posters, details, catch-up and offline downloads.',
-    href: '/iptvnator/features/xtream-codes-player/',
-    guide: { href: '/iptvnator/blog/xtream-codes-setup-guide/', label: 'Xtream Codes setup guide' },
+    href: '/vivantia-novaIPTV/features/xtream-codes-player/',
+    guide: { href: '/vivantia-novaIPTV/blog/xtream-codes-setup-guide/', label: 'Xtream Codes setup guide' },
   },
   {
     slug: 'stalker-portal-player',
     label: 'Stalker portal player',
     summary:
       'Connect Stalker and Ministra portals by MAC address, the way a MAG box does, with live TV, radio, movies, series and an account page.',
-    href: '/iptvnator/features/stalker-portal-player/',
-    guide: { href: '/iptvnator/blog/stalker-portal-setup-guide/', label: 'Stalker portal setup guide' },
+    href: '/vivantia-novaIPTV/features/stalker-portal-player/',
+    guide: { href: '/vivantia-novaIPTV/blog/stalker-portal-setup-guide/', label: 'Stalker portal setup guide' },
   },
   {
     slug: 'epg',
     label: 'TV guide (EPG)',
     summary:
       'XMLTV files and portal schedules become a program guide: now and next in every list, a timeline under the player, and catch-up for archived programs.',
-    href: '/iptvnator/features/epg/',
-    guide: { href: '/iptvnator/blog/m3u-playlist-epg-setup-guide/', label: 'M3U and EPG setup guide' },
+    href: '/vivantia-novaIPTV/features/epg/',
+    guide: { href: '/vivantia-novaIPTV/blog/m3u-playlist-epg-setup-guide/', label: 'M3U and EPG setup guide' },
   },
   {
     slug: 'remote-control',
     label: 'Phone remote control',
     summary:
       'The desktop app serves a web remote to any phone on your network: channel up and down, direct numbers, volume, and a now-playing panel.',
-    href: '/iptvnator/features/remote-control/',
-    guide: { href: '/iptvnator/blog/remote-control-guide/', label: 'Phone remote control guide' },
+    href: '/vivantia-novaIPTV/features/remote-control/',
+    guide: { href: '/vivantia-novaIPTV/blog/remote-control-guide/', label: 'Phone remote control guide' },
   },
 ];
 
-export const FEATURES_HUB_HREF = '/iptvnator/features/';
+export const FEATURES_HUB_HREF = '/vivantia-novaIPTV/features/';
 
 export function featureBySlug(slug: FeatureSlug): FeatureEntry {
   const entry = FEATURES.find((feature) => feature.slug === slug);

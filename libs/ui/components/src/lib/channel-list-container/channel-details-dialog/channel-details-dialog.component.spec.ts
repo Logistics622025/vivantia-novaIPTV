@@ -29,7 +29,7 @@ describe('ChannelDetailsDialogComponent', () => {
         http: {
             origin: 'https://provider.example.com',
             referrer: 'https://provider.example.com/list',
-            'user-agent': 'IPTVnator Test',
+            'user-agent': 'Vivantia Nova Test',
         },
         id: 'channel-1',
         name: 'News One',
