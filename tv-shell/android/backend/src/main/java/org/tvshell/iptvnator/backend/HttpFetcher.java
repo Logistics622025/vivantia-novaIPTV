@@ -39,7 +39,7 @@ import javax.net.ssl.SSLPeerUnverifiedException;
  */
 public class HttpFetcher {
 
-    /** User-Agent some Xtream panels require (XTREAM_CLIENT_USER_AGENT in IPTVnator). */
+    /** User-Agent some Xtream panels require (XTREAM_CLIENT_USER_AGENT in Vivantia Nova). */
     public static final String DEFAULT_USER_AGENT = "VLC/3.0.18 LibVLC/3.0.18";
     private static final int MAX_REDIRECTS = 5;
     /**

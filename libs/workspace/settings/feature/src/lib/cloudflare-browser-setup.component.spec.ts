@@ -203,7 +203,7 @@ describe('Cloudflare browser setup UI', () => {
         await second.componentInstance.send({ action: 'status' });
         second.detectChanges();
         expect(second.nativeElement.textContent).toContain(
-            'IPTVnator could not remove'
+            'Vivantia Nova could not remove'
         );
         expect(second.nativeElement.textContent).toContain(
             'Closing temporary authorization'

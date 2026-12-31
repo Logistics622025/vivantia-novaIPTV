@@ -109,7 +109,7 @@ export function writeElectronPackageMetadata({
 
 // Flatpak reads the first AppStream release, independently of Electron's version.
 function writeFlatpakMetainfo(root, version) {
-    const name = 'com.fourgray.iptvnator.metainfo.xml';
+    const name = 'com.vivantianova.app.metainfo.xml';
     const template = fs.readFileSync(
         path.join(root, 'apps/electron-backend/linux', name),
         'utf8'

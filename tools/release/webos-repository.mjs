@@ -122,7 +122,7 @@ export function buildRepository(pkg, bytes, output) {
     mkdirSync(folder, { recursive: true });
     writeFileSync(join(folder, icon), read(icon));
     const iconUri = [base, pkg.directory, icon].filter(Boolean).join('/');
-    const shortDescription = `IPTVnator TV · ${pkg.label}`;
+    const shortDescription = `Vivantia Nova TV · ${pkg.label}`;
     const manifest = {
         id,
         title,

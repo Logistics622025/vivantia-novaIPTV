@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * The IPTVnator web-backend contract, embedded in the TV shell.
+ * The Vivantia Nova web-backend contract, embedded in the TV shell.
  *
  * Routes (all under the {@code /api} prefix the PWA is configured with):
  * <pre>

@@ -5,7 +5,7 @@ import { createLogger } from '@iptvnator/shared/logging';
 
 const logger = createLogger('App update');
 
-const RELEASES_URL = 'https://api.github.com/repos/4gray/iptvnator/releases';
+const RELEASES_URL = 'https://api.github.com/repos/Logistics622025/vivantia-novaIPTV/releases';
 
 /** How long a fetched version is reused before GitHub is asked again. */
 const LATEST_VERSION_TTL_MS = 10 * 60 * 1000;

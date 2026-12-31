@@ -6,7 +6,7 @@ import {
 import { TestBed } from '@angular/core/testing';
 import { SettingsAppVersionService } from './settings-app-version.service';
 
-const LIST_URL = 'https://api.github.com/repos/4gray/iptvnator/releases';
+const LIST_URL = 'https://api.github.com/repos/Logistics622025/vivantia-novaIPTV/releases';
 const LATEST_URL = `${LIST_URL}/latest`;
 const KILL_SWITCH_KEY = 'app-version:latest-release';
 const TEN_MINUTES_MS = 10 * 60 * 1000;

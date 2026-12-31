@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts the mock provider and the dev server serving a built IPTVnator PWA.
+# Starts the mock provider and the dev server serving a built Vivantia Nova PWA.
 #   WWW=/path/to/dist/apps/web ./run-dev.sh
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"

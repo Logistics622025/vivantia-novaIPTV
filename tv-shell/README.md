@@ -1,22 +1,22 @@
-# IPTVnator (Android and Fire TV)
+# Vivantia Nova (Android and Fire TV)
 
-**IPTVnator for Android and Fire TV** is an experimental platform build. It runs the
-**IPTVnator browser app** on Android phones, tablets, TV boxes and Fire TV sticks.
+**Vivantia Nova for Android and Fire TV** is an experimental platform build. It runs the
+**Vivantia Nova browser app** on Android phones, tablets, TV boxes and Fire TV sticks.
 The Java backend is embedded in the APK for standalone use.
-The Android build shares the IPTVnator name and web interface with desktop
+The Android build shares the Vivantia Nova name and web interface with desktop
 and PWA builds. _[Version française](README.fr.md)._
 
 ```
 APK
 ├── full-screen WebView ──► http://127.0.0.1:43330/   (loopback server, NanoHTTPD)
-│                              ├── /              IPTVnator PWA (assets/www, the Angular bundle)
+│                              ├── /              Vivantia Nova PWA (assets/www, the Angular bundle)
 │                              ├── /tvshell/tv.js the remote-control layer injected into index.html
 │                              └── /api/*         embedded backend: M3U parsing, Xtream and Stalker proxies
 └── Back / Menu / media keys → tv.js ; playback recovery → Media3 or Android app chooser
 ```
 
 > Experimental shell maintained in this repository (`tv-shell/`): it embeds the
-> IPTVnator PWA built from these sources. If you redistribute a modified build
+> Vivantia Nova PWA built from these sources. If you redistribute a modified build
 > outside the project, apply [`TRADEMARK.md`](../TRADEMARK.md) (distinct name
 > and icon).
 
@@ -32,7 +32,7 @@ disconnects, including after a redirect.
 ## Hosted library connection
 
 Native Settings offers **Local library** and **Connect to hosted library**. Enter
-an HTTP or HTTPS address for a running IPTVnator hosted server; the shell checks
+an HTTP or HTTPS address for a running Vivantia Nova hosted server; the shell checks
 its instance endpoint before switching. Leaving Settings, starting a pairing or
 scan, or selecting the local library cancels the check. Use the hosted page's sign-in for its
 access code. On phones and tablets, **Settings → Connectivity** also connects
@@ -68,7 +68,7 @@ server's **Paired devices** section, or tap **Choose image** in the scanner to
 read it from a saved screenshot or photo. This option stays available if you
 deny camera permission. On an empty phone library, **Connect to library** opens
 the same connection settings. A phone camera also opens the QR's landing
-page, where **Open IPTVnator** opens the same pairing flow using
+page, where **Open Vivantia Nova** opens the same pairing flow using
 `iptvnator://pair?server=<encoded-origin>&invite=<invite-id>`. Android shows
 the exact server address and asks for confirmation before contacting it. Compare
 the six-digit code on Android with the pending request on the originating device
@@ -93,9 +93,9 @@ Cloudflare Access; a separately protected instance must be reachable by the app.
 
 On the PC, start the server in **Cloudflare Tunnel** mode and open **Pair a
 device** after the public route is verified. Scan that QR inside Android
-IPTVnator and choose **Sign in with Cloudflare Access**. Sign-in opens an
+Vivantia Nova and choose **Sign in with Cloudflare Access**. Sign-in opens an
 Android Auth Tab, or a Custom Tab on browsers that use the fallback.
-IPTVnator verifies the library's instance ID before switching libraries.
+Vivantia Nova verifies the library's instance ID before switching libraries.
 
 Enable [Managed OAuth](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/)
 and dynamic client registration on the Access application. Allow exactly
@@ -258,7 +258,7 @@ from the configured `--www` directory, with symbolic links confined to that dire
   with 404, the answer of a backend without it.
 
 Inherited PWA limits: no EPG/XMLTV, no downloads, no embedded MPV (desktop-only
-features in IPTVnator).
+features in Vivantia Nova).
 
 ## Trying the built-in player
 
@@ -272,7 +272,7 @@ is also available when the web engine reports an error. The built-in player star
 the current app volume. If muted, the web player restores the previous audible
 level when you unmute after switching back. Back returns to the same page.
 Home ends native playback and keeps the position when you return to the app.
-When a series episode finishes, IPTVnator applies the series autoplay setting
+When a series episode finishes, Vivantia Nova applies the series autoplay setting
 and starts the next eligible episode in the web player. Choose **Return to web
 player** to compare the two engines on the same stream.
 
@@ -280,7 +280,7 @@ The pilot plays HLS, including HLS variants of Smooth Streaming manifest paths,
 and direct HTTP(S) video such as MP4, MPEG-TS and MKV. Audio
 and video codec support varies by device. The built-in player uses FFmpeg to
 decode AC-3 when the device cannot handle it. For live Stalker and Ministra
-channels with temporary links, IPTVnator asks the portal for a fresh link
+channels with temporary links, Vivantia Nova asks the portal for a fresh link
 when opening Media3 or returning to the web player. This works from Live TV,
 Favorites and Recently Viewed. A live HLS stream needs a usable manifest
 endpoint for ongoing playlist requests, such as a temporary entry link that
@@ -336,7 +336,7 @@ and actual playlist titles.
   frame of that origin. WebViews without this feature show an update prompt.
 - The published APK is a **non-debuggable** release build, `allowBackup` is
   off (the WebView storage holds portal credentials) and remote debugging
-  (`chrome://inspect`) is **opt-in** in the IPTVnator settings.
+  (`chrome://inspect`) is **opt-in** in the Vivantia Nova settings.
 - The native player gets its request from the same trusted main frame. It
   attaches allowlisted provider headers only to requests on the original
   stream origin, including redirects, segments and HLS key requests. It keeps
@@ -361,7 +361,7 @@ The `Build TV shell APK` workflow runs on pull requests and `master` pushes that
 touch `tv-shell/` (artifact only) and on demand (**Actions → Build TV shell APK
 → Run workflow**; tick `create_release` to also publish a GitHub release
 `tv-shell-v0.1.0-N`). The release is a **pre-release never marked "Latest"**
-unless you untick `prerelease`: keep it on in the IPTVnator repository itself,
+unless you untick `prerelease`: keep it on in the Vivantia Nova repository itself,
 where a Latest release without the desktop updater's files would break
 auto-update; a fork publishing for its own users can untick it. It builds the PWA
 (`pnpm nx build web --configuration=pwa`, as the Docker image does), checks the
@@ -379,7 +379,7 @@ the `TVSHELL_KEYSTORE_B64` (base64 keystore), `TVSHELL_KEYSTORE_PASSWORD`,
 previous one.
 
 The Android startup mark, legacy and adaptive launcher icons, and TV banner use
-the shared IPTVnator artwork. Regenerate them with
+the shared Vivantia Nova artwork. Regenerate them with
 `node tv-shell/tools/gen-brand-assets.mjs`.
 
 ### Locally (Android Studio or the command line)
@@ -420,7 +420,7 @@ includes the matching FFmpeg source archive with its artifacts.
    adb connect 192.168.x.x        # the stick's IP: Settings → My Fire TV → About → Network
    adb install -r iptvnator-tv-shell-0.1.0-xxxxxxx.apk
    ```
-4. Start *IPTVnator*. Add a source: **Sources → Add M3U / Add
+4. Start *Vivantia Nova*. Add a source: **Sources → Add M3U / Add
    Xtream / Add Stalker**; OK on a text field opens the Fire TV keyboard.
 5. Install **VLC for Android** (Appstore) for `.ts` streams.
 
@@ -433,8 +433,8 @@ an air mouse. The D-pad still moves the focus ring.
 | --- | --- |
 | D-pad | move between elements (landing on a text field does not open the keyboard). On the picture ◀ ▶ seek and ▲ ▼ leave the picture or reach the controls. In a text field the arrows move the caret until it cannot move further. In the source search ▲ ▼ highlight a source and ▶ at the end of the text opens its actions |
 | OK | activate; on the picture: fullscreen; on a text field: keyboard. A held OK is one activation |
-| Back | close dialog/menu → leave fullscreen → previous page → (twice) exit the app; **hold**: IPTVnator settings (remotes without a Menu key) |
-| Menu | context menu of the focused item; on the picture: **Open in another player**, including when Media3 is disabled; older libraries fall back to external playback; **long press**: IPTVnator settings. The HDMI-CEC context-menu key and Y on a game controller do the same |
+| Back | close dialog/menu → leave fullscreen → previous page → (twice) exit the app; **hold**: Vivantia Nova settings (remotes without a Menu key) |
+| Menu | context menu of the focused item; on the picture: **Open in another player**, including when Media3 is disabled; older libraries fall back to external playback; **long press**: Vivantia Nova settings. The HDMI-CEC context-menu key and Y on a game controller do the same |
 | ▶⏸ ⏪ ⏩ | play/pause, −15 s, +30 s |
 
 A physical keyboard can edit a D-pad-focused text field directly. Left and
@@ -461,7 +461,7 @@ from a channel goes through its available row actions on the way to the preview.
   inside the APK, caching would only make updates stale.
 - `tv.js` is loaded **before** the bundle through a same-origin
   `<script src="tvshell/tv.js">` tag (the app's CSP forbids inline scripts). No
-  IPTVnator file is modified. It sends `onReady` to the native bridge once Angular has
+  Vivantia Nova file is modified. It sends `onReady` to the native bridge once Angular has
   rendered; the shell shows the error panel with the diagnostics when that does
   not happen within 30 s or when the page reports an `Uncaught SyntaxError`.
 - The desktop app loads the same file for its opt-in
@@ -582,7 +582,7 @@ tv-shell/
 
 ## Troubleshooting
 
-The **diagnostics** (long-press Menu or hold Back → IPTVnator settings, or the error panel) show
+The **diagnostics** (long-press Menu or hold Back → Vivantia Nova settings, or the error panel) show
 the WebView's Chrome engine version, the device, the embedded server port and a
 "Screen" line (pixels, density, CSS width, layout width). Attach it to any
 report. From a PC:
@@ -621,12 +621,12 @@ adb shell dumpsys package com.amazon.webview.chromium | grep versionName
   remembered because the app's data is bound to `http://127.0.0.1:port`.
 - **"Port 43330 is used by another app"** toast, empty app: the app runs on a
   temporary port, so the saved playlists are not visible. Close the other app
-  (or restart the stick) and come back to IPTVnator; nothing was lost. Do not
+  (or restart the stick) and come back to Vivantia Nova; nothing was lost. Do not
   add your sources again meanwhile: they would stay on the temporary port.
 - **"The player was restarted after it ran out of memory"**: the WebView's
   renderer was killed; the app reloads from its start view (the last view only
-  when IPTVnator's start-up setting restores it). If it keeps happening, use a
-  smaller playlist (hide categories in IPTVnator). After Android closed the app
+  when Vivantia Nova's start-up setting restores it). If it keeps happening, use a
+  smaller playlist (hide categories in Vivantia Nova). After Android closed the app
   in the background, it reopens on the page it was showing.
 
 ### Display
@@ -673,9 +673,9 @@ adb shell dumpsys package com.amazon.webview.chromium | grep versionName
 
 ### Data and memory
 
-- **Start over**: IPTVnator settings → *Erase IPTVnator data* (or uninstall the
+- **Start over**: Vivantia Nova settings → *Erase Vivantia Nova data* (or uninstall the
   app). Data survives updates as long as the server port does not change.
-- **Inspect the page**: IPTVnator settings → *remote debugging*, then
+- **Inspect the page**: Vivantia Nova settings → *remote debugging*, then
   `chrome://inspect` on a PC with `adb connect`.
 
 ## Third-party notices

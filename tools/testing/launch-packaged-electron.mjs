@@ -56,7 +56,7 @@ function resolvePackagedExecutable() {
                 executable: path.join(
                     executablesRoot,
                     'mac',
-                    'IPTVnator.app',
+                    'Vivantia Nova.app',
                     'Contents',
                     'MacOS',
                     'IPTVnator'
@@ -67,7 +67,7 @@ function resolvePackagedExecutable() {
                 executable: path.join(
                     executablesRoot,
                     'mac-arm64',
-                    'IPTVnator.app',
+                    'Vivantia Nova.app',
                     'Contents',
                     'MacOS',
                     'IPTVnator'

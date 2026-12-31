@@ -3,7 +3,7 @@
  * Reference implementation of the embedded backend, in plain Node (no deps).
  *
  * It mirrors what the Android app does natively (TvShellServer.java):
- *   - serves the built IPTVnator PWA from a directory, injecting the TV layer
+ *   - serves the built Vivantia Nova PWA from a directory, injecting the TV layer
  *     (tvshell/tv.js) into index.html and pointing the PWA at /api
  *   - implements the web-backend contract the PWA expects:
  *       GET  /api/health
@@ -45,8 +45,8 @@ const PROVIDER_ORIGINS = [
     }
     return origin;
 });
-// The real parser (the fork IPTVnator bundles): from the monorepo's node_modules
-// when the shell lives inside the IPTVnator repo, else from a sibling clone.
+// The real parser (the fork Vivantia Nova bundles): from the monorepo's node_modules
+// when the shell lives inside the Vivantia Nova repo, else from a sibling clone.
 function findParser() {
     const candidates = [
         opt('--parser', null),
@@ -54,7 +54,7 @@ function findParser() {
         join(__dirname, '..', '..', 'iptv-playlist-parser', 'src', 'index.js'),
     ].filter(Boolean);
     for (const candidate of candidates) if (existsSync(candidate)) return resolve(candidate);
-    throw new Error('iptv-playlist-parser not found; pass --parser <path to src/index.js> (pnpm install in the IPTVnator repo, or git clone https://github.com/4gray/iptv-playlist-parser)');
+    throw new Error('iptv-playlist-parser not found; pass --parser <path to src/index.js> (pnpm install in the Vivantia Nova repo, or git clone https://github.com/4gray/iptv-playlist-parser)');
 }
 const parser = require(findParser());
 
@@ -383,5 +383,5 @@ export async function handleRequest(req, res) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     const server = createServer(handleRequest);
-    server.listen(PORT, '127.0.0.1', () => console.log(`IPTVnator TV shell dev server: http://127.0.0.1:${PORT}  (www=${WWW})`));
+    server.listen(PORT, '127.0.0.1', () => console.log(`Vivantia Nova TV shell dev server: http://127.0.0.1:${PORT}  (www=${WWW})`));
 }
