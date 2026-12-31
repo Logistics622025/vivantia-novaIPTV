@@ -15,6 +15,7 @@ export * from './lib/dashboard-trending.service';
 export { createWatchedHistory, watchedHistoryRow } from './lib/watched-history';
 export * from './lib/for-you-lists.service';
 export * from './lib/for-you-preferences.service';
+export * from './lib/on-device-recommendations';
 export * from './lib/for-you.service';
 export * from './lib/for-you.util';
 export * from './lib/library/library-catalog.service';

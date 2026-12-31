@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vivantia Nova brand: gold gradient #FFDF92 -> #EBBB66 -> #D19841 on ink #05070D.
+         These override the @capacitor/android library defaults of the same names. -->
+    <color name="colorPrimary">#EBBB66</color>
+    <color name="colorPrimaryDark">#05070D</color>
+    <color name="colorAccent">#D19841</color>
+    <color name="vivantia_ink">#05070D</color>
+    <color name="vivantia_gold">#EBBB66</color>
+    <color name="vivantia_gold_light">#FFDF92</color>
+    <color name="vivantia_gold_dark">#D19841</color>
+</resources>

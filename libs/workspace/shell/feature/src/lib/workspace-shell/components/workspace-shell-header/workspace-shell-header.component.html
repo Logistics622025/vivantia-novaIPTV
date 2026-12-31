@@ -126,6 +126,9 @@
                     {{ searchStatusLabel() }}
                 </span>
             }
+            <app-voice-command-button
+                (commandRequested)="voiceCommandRequested.emit($event)"
+            />
             <button
                 type="button"
                 class="command-trigger"

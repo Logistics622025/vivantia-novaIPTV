@@ -36,6 +36,8 @@ import { WorkspaceShellXtreamImportService } from './workspace-shell-xtream-impo
 import { WorkspaceShellContextDrawerService } from '@iptvnator/workspace/shell/util';
 import { WorkspaceKeyboardShortcutsService } from '../../workspace-keyboard-shortcuts/workspace-keyboard-shortcuts.service';
 import { PlaylistSwitcherOpenService } from '@iptvnator/playlist/shared/ui';
+import type { VoiceCommand } from '../../voice-commands/voice-command.parser';
+import { resolveVoiceCommandAction } from '../../voice-commands/voice-command-target';
 
 @Injectable()
 export class WorkspaceShellFacade {
@@ -223,6 +225,44 @@ export class WorkspaceShellFacade {
 
     onSearchEnter(value: string): void {
         this.search.onSearchEnter(value);
+    }
+
+    /**
+     * A spoken command from the header mic. Navigation goes to the
+     * section of the source the shell is scoped to; search/play reuse
+     * the header search exactly as if typed and submitted, except where
+     * that field means something else (settings) or cannot run — then
+     * the source's advanced search, global search (Electron), or the
+     * sources page, in that order. "Play <name>" is a search for the
+     * name (see voice-command-target.ts), never a guessed autoplay.
+     */
+    runVoiceCommand(command: VoiceCommand): void {
+        const action = resolveVoiceCommandAction(
+            command,
+            this.routeState.railContext()
+        );
+        if (action.kind === 'navigate') {
+            void this.router.navigate([...action.link]);
+            return;
+        }
+        if (action.kind !== 'search') {
+            return;
+        }
+        const routeKind = this.routeState.currentRoute().kind;
+        if (routeKind !== 'settings' && this.search.canUseSearch()) {
+            this.search.onSearchEnter(action.query);
+            return;
+        }
+        const context = this.routeState.railContext();
+        if (context && context.provider !== 'playlists') {
+            this.search.openPlaylistSearchFromPalette(action.query);
+            return;
+        }
+        if (this.isElectron) {
+            this.openGlobalSearch(action.query);
+            return;
+        }
+        void this.router.navigate(['/workspace/sources']);
     }
 
     openAddPlaylistDialog(): void {

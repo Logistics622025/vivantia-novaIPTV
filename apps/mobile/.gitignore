@@ -1,0 +1,35 @@
+# Dependencies (standalone install inside apps/mobile)
+node_modules/
+
+# Web assets copied in by `cap sync` / `cap copy` — regenerated from
+# ../../dist/apps/web, never committed.
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+
+# Android build outputs
+android/.gradle/
+android/app/build/
+android/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+*.aab
+*.apk
+
+# Signing material — NEVER commit
+*.keystore
+*.jks
+keystore.properties
+
+# iOS build outputs
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+*.ipa
+*.xcarchive
+
+# Misc
+.DS_Store

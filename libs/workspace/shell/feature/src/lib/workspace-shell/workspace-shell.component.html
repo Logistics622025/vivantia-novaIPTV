@@ -63,6 +63,7 @@
         (clearCategoryScopeRequested)="facade.clearCategoryScope()"
         (searchChanged)="facade.onSearchInput($event)"
         (searchSubmitted)="facade.onSearchEnter($event)"
+        (voiceCommandRequested)="facade.runVoiceCommand($event)"
         (commandPaletteRequested)="facade.openCommandPalette()"
         (addPlaylistRequested)="facade.openAddPlaylistDialog()"
         (headerShortcutRequested)="facade.runHeaderShortcut()"
