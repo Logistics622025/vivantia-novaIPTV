@@ -17,8 +17,16 @@ on:
       - "package.json"
       - "pnpm-lock.yaml"
 
+# The group must NOT be built from github.workflow: inside the called
+# build-tv-shell-apk.yml, github.workflow still evaluates to this caller's
+# name, so both workflows claimed the same group
+# ('Vivantia Nova Android (phone + TV)-<pr>') and GitHub cancelled the TV
+# jobs with "Canceling since a deadlock was detected for concurrency
+# group" (run 53038472342). A literal caller-only prefix keeps the three
+# groups distinct: this caller, the called TV build (caller name), and a
+# direct TV-shell run ('Build TV shell APK').
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  group: vivantia-nova-android-caller-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
@@ -72,16 +80,26 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
+      # Not android-actions/setup-android: its sdkmanager failed run
+      # 53038472342 with "Failed to find package 'platforms;android-37.0'"
+      # even though that package is in Google's stable repository
+      # (channel-0). Accept licenses, try the runner's sdkmanager, and let
+      # AGP auto-download any missing SDK components during the build
+      # (licenses accepted is what it needs) instead of failing here.
       - name: Install Android SDK 37
-        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
-        with:
-          packages: platforms;android-37 build-tools;37.0.0
+        run: |
+          set -uo pipefail
+          SDKMANAGER="$(command -v sdkmanager || echo "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platforms;android-37.0" "build-tools;37.0.0" \
+            || echo "::warning::sdkmanager could not install SDK 37; AGP will auto-download missing components"
+          ls "$ANDROID_HOME/platforms" || true
 
       - name: Build debug APK and unsigned release AAB
         working-directory: apps/mobile/android
         run: |
           set -euo pipefail
-          ./gradlew --no-daemon :app:assembleDebug :app:bundleRelease
+          bash ./gradlew --no-daemon :app:assembleDebug :app:bundleRelease
           mkdir -p "$GITHUB_WORKSPACE/dist/android-phone"
           cp app/build/outputs/apk/debug/app-debug.apk \
             "$GITHUB_WORKSPACE/dist/android-phone/vivantia-nova-phone-debug.apk"
