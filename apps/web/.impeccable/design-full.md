@@ -1,5 +1,5 @@
 ---
-name: IPTVnator Player
+name: Vivantia Nova Player
 description: A calm, dense player workspace where colour belongs to the picture and to what is selected.
 colors:
   selection-blue-dark: "#78adff"
@@ -199,7 +199,7 @@ components:
     width: "60px"
 ---
 
-# Design System: IPTVnator Player
+# Design System: Vivantia Nova Player
 
 <!--
 Scope: the primary Angular application in apps/web (Electron renderer and PWA).
@@ -219,7 +219,7 @@ wins and this file is updated in the same change.
 
 **Creative North Star: "The Quiet Projection Booth"**
 
-IPTVnator is the room around the picture. The room is calm, dark graphite (or
+Vivantia Nova is the room around the picture. The room is calm, dark graphite (or
 flat daylight paper in the light presets), dense with controls the operator
 knows by hand, and almost colourless. Colour is spent on two things only: the
 artwork and video the user brought, and the one item they have chosen. A
@@ -436,7 +436,7 @@ decorative strokes and no vertical accent strips.
 
 ## Components
 
-Every component is Angular Material behaviour wearing the IPTVnator kit: the
+Every component is Angular Material behaviour wearing the Vivantia Nova kit: the
 look comes from `mat.*-overrides()` on `--app-*` tokens in `libs/ui/styles`
 (`_app-controls.scss`, `_nav-list.scss`, `_side-list.scss`), never from
 per-component `::ng-deep`. Ripples are off everywhere; state layers are quiet

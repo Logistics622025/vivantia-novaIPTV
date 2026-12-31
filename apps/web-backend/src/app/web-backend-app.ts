@@ -103,7 +103,7 @@ function mountBackendInfo(
     corsMiddleware: ReturnType<typeof cors>,
     runtimeBackendUrl: string
 ): void {
-    app.get('/', (_req, res) => res.send('IPTVnator web backend'));
+    app.get('/', (_req, res) => res.send('Vivantia Nova web backend'));
     app.get('/health', (_req, res) =>
         res.json({ status: 'ok', service: 'iptvnator-web-backend' })
     );

@@ -1,4 +1,4 @@
-# IPTVnator Player
+# Vivantia Nova Player
 
 <!-- impeccable:product-schema 1 -->
 
@@ -15,13 +15,13 @@ simple and advanced capabilities accessible.
 
 ## Product Purpose
 
-This is IPTVnator's primary product and the main focus for product and design
+This is Vivantia Nova's primary product and the main focus for product and design
 work: one application under `apps/web`, used both in Electron and in the browser.
 The TV client is a secondary experiment; the web remote is a secondary companion
 to this player. Neither has equal product priority with the main application.
 
 Connect users' sources, help them find something to watch, and play or resume it.
-IPTVnator is a free, open-source player. It does not provide or sell subscriptions,
+Vivantia Nova is a free, open-source player. It does not provide or sell subscriptions,
 channels, playlists or other media content.
 
 ## Positioning
@@ -59,7 +59,7 @@ environments; their capabilities are not interchangeable.
 
 ## Brand Commitments
 
-Preserve the IPTVnator name, official project identity and distinction between
+Preserve the Vivantia Nova name, official project identity and distinction between
 the player and content providers. The maintainer prohibits decorative vertical
 side borders or accent strips, including shadow and pseudo-element imitations.
 

@@ -1,22 +1,22 @@
 ---
-name: IPTVnator Player
+name: Vivantia Nova Player
 description: A calm, dense player workspace where colour belongs to the picture and to what is selected.
 colors:
-  selection-blue-dark: "#78adff"
-  selection-text-dark: "#a9caff"
-  on-selection-dark: "#071225"
-  focus-ring-dark: "#8cbaff"
-  selection-blue-light: "#2f7bff"
-  selection-text-light: "#164fa3"
-  on-selection-light: "#eef4ff"
-  focus-ring-light: "#1d63e0"
-  shell-graphite: "#0d0f12"
-  rail-graphite: "#111318"
-  content-graphite: "#161a22"
-  widget-graphite: "#1e2330"
-  widget-header-graphite: "#232840"
-  card-hover-graphite: "#252b3a"
-  heading-mist: "#d8dce8"
+  selection-gold-dark: "#ebbb66"
+  selection-text-dark: "#ffdf92"
+  on-selection-dark: "#1a1204"
+  focus-ring-dark: "#ffdf92"
+  selection-gold-light: "#a9782e"
+  selection-text-light: "#7a4a00"
+  on-selection-light: "#fff3d6"
+  focus-ring-light: "#a9782e"
+  shell-graphite: "#05070d"
+  rail-graphite: "#0a0e1a"
+  content-graphite: "#0e1424"
+  widget-graphite: "#141b30"
+  widget-header-graphite: "#1e2947"
+  card-hover-graphite: "#1e2947"
+  heading-mist: "#f7f3e8"
   on-surface-mist: "#e6e1e5"
   muted-steel: "#a1aabd"
   body-steel: "#8b93a8"
@@ -44,13 +44,13 @@ colors:
   danger-light: "#b3261e"
   info-dark: "#8ab8ff"
   info-light: "#1a56b8"
-  provider-xtream: "#2f7bff"
+  provider-xtream: "#a9782e"
   provider-stalker: "#10b981"
   provider-m3u: "#d97706"
   rating-gold-dark: "#ffcf5c"
   rating-gold-light: "#7a4a00"
   video-black: "#000000"
-  player-accent: "#4f8eff"
+  player-accent: "#ebbb66"
 typography:
   display:
     fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
@@ -110,14 +110,14 @@ spacing:
   "12": "48px"
 components:
   button-accent:
-    backgroundColor: "{colors.selection-blue-dark}"
+    backgroundColor: "{colors.selection-gold-dark}"
     textColor: "{colors.on-selection-dark}"
     typography: "{typography.title}"
     rounded: "{rounded.lg}"
     padding: "0 16px"
     height: "40px"
   button-accent-sm:
-    backgroundColor: "{colors.selection-blue-dark}"
+    backgroundColor: "{colors.selection-gold-dark}"
     textColor: "{colors.on-selection-dark}"
     rounded: "{rounded.md}"
     padding: "0 12px"
@@ -198,14 +198,14 @@ components:
     rounded: "{rounded.full}"
     height: "6px"
   progress-fill:
-    backgroundColor: "{colors.selection-blue-dark}"
+    backgroundColor: "{colors.selection-gold-dark}"
     rounded: "{rounded.full}"
   rail:
     backgroundColor: "{colors.rail-graphite}"
     width: "60px"
 ---
 
-# Design System: IPTVnator Player
+# Design System: Vivantia Nova Player
 
 <!--
 Scope: the primary Angular application in apps/web (Electron renderer and PWA).
@@ -222,8 +222,8 @@ wins and this file is updated in the same change.
 -->
 
 <!-- impeccable:design-map -->
-Name: IPTVnator Player
-Colors: primary: selection-blue-dark #78adff; secondary: provider-xtream #2f7bff; tertiary: live-red-light #d12c2c; neutral: shell-graphite #0d0f12; primary: selection-blue-light #2f7bff (+3 more in the sidecar)
+Name: Vivantia Nova Player
+Colors: primary: selection-gold-dark #ebbb66; secondary: provider-xtream #a9782e; tertiary: live-red-light #d12c2c; neutral: shell-graphite #05070d; primary: selection-gold-light #a9782e (+3 more in the sidecar)
 Fonts: Inter Variable (display, heading, section-title, title, body, label, caption); JetBrains Mono (mono)
 Spacing: 0-5 2px, 1 4px, 1-5 6px, 2 8px, 2-5 10px, 3 12px, 4 16px, 5 20px, 6 24px, 8 32px, 10 40px, 12 48px
 Radius: 2xs 2px, xs 4px, sm 6px, md 8px, lg 10px, xl 12px, 2xl 14px, 3xl 16px, 4xl 20px, full 999px

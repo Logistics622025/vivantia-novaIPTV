@@ -275,7 +275,7 @@ for (const player of ['HTML5 video player', 'Video.js player', 'ArtPlayer']) {
                 ctx.strokeRect(24, 24, 1552, 852);
                 ctx.fillStyle = '#ffffff';
                 ctx.font = '32px sans-serif';
-                ctx.fillText('IPTVnator · Image framing', 80, 110);
+                ctx.fillText('Vivantia Nova · Image framing', 80, 110);
                 ctx.font = '22px sans-serif';
                 ctx.fillText('Synthetic 16:9 test image', 80, 810);
                 el.srcObject = canvas.captureStream(1);
