@@ -48,6 +48,7 @@ import {
     DashboardTrendingItem,
     DashboardTrendingService,
     GlobalRecentItem,
+    OnDeviceRecommendationsService,
     getRecentLivePlaylistNavigation,
     getTitleMatchNavigation,
     resolveSourceExpiryBadge,
@@ -141,6 +142,9 @@ export class WorkspaceDashboardRailsComponent {
     private readonly sourceExpiry = inject(DashboardSourceExpiryService);
     readonly trendingService = inject(DashboardTrendingService);
     readonly recommendationsService = inject(DashboardRecommendationsService);
+    private readonly onDeviceRecommendations = inject(
+        OnDeviceRecommendationsService
+    );
 
     readonly hasPlaylists = computed(() => this.data.playlists().length > 0);
     readonly ready = this.data.dashboardReady;
@@ -303,6 +307,21 @@ export class WorkspaceDashboardRailsComponent {
         return this.recommendationsService
             .items()
             .map((item) => this.toRecommendationCard(item));
+    });
+
+    /**
+     * On-device "For You": shown only when the TMDB rail has nothing
+     * (no opt-in, PWA, offline), ranked locally from favorites/history
+     * affinity. Shares the recommendations rail toggle.
+     */
+    readonly onDeviceRecommendationCards = computed<DashboardRailCard[]>(() => {
+        if (this.recommendationCards().length > 0) {
+            return [];
+        }
+        return this.onDeviceRecommendations.items().map(({ item }) => ({
+            ...this.toRecentlyAddedCard(item.source),
+            id: `for-you-on-device-${item.source.id}-${item.source.playlist_id}`,
+        }));
     });
 
     /** The For you lab: the page this rail is a short form of. */

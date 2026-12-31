@@ -34,6 +34,8 @@ import {
     type CatalogSyncView,
     ImeInputDirective,
 } from '@iptvnator/ui/components';
+import { VoiceCommandButtonComponent } from '../../../voice-commands/voice-command-button.component';
+import type { VoiceCommand } from '../../../voice-commands/voice-command.parser';
 import { WorkspaceHeaderSidebarToggle } from '../../services/helpers/workspace-shell-constants';
 import { LayoutSlideDirective } from '../../layout-slide.directive';
 import {
@@ -60,6 +62,7 @@ import {
         MatTooltip,
         PlaylistSwitcherComponent,
         TranslatePipe,
+        VoiceCommandButtonComponent,
     ],
     templateUrl: './workspace-shell-header.component.html',
     styleUrl: './workspace-shell-header.component.scss',
@@ -230,6 +233,7 @@ export class WorkspaceShellHeaderComponent {
     readonly backRequested = output<void>();
     readonly searchChanged = output<string>();
     readonly searchSubmitted = output<string>();
+    readonly voiceCommandRequested = output<VoiceCommand>();
     readonly commandPaletteRequested = output<void>();
     readonly addPlaylistRequested = output<void>();
     readonly headerShortcutRequested = output<void>();
