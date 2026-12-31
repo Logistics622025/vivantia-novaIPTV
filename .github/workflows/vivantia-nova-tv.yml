@@ -1,0 +1,84 @@
+name: Vivantia Nova TV (LG webOS + Samsung Tizen)
+
+# Builds the Vivantia Nova TV client (apps/tv) and packages:
+#   - LG webOS unsigned .ipk (Developer Mode / Homebrew installable)
+#   - Samsung Tizen unsigned package input zip (NOT installable: a signed
+#     .wgt needs Tizen Studio + a Samsung certificate profile bound to the
+#     owner's TV; see apps/tv/tizen/README.md)
+# Artifacts only — never publishes a release or submits to a store.
+# Desktop + release webOS packaging live in build-and-make.yaml.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "apps/tv/**"
+      - "apps/tv-webos-service/**"
+      - "libs/**"
+      - ".github/workflows/vivantia-nova-tv.yml"
+      - "package.json"
+      - "pnpm-lock.yaml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  tv:
+    name: LG .ipk + Tizen unsigned input (com.vivantianova.tv)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6.1.1
+
+      - name: Set up Node
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Verify TV build (LG + Tizen inputs)
+        env:
+          NX_TASKS_RUNNER_DYNAMIC_OUTPUT: false
+        run: pnpm nx run tv:verify-build --skip-nx-cache --output-style=static
+
+      - name: Package LG webOS .ipk
+        env:
+          NX_TASKS_RUNNER_DYNAMIC_OUTPUT: false
+        run: |
+          set -euo pipefail
+          pnpm nx run tv:package --skip-nx-cache --output-style=static
+          ls -lh dist/tv-package/*.ipk
+
+      - name: Stage Samsung Tizen unsigned input
+        run: |
+          set -euo pipefail
+          node --input-type=module -e "
+            import { stageTizenPackage } from './apps/tv/tizen-package.mjs';
+            console.log('staged:', stageTizenPackage(process.cwd()));
+          "
+          mkdir -p dist/tv-tizen-unsigned
+          (cd dist/tv-tizen-input && zip -qr ../tv-tizen-unsigned/vivantia-nova-tizen-unsigned-input.zip .)
+          ls -lh dist/tv-tizen-unsigned/
+
+      - name: Upload TV artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: vivantia-nova-tv
+          path: |
+            dist/tv-package/*.ipk
+            dist/tv-tizen-unsigned/*.zip
+          if-no-files-found: error
+          retention-days: 14

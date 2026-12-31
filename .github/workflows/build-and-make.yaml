@@ -1116,7 +1116,7 @@ jobs:
 
             - name: Validate AppStream metadata
               if: matrix.os == 'linux'
-              run: appstreamcli validate --pedantic --no-net dist/packaging/com.fourgray.iptvnator.metainfo.xml
+              run: appstreamcli validate --pedantic --no-net dist/packaging/com.vivantianova.app.metainfo.xml
 
             - name: Verify packaged worker layout
               shell: bash
@@ -1349,11 +1349,11 @@ jobs:
                   done
                   test "${found}" = true
                   test "${installed_x64}" = true
-                  sudo snap connect iptvnator:graphics-core22 mesa-core22:graphics-core22
-                  sudo snap connect iptvnator:gnome-3-28-1804 gnome-3-28-1804:gnome-3-28-1804
-                  sudo snap disconnect iptvnator:graphics-core22 mesa-core22:graphics-core22
-                  snap connections iptvnator | awk \
-                      '$2 == "iptvnator:graphics-core22" && $3 == "-" { found=1 } END { exit !found }'
+                  sudo snap connect vivantia-nova:graphics-core22 mesa-core22:graphics-core22
+                  sudo snap connect vivantia-nova:gnome-3-28-1804 gnome-3-28-1804:gnome-3-28-1804
+                  sudo snap disconnect vivantia-nova:graphics-core22 mesa-core22:graphics-core22
+                  snap connections vivantia-nova | awk \
+                      '$2 == "vivantia-nova:graphics-core22" && $3 == "-" { found=1 } END { exit !found }'
                   probe_timed_out() {
                       # GNU timeout exits 124 when SIGTERM ends the app and 137 when -k
                       # escalates to SIGKILL. --verbose announces that KILL, so an app
@@ -1372,7 +1372,7 @@ jobs:
                   disconnected_probe="$(
                       xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 ELECTRON_ENABLE_LOGGING=1 \
                           timeout --verbose -k 10 300 \
-                          snap run iptvnator --embedded-mpv-runtime-probe 2>&1
+                          snap run vivantia-nova --embedded-mpv-runtime-probe 2>&1
                   )"
                   disconnected_status=$?
                   set -e
@@ -1384,13 +1384,13 @@ jobs:
                   test "${disconnected_status}" -eq 1
                   printf '%s\n' "${disconnected_probe}" | \
                       grep -Fx '{"usable":false,"reason":"snap-graphics-provider-unavailable"}'
-                  sudo snap connect iptvnator:graphics-core22 mesa-core22:graphics-core22
-                  snap connections iptvnator | awk \
-                      '$2 == "iptvnator:graphics-core22" && $3 == "mesa-core22:graphics-core22" { found=1 } END { exit !found }'
-                  snap connections iptvnator | awk \
-                      '$2 == "iptvnator:gnome-3-28-1804" && $3 == "gnome-3-28-1804:gnome-3-28-1804" { found=1 } END { exit !found }'
-                  snap connections iptvnator | awk \
-                      '$1 == "shared-memory" && $2 == "iptvnator:shared-memory" && $3 == ":shared-memory" { found=1 } END { exit !found }'
+                  sudo snap connect vivantia-nova:graphics-core22 mesa-core22:graphics-core22
+                  snap connections vivantia-nova | awk \
+                      '$2 == "vivantia-nova:graphics-core22" && $3 == "mesa-core22:graphics-core22" { found=1 } END { exit !found }'
+                  snap connections vivantia-nova | awk \
+                      '$2 == "vivantia-nova:gnome-3-28-1804" && $3 == "gnome-3-28-1804:gnome-3-28-1804" { found=1 } END { exit !found }'
+                  snap connections vivantia-nova | awk \
+                      '$1 == "shared-memory" && $2 == "vivantia-nova:shared-memory" && $3 == ":shared-memory" { found=1 } END { exit !found }'
                   set +e
                   hostile_probe="$(
                       xvfb-run -a env \
@@ -1415,7 +1415,7 @@ jobs:
                           XDG_DATA_HOME=/tmp/hostile-xdg-data-home \
                           XDG_DATA_DIRS=/tmp/hostile-xdg-data-dirs \
                           timeout --verbose -k 10 300 \
-                          snap run iptvnator --embedded-mpv-runtime-probe 2>&1
+                          snap run vivantia-nova --embedded-mpv-runtime-probe 2>&1
                   )"
                   hostile_status=$?
                   set -e
@@ -1433,7 +1433,7 @@ jobs:
               if: matrix.os == 'linux' && matrix.linux_profile == 'portable'
               env:
                   IPTVNATOR_E2E_REQUIRE_PACKAGED_FRAME_COPY: '1'
-                  IPTVNATOR_E2E_PACKAGED_EXECUTABLE: ${{ github.workspace }}/dist/executables/linux-unpacked/iptvnator
+                  IPTVNATOR_E2E_PACKAGED_EXECUTABLE: ${{ github.workspace }}/dist/executables/linux-unpacked/vivantia-nova
                   LIBGL_ALWAYS_SOFTWARE: '1'
               run: |
                   xvfb-run -a pnpm nx run \
@@ -1455,7 +1455,7 @@ jobs:
               continue-on-error: true
               env:
                   IPTVNATOR_E2E_REQUIRE_PACKAGED_FRAME_COPY: '1'
-                  IPTVNATOR_E2E_PACKAGED_EXECUTABLE: ${{ github.workspace }}/dist/executables/linux-unpacked/iptvnator
+                  IPTVNATOR_E2E_PACKAGED_EXECUTABLE: ${{ github.workspace }}/dist/executables/linux-unpacked/vivantia-nova
               run: |
                   set -euo pipefail
 
@@ -1497,13 +1497,13 @@ jobs:
                           --artifact "${FLATPAK_BUNDLE}" --profile flatpak
                   flatpak install --user --noninteractive -y "${FLATPAK_BUNDLE}"
                   xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 \
-                      flatpak run --command=sh com.fourgray.iptvnator -c '
+                      flatpak run --command=sh com.vivantianova.app -c '
                       set -euo pipefail
 
-                      test -f /app/share/metainfo/com.fourgray.iptvnator.metainfo.xml
-                      test -L /app/bin/iptvnator
+                      test -f /app/share/metainfo/com.vivantianova.app.metainfo.xml
+                      test -L /app/bin/vivantia-nova
 
-                      LAUNCHER_PATH="$(readlink -f /app/bin/iptvnator)"
+                      LAUNCHER_PATH="$(readlink -f /app/bin/vivantia-nova)"
                       test -f "${LAUNCHER_PATH}"
                       test -x "${LAUNCHER_PATH}"
                       if [ -e "${LAUNCHER_PATH}.bin" ] || [ -L "${LAUNCHER_PATH}.bin" ]; then
@@ -1531,7 +1531,7 @@ jobs:
                       xvfb-run -a dbus-run-session -- timeout --verbose -k 10 300 flatpak run \
                           --env=LIBGL_ALWAYS_SOFTWARE=1 \
                           --env=ELECTRON_ENABLE_LOGGING=1 \
-                          com.fourgray.iptvnator \
+                          com.vivantianova.app \
                           --embedded-mpv-runtime-probe 2>&1
                   )"
                   PROBE_STATUS=$?
@@ -1731,11 +1731,11 @@ jobs:
 
                   mkdir -p dist/tv-webos-release
                   if [ -n "${NIGHTLY_VERSION}" ]; then
-                      [[ "${packages[0]}" == dist/tv-package/com.iptvnator.tv.nightly_*_all.ipk ]]
+                      [[ "${packages[0]}" == dist/tv-package/com.vivantianova.tv.nightly_*_all.ipk ]]
                       cp "${packages[0]}" dist/tv-webos-release/
                   else
                       VERSION="$(node -p "require('./package.json').version")"
-                      cp "${packages[0]}" "dist/tv-webos-release/iptvnator-tv-webos-${VERSION}.ipk"
+                      cp "${packages[0]}" "dist/tv-webos-release/vivantia-nova-tv-webos-${VERSION}.ipk"
                   fi
                   ls -l dist/tv-webos-release
 
@@ -2242,7 +2242,7 @@ jobs:
                       exit 0
                   fi
 
-                  ipks=(artifacts/tv-webos-artifacts/com.iptvnator.tv.nightly_*_all.ipk)
+                  ipks=(artifacts/tv-webos-artifacts/com.vivantianova.tv.nightly_*_all.ipk)
                   if [ "${#ipks[@]}" -ne 1 ]; then
                       echo "::error::Expected exactly one Nightly webOS package."
                       exit 1

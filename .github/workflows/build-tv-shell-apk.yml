@@ -10,6 +10,7 @@ name: Build TV shell APK
 # docs/architecture/release-pipeline.md). Forks can untick `prerelease`.
 
 on:
+  workflow_call:
   workflow_dispatch:
     inputs:
       create_release:
@@ -230,7 +231,7 @@ jobs:
           APK=app/build/outputs/apk/release/app-release.apk
           test -f "$APK"
           VERSION=$(grep -oP "versionName '\K[^']+" app/build.gradle)
-          OUT="iptvnator-tv-shell-${VERSION}-${HEAD_SHA::7}.apk"
+          OUT="vivantia-nova-tv-${VERSION}-${HEAD_SHA::7}.apk"
           mkdir -p ../../dist
           cp "$APK" "../../dist/$OUT"
           cp app/build/generated/media3Ffmpeg/source/ffmpeg-*.tar.xz ../../dist/
