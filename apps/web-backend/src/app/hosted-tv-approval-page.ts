@@ -5,7 +5,7 @@ const page = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Approve TV in IPTVnator</title>
+<title>Approve TV in Vivantia Nova</title>
 <style>
 :root { color-scheme: light dark; font: 1rem/1.5 system-ui, sans-serif; }
 body { margin: 0; padding: 2rem 1rem; }
@@ -20,7 +20,7 @@ code { font-size: 1.65rem; letter-spacing: .15em; }
 <script src="/approve-device.js" defer></script>
 </head>
 <body><main>
-<h1>Approve TV in IPTVnator</h1>
+<h1>Approve TV in Vivantia Nova</h1>
 <p id="status" role="status">Checking pairing request…</p>
 <form id="sign-in" hidden>
     <label for="owner-password">Phone approval password</label>
@@ -51,8 +51,8 @@ const request = document.getElementById('request');
 const approve = document.getElementById('approve');
 const signInButton = signIn.querySelector('button');
 const expired = 'This request has expired or was already approved. Check your TV or start pairing again.';
-const unavailable = 'Could not reach IPTVnator. Check the server and try again.';
-const useApp = 'Open IPTVnator on a paired phone with approval permission and select Scan TV QR.';
+const unavailable = 'Could not reach Vivantia Nova. Check the server and try again.';
+const useApp = 'Open Vivantia Nova on a paired phone with approval permission and select Scan TV QR.';
 
 const post = (action, data) => fetch('/api/v1/device-pairing/' + action, {
     method: 'POST',
@@ -168,7 +168,7 @@ const tvLandingPage = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pair your TV with IPTVnator</title>
+<title>Pair your TV with Vivantia Nova</title>
 <style>:root{color-scheme:dark;font:18px/1.6 system-ui,sans-serif;background:#101114;color:#f3f4f6}
 body{margin:0;padding:32px 24px}
 main{max-width:440px;margin:8vh auto}
@@ -183,14 +183,14 @@ a[hidden]{display:none}</style>
 <body>
 <main>
 <h1>Pair your TV</h1>
-<p id="tv-status">Use IPTVnator on your paired phone to approve this TV.</p>
-<a id="open-iptvnator" hidden>Open IPTVnator</a>
+<p id="tv-status">Use Vivantia Nova on your paired phone to approve this TV.</p>
+<a id="open-iptvnator" hidden>Open Vivantia Nova</a>
 <ol>
-<li>Open IPTVnator on this phone.</li>
+<li>Open Vivantia Nova on this phone.</li>
 <li>Open Settings and tap Scan TV QR.</li>
 <li>Scan the code on your TV, approve the request, then complete sign-in.</li>
 </ol>
-<p>If your browser lost the pairing link during sign-in, use the scanner inside IPTVnator. If the TV code expired, select Pair with phone on the TV for a fresh code.</p>
+<p>If your browser lost the pairing link during sign-in, use the scanner inside Vivantia Nova. If the TV code expired, select Pair with phone on the TV for a fresh code.</p>
 </main>
 </body>
 </html>`;
@@ -210,13 +210,13 @@ const tvLandingScript = `(function () {
     var button = document.getElementById('open-iptvnator');
     var status = document.getElementById('tv-status');
     if (!valid || !/^[A-Za-z0-9_-]{43}$/.test(state || '')) {
-        status.textContent = 'This pairing link is missing or expired. Open IPTVnator on your phone and scan a fresh TV code from Settings > Scan TV QR.';
+        status.textContent = 'This pairing link is missing or expired. Open Vivantia Nova on your phone and scan a fresh TV code from Settings > Scan TV QR.';
         return;
     }
     var request = location.origin + '/approve-tv#' + state;
     button.href = 'iptvnator://approve-tv?request=' + encodeURIComponent(request);
     button.hidden = false;
-    status.textContent = 'Open IPTVnator to review and approve this TV. You will be asked before approval.';
+    status.textContent = 'Open Vivantia Nova to review and approve this TV. You will be asked before approval.';
 })();
 `;
 

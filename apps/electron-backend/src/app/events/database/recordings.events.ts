@@ -210,7 +210,7 @@ handleBridgeInvoke(
                 row.ownerPid !== process.pid
             ) {
                 return {
-                    error: 'Recording belongs to another IPTVnator instance',
+                    error: 'Recording belongs to another Vivantia Nova instance',
                     success: false,
                 };
             }

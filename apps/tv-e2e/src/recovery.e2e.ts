@@ -404,7 +404,7 @@ test('Back during a verified backend save leaves the page without reporting canc
     await start(page);
     await addSource(page, 'xtream', { backend: '' });
     await nav(page, 'Sources');
-    await fillTvField(page.getByLabel('IPTVnator backend URL'), backend);
+    await fillTvField(page.getByLabel('Vivantia Nova backend URL'), backend);
     await page.evaluate((address) => {
         const put = IDBObjectStore.prototype.put;
         IDBObjectStore.prototype.put = function (value, key) {
@@ -438,9 +438,9 @@ test('Back during a verified backend save leaves the page without reporting canc
     );
     await nav(page, 'Sources');
     await expect(page.locator('.connection-status')).toContainText('Connected');
-    await expect(page.getByLabel('IPTVnator backend URL')).toHaveValue(backend);
+    await expect(page.getByLabel('Vivantia Nova backend URL')).toHaveValue(backend);
     await page.reload();
     await nav(page, 'Sources');
-    await expect(page.getByLabel('IPTVnator backend URL')).toHaveValue(backend);
+    await expect(page.getByLabel('Vivantia Nova backend URL')).toHaveValue(backend);
     await expect(page.locator('.connection-status')).toContainText('Connected');
 });

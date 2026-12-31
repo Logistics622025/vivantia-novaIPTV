@@ -89,7 +89,7 @@ test('source replacement leaves stale details and keeps new playback under the r
             password: 'pass1',
         });
     await start(page);
-    await fillTvField(page.getByLabel('IPTVnator backend URL'), backend);
+    await fillTvField(page.getByLabel('Vivantia Nova backend URL'), backend);
     await page.getByRole('button', { name: 'Check and connect' }).click();
     await connect(page);
     await nav(page, 'Sources');
@@ -150,7 +150,7 @@ test('library removal of the active source resets Live categories for the replac
         macAddress: '00:1a:79:00:00:03',
     });
     await start(page);
-    await fillTvField(page.getByLabel('IPTVnator backend URL'), backend);
+    await fillTvField(page.getByLabel('Vivantia Nova backend URL'), backend);
     await page.getByRole('button', { name: 'Check and connect' }).click();
     await connect(page);
     await nav(page, 'Sources');
@@ -676,7 +676,7 @@ test('linked Stalker shows only the verified movie group and rejects an unverifi
         delete json.payload.js.data[0].category_id;
         await route.fulfill({ response, json });
     });
-    await fillTvField(page.getByLabel('IPTVnator backend URL'), backend);
+    await fillTvField(page.getByLabel('Vivantia Nova backend URL'), backend);
     await page.getByRole('button', { name: 'Check and connect' }).click();
     await connect(page);
     await nav(page, 'Movies');

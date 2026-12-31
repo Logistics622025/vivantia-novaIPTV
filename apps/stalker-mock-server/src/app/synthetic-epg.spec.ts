@@ -63,7 +63,7 @@ describe('Stalker synthetic EPG', () => {
                     stop_timestamp: p.stop,
                     descr:
                         descriptions.get(p.title) ??
-                        `${p.title} on ${channel.name}, part of the fictional IPTVnator demo schedule.`,
+                        `${p.title} on ${channel.name}, part of the fictional Vivantia Nova demo schedule.`,
                     category: p.category,
                 }))
             );

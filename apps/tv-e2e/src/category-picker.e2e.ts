@@ -62,7 +62,7 @@ test('browse category manager reads source defaults and explicit TV edits reach 
     expect(seeded.ok()).toBeTruthy();
     const baseline = await read();
     await start(page);
-    await fillTvField(page.getByLabel('IPTVnator backend URL'), backend);
+    await fillTvField(page.getByLabel('Vivantia Nova backend URL'), backend);
     await page.getByRole('button', { name: 'Check and connect' }).click();
     await nav(page, 'Settings');
     await page.getByRole('tab', { name: 'Library & sync' }).click();

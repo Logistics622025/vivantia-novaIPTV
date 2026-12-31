@@ -1,4 +1,4 @@
-# IPTVnator TV
+# Vivantia Nova TV
 
 This is the Preact/Vite client shared by LG webOS and Samsung Tizen. Read the
 [TV architecture](../../docs/architecture/tv-application.md) for runtime and

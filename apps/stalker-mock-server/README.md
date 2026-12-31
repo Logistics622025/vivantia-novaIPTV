@@ -1,6 +1,6 @@
 # Stalker Mock Server
 
-A local mock implementation of the Stalker/Ministra portal API for development and end-to-end testing of IPTVnator.
+A local mock implementation of the Stalker/Ministra portal API for development and end-to-end testing of Vivantia Nova.
 
 ## Overview
 
@@ -28,7 +28,7 @@ nx run stalker-mock-server:serve-with-watch
 nx run-many --targets=serve --projects=stalker-mock-server,web
 ```
 
-Then in IPTVnator, add a new Stalker portal:
+Then in Vivantia Nova, add a new Stalker portal:
 
 - **Portal URL**: `http://localhost:3210/portal.php` (tolerant panel-style endpoint)
   or `http://localhost:3210/stalker_portal/server/load.php` (canonical Ministra
@@ -119,7 +119,7 @@ Besides the portal paths above, `src/main.ts` mounts:
 
 | Endpoint | Method | Description |
 |---|---|---|
-| `/stalker?url=<portal_url>&macAddress=<mac>&action=<action>&…` | `GET` | CORS-proxy mirror of the IPTVnator web-backend `/stalker` endpoint, used by PWA/Playwright runs. `macAddress`, `token` and `serialNumber` are control params turned into headers and stripped from the portal query (except `handshake`'s candidate token); the response is wrapped as `{ payload }`. Strictness follows the proxied `url`'s shape |
+| `/stalker?url=<portal_url>&macAddress=<mac>&action=<action>&…` | `GET` | CORS-proxy mirror of the Vivantia Nova web-backend `/stalker` endpoint, used by PWA/Playwright runs. `macAddress`, `token` and `serialNumber` are control params turned into headers and stripped from the portal query (except `handshake`'s candidate token); the response is wrapped as `{ payload }`. Strictness follows the proxied `url`'s shape |
 | `/stream/gated/:file` | `GET` | `video.mp4` / `audio.mp4` fixtures for the `gated-stream` scenario — 403 without the mac cookie **and** the MAC's current Bearer token |
 | `/assets/marketing/{poster,backdrop,episode}/<slug>.webp` | `GET` | The committed screenshot-safe poster catalog shared with the Xtream mock, served from this process so `marketing-demo` needs no second server |
 | `/assets/marketing/logo/<slug>.svg[?size=WxH]` | `GET` | Individual local SVGs for all 72 live channels and 32 radio stations, with initials for unknown slugs |

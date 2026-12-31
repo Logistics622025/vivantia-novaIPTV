@@ -10,8 +10,8 @@ import { createHostedWorkerTransport } from './hosted-worker-transport';
 import { createWebBackendApp } from './web-backend-app';
 import { withTempStorage } from './storage/server-storage.spec-helpers';
 
-const stable = 'file://com.iptvnator.tv.prototype-webos';
-const nightly = 'file://com.iptvnator.tv.nightly-webos';
+const stable = 'file://com.vivantianova.tv-webos';
+const nightly = 'file://com.vivantianova.tv.nightly-webos';
 const publicOrigin = 'https://library.example.test';
 
 type TestRequest = {

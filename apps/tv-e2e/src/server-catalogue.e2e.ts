@@ -32,7 +32,7 @@ async function connectServerCatalogue(page: Page, request: APIRequestContext) {
         ).ok()
     ).toBeTruthy();
     await start(page);
-    await fillTvField(page.getByLabel('IPTVnator backend URL'), backend);
+    await fillTvField(page.getByLabel('Vivantia Nova backend URL'), backend);
     await page.getByRole('button', { name: 'Check and connect' }).click();
     const settings = async () => {
         await nav(page, 'Settings');

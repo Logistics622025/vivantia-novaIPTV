@@ -76,7 +76,7 @@ describe('main-process SQL statement count', () => {
         }
 
         const traced = log.mock.calls.filter((call) =>
-            String(call[0]).startsWith('[IPTVnator Trace][sql-main] query')
+            String(call[0]).startsWith('[Vivantia Nova Trace][sql-main] query')
         ).length;
         const counted = registry.read().counters['main.sqlStatements'];
         expect(traced).toBeGreaterThan(0);

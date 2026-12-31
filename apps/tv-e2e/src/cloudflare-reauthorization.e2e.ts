@@ -203,7 +203,7 @@ async function restoreSignIn(page: Page, rememberedPin: boolean) {
                 expect(headers['x-iptvnator-device-key']).toBe(device);
                 expect(req.postDataJSON()).toEqual({
                     inviteId: '',
-                    name: 'IPTVnator TV',
+                    name: 'Vivantia Nova TV',
                 });
                 return route.fulfill({
                     status: 204,

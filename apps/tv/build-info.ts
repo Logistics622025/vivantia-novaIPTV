@@ -35,7 +35,7 @@ export function tvPackageInfo(
     if (serverClient) {
         if (!/^\d{1,3}\.\d{1,3}\.[1-9]\d{0,8}$/.test(serverClient))
             throw new Error('Invalid TV_SERVER_CLIENT_VERSION');
-        app.id = 'com.iptvnator.tv.serverclient';
+        app.id = 'com.vivantianova.tv.serverclient';
         app.title += ' Server Client';
         app.version = serverClient;
         app.requiredACG = [...(app.requiredACG || []), 'database.operation'];
@@ -47,7 +47,7 @@ export function tvPackageInfo(
             nightly
         );
         if (!match) throw new Error('Invalid TV_NIGHTLY_VERSION');
-        app.id = 'com.iptvnator.tv.nightly';
+        app.id = 'com.vivantianova.tv.nightly';
         app.title += ' Nightly';
         app.version = [match[1], match[2], match[3]].join('.');
     }

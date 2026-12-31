@@ -1,8 +1,8 @@
-# IPTVnator on a Samsung TV
+# Vivantia Nova on a Samsung TV
 
-IPTVnator is not in the Samsung TV store. You build it, sign it with your own
+Vivantia Nova is not in the Samsung TV store. You build it, sign it with your own
 free Samsung certificate and install it on your TV in Developer Mode. Nobody
-else can sign it for your TV, and no signed app is published with IPTVnator.
+else can sign it for your TV, and no signed app is published with Vivantia Nova.
 
 The experimental package targets Tizen 5.5 and newer. The
 [device checklist](../../../docs/development/tv-tizen-validation.md) records
@@ -35,23 +35,23 @@ TIZEN_SIGNING_PROFILE='<your-profile>' corepack pnpm nx run tv:package-tizen
 ```
 
 On PowerShell, set `$env:TIZEN_SIGNING_PROFILE = '<your-profile>'` first. The
-signed app is `dist/tv-tizen-package/IPTVnatorT.TV_<version>.wgt`.
+signed app is `dist/tv-tizen-package/VivantiaNV.TV_<version>.wgt`.
 
 ## 5. Install (computer → TV)
 
 ```sh
 sdb connect <tv-ip>:26101
-tizen install -s <tv-ip>:26101 -n IPTVnatorT.TV_<version>.wgt -- dist/tv-tizen-package
+tizen install -s <tv-ip>:26101 -n VivantiaNV.TV_<version>.wgt -- dist/tv-tizen-package
 ```
 
-**IPTVnator TV** then appears under Apps. Repeat steps 4–5 to update; your
+**Vivantia Nova TV** then appears under Apps. Repeat steps 4–5 to update; your
 sources and settings stay on the TV.
 
 ## 6. Backend (optional)
 
 Xtream accounts and M3U playlists connect directly from the TV; leave the
 backend URL empty when you add them. Stalker portals, phone setup and the shared
-server library need an IPTVnator backend on your home network (a computer or NAS
+server library need a Vivantia Nova backend on your home network (a computer or NAS
 that stays on): the Samsung web runtime cannot send the MAG cookie and
 User-Agent that Stalker portals expect, and it cannot apply a playlist's custom
 User-Agent. See [TV development](../../../docs/development/tv-development.md) and

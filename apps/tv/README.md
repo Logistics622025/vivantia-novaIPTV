@@ -1,14 +1,14 @@
-# IPTVnator TV for LG webOS and Samsung Tizen
+# Vivantia Nova TV for LG webOS and Samsung Tizen
 
-An experimental TV edition of [IPTVnator](../../README.md) for watching your own
+An experimental TV edition of [Vivantia Nova](../../README.md) for watching your own
 live TV, movies and series with a remote. The same client is packaged separately
 for LG webOS and Samsung Tizen. It supports M3U playlists, Xtream Codes and
 Stalker / Ministra portals, phone-assisted setup and a shared source library with
-self-hosted IPTVnator.
+self-hosted Vivantia Nova.
 
-IPTVnator is a player: it does not provide channels, playlists or subscriptions.
+Vivantia Nova is a player: it does not provide channels, playlists or subscriptions.
 
-![IPTVnator TV home with a featured movie and poster rail](docs/screenshots/home.webp)
+![Vivantia Nova TV home with a featured movie and poster rail](docs/screenshots/home.webp)
 
 _Screenshots use fictional demo content, generated artwork and illustrated
 portraits. They are browser captures of the TV interface._
@@ -25,7 +25,7 @@ portraits. They are browser captures of the TV interface._
 - Remote arrows, OK and Back navigation, plus Magic Remote pointer support on LG.
 - Local and global favorites, watch history and continue watching on the TV.
 - Add M3U URLs, Xtream accounts and Stalker sources from a phone using a QR code.
-- Share source definitions with a self-hosted IPTVnator library.
+- Share source definitions with a self-hosted Vivantia Nova library.
 - Optional TMDB artwork, descriptions, metadata chips, cast and filmographies
   using your own API key or read access token.
 - Native TV video playback, including live preview and fullscreen viewing.
@@ -57,7 +57,7 @@ MPEG-TS or DRM. Native playback remains preferred.
 packaged with the app connects Xtream, Stalker and M3U sources from the TV.
 Samsung Tizen connects Xtream accounts and M3U playlists directly. Its web
 runtime cannot send the MAG cookie and User-Agent that Stalker portals expect,
-so Stalker on Samsung needs a home server. A matching IPTVnator web backend
+so Stalker on Samsung needs a home server. A matching Vivantia Nova web backend
 (home server) stays optional: it adds phone setup and the shared server library,
 and when configured it carries all provider requests. Streams always play
 directly on the TV.
@@ -66,9 +66,9 @@ directly on the TV.
 
 For Samsung, follow the [Tizen guide](tizen/README.md) to build, sign and install
 a `.wgt` package in Developer Mode. The steps below cover LG webOS. Stable TV
-builds use the IPTVnator version from the [workspace package](../../package.json).
+builds use the Vivantia Nova version from the [workspace package](../../package.json).
 
-IPTVnator runs on LG webOS without root. Choose the installation method that
+Vivantia Nova runs on LG webOS without root. Choose the installation method that
 matches your TV. You are responsible for changes to your device and for the
 packages you install. Use only software and repositories you trust.
 
@@ -94,7 +94,7 @@ your web origin and the packaged TV origins you use in `CLIENT_URL`:
 services:
     iptvnator:
         environment:
-            CLIENT_URL: 'http://iptvnator.home.test:4333,file://com.iptvnator.tv.prototype-webos,file://com.iptvnator.tv.nightly-webos'
+            CLIENT_URL: 'http://iptvnator.home.test:4333,file://com.vivantianova.tv-webos,file://com.vivantianova.tv.nightly-webos'
 ```
 
 This is an environment excerpt; keep the rest of the Compose configuration.
@@ -133,7 +133,7 @@ pnpm nx run tv:package
 ```
 
 The command builds and verifies the TV app and its webOS provider service, then
-writes both to `dist/tv-package/com.iptvnator.tv.prototype_<version>_all.ipk`.
+writes both to `dist/tv-package/com.vivantianova.tv_<version>_all.ipk`.
 
 ### 3. Enable Developer Mode and connect your TV
 
@@ -160,8 +160,8 @@ Enter the passphrase shown on your TV when prompted. The example device name
 From the repository root, install the generated package and launch it:
 
 ```sh
-pnpm exec ares-install --device living-room-tv dist/tv-package/com.iptvnator.tv.prototype_$(node -p "require('./package.json').version")_all.ipk
-pnpm exec ares-launch --device living-room-tv com.iptvnator.tv.prototype
+pnpm exec ares-install --device living-room-tv dist/tv-package/com.vivantianova.tv_$(node -p "require('./package.json').version")_all.ipk
+pnpm exec ares-launch --device living-room-tv com.vivantianova.tv
 ```
 
 Developer Mode has a session timer. Use **EXTEND** in LG's Developer Mode app
@@ -172,7 +172,7 @@ disabled. See the LG guide above for the session lifecycle.
 
 On an already-rooted LG with Homebrew Channel, you can install Stable,
 Nightly or both directly from the TV. No SSH, NAS or local build is needed.
-Remove any temporary IPTVnator repository first to avoid duplicate entries.
+Remove any temporary Vivantia Nova repository first to avoid duplicate entries.
 
 #### Stable
 
@@ -180,15 +180,15 @@ Remove any temporary IPTVnator repository first to avoid duplicate entries.
    once and confirm:
 
    ```text
-   https://4gray.github.io/iptvnator/webos/repo.json
+   https://github.com/Logistics622025/vivantia-novaIPTVwebos/repo.json
    ```
 
-2. Return to the app list, choose **IPTVnator TV → Install**, then **Launch**.
+2. Return to the app list, choose **Vivantia Nova TV → Install**, then **Launch**.
 3. After a new stable release, reopen Homebrew Channel and choose
-   **IPTVnator TV → Update**. Leave the repository configured. Drafts,
+   **Vivantia Nova TV → Update**. Leave the repository configured. Drafts,
    prereleases and nightly builds are excluded.
 
-**If Update is greyed out**, check **Settings → About** in IPTVnator TV.
+**If Update is greyed out**, check **Settings → About** in Vivantia Nova TV.
 The IPK published with v0.26.0 still reports TV version 0.1.25. If your
 local build has the same version, you can leave it installed and wait for the
 next release. To deliberately replace it with the published build, press **5**
@@ -201,20 +201,20 @@ development changes with older code.
    URL once. Keep the Stable repository if you use it.
 
    ```text
-   https://4gray.github.io/iptvnator/webos/nightly/repo.json
+   https://github.com/Logistics622025/vivantia-novaIPTVwebos/nightly/repo.json
    ```
 
-2. Select **IPTVnator TV Nightly → Install → Launch**. Set up sources again
+2. Select **Vivantia Nova TV Nightly → Install → Launch**. Set up sources again
    or connect to your home server. Local settings, playlists and history
    are separate. Changes to a shared server library can affect both apps.
-3. After a new [Nightly build](https://github.com/4gray/iptvnator-nightly/releases)
+3. After a new [Nightly build](https://github.com/Logistics622025/vivantia-novaIPTV-nightly/releases)
    from `master` is published, reopen Homebrew Channel and select
-   **IPTVnator TV Nightly → Update**. In **Settings → About**, compare the
-   **IPTVnator release** with the nightly tag and **Revision** with the source
+   **Vivantia Nova TV Nightly → Update**. In **Settings → About**, compare the
+   **Vivantia Nova release** with the nightly tag and **Revision** with the source
    commit in the release notes. The final number in **TV app version** is
    the build number.
 
-Nightly can have regressions. Open **IPTVnator TV** to switch back to Stable.
+Nightly can have regressions. Open **Vivantia Nova TV** to switch back to Stable.
 Older nightly IPKs used the Stable application ID. Installing the separate
 Nightly app leaves that existing installation and its local data in place.
 
@@ -231,7 +231,7 @@ Choose the rooted TV connection, select **Apps → Install** and open the IPK.
 
 ### Verify the build and connect your sources
 
-Open **Settings → About** in IPTVnator TV. For a build from a clean Git checkout,
+Open **Settings → About** in Vivantia Nova TV. For a build from a clean Git checkout,
 compare **Revision** with the first 12 characters of `git rev-parse HEAD` in
 the checkout used for the build. Different commits can share a TV app version.
 **Built · UTC** shows the build time.
@@ -262,9 +262,9 @@ self-hosted PWA and connect its source library below.
 language, home layout and programme-guide preferences. Confirm **Apply settings**
 on the TV to save the changes. An empty TMDB key field keeps the saved key.
 
-## Sync sources with self-hosted IPTVnator
+## Sync sources with self-hosted Vivantia Nova
 
-The TV can connect to the source library of your self-hosted IPTVnator. If your
+The TV can connect to the source library of your self-hosted Vivantia Nova. If your
 selected backend offers it, choose **Use this server’s sources**. To enter a
 separate address or token:
 

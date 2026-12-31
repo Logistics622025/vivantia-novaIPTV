@@ -97,7 +97,7 @@ async function registerTvOAuthClient(
         signal: AbortSignal.timeout(8000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            client_name: 'IPTVnator for TV',
+            client_name: 'Vivantia Nova for TV',
             redirect_uris: [redirectUri],
             grant_types: ['authorization_code', 'refresh_token'],
             response_types: ['code'],

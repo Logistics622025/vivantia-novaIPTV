@@ -236,7 +236,7 @@ describe('playlist IPC events', () => {
         );
     });
 
-    it.each(['  IPTVnator-Test/1.0  ', '', '   '])(
+    it.each(['  Vivantia Nova-Test/1.0  ', '', '   '])(
         'uses and persists the optional initial download User-Agent: %s',
         async (userAgent) => {
             mockAxiosGet.mockResolvedValue({ data: '#EXTM3U' });

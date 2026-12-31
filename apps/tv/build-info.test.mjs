@@ -59,7 +59,7 @@ test('Nightly uses a separate application and an increasing numeric webOS versio
         ''
     );
     assert.equal(first.title, 'Synthetic TV Nightly');
-    assert.equal(first.appId, 'com.iptvnator.tv.nightly');
+    assert.equal(first.appId, 'com.vivantianova.tv.nightly');
     assert.equal(first.releaseVersion, version);
     assert.equal(first.version, '0.30.99');
     assert.equal(next.version, '0.30.100');
@@ -124,7 +124,7 @@ test('explicit server client is separate and cannot reinterpret stable or nightl
     const optIn = tvBuildInfo(root, undefined, '', '0.30.100');
     assert.equal(stable.appId, app.id);
     assert.equal(stable.serverClient, undefined);
-    assert.equal(optIn.appId, 'com.iptvnator.tv.serverclient');
+    assert.equal(optIn.appId, 'com.vivantianova.tv.serverclient');
     assert.equal(optIn.serverClient, true);
     assert.equal(optIn.version, '0.30.100');
     assert.throws(() =>

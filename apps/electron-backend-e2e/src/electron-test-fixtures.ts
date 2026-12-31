@@ -415,7 +415,7 @@ export function resolvePackagedLinuxExecutable(
         });
 
     for (const directory of unpackedDirectories) {
-        for (const executableName of ['IPTVnator', 'iptvnator']) {
+        for (const executableName of ['Vivantia Nova', 'iptvnator']) {
             const candidate = join(
                 executablesRoot,
                 directory.name,

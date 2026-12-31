@@ -21,7 +21,7 @@ describe('Flatpak embedded MPV frame-copy runtime', () => {
             createLinuxFrameCopyHelperEnvironment(
                 {
                     PATH: '/app/bin:/usr/bin',
-                    FLATPAK_ID: 'com.fourgray.iptvnator',
+                    FLATPAK_ID: 'com.vivantianova.app',
                     SSL_CERT_FILE: '/etc/ssl/cert.pem',
                     SSL_CERT_DIR: '/etc/ssl/certs',
                     __EGL_EXTERNAL_PLATFORM_CONFIG_DIRS:
@@ -39,7 +39,7 @@ describe('Flatpak embedded MPV frame-copy runtime', () => {
             )
         ).toEqual({
             PATH: '/app/bin:/usr/bin',
-            FLATPAK_ID: 'com.fourgray.iptvnator',
+            FLATPAK_ID: 'com.vivantianova.app',
             OPENSSL_CONF: '',
             SSL_CERT_FILE: '/etc/ssl/cert.pem',
             SSL_CERT_DIR: '/etc/ssl/certs',
@@ -51,7 +51,7 @@ describe('Flatpak embedded MPV frame-copy runtime', () => {
 
     it('preserves an explicit OpenSSL configuration override', () => {
         const environment = {
-            FLATPAK_ID: 'com.fourgray.iptvnator',
+            FLATPAK_ID: 'com.vivantianova.app',
             OPENSSL_CONF: '/app/etc/openssl.cnf',
         };
         expect(
@@ -67,7 +67,7 @@ describe('Flatpak embedded MPV frame-copy runtime', () => {
         ['wrong app id', 'com.example.other', '/app/iptvnator/native'],
         [
             'helper outside /app',
-            'com.fourgray.iptvnator',
+            'com.vivantianova.app',
             '/opt/iptvnator/native',
         ],
     ])(
@@ -122,7 +122,7 @@ describe('Flatpak embedded MPV frame-copy runtime', () => {
             const probeRuntime = context.createProbe({
                 env: {
                     PATH: '/app/bin:/usr/bin',
-                    FLATPAK_ID: 'com.fourgray.iptvnator',
+                    FLATPAK_ID: 'com.vivantianova.app',
                     __EGL_EXTERNAL_PLATFORM_CONFIG_DIRS:
                         '/tmp/hostile-egl-platform',
                     __EGL_EXTERNAL_PLATFORM_CONFIG_FILENAMES:
@@ -155,7 +155,7 @@ describe('Flatpak embedded MPV frame-copy runtime', () => {
                 expect.objectContaining({
                     env: {
                         PATH: '/app/bin:/usr/bin',
-                        FLATPAK_ID: 'com.fourgray.iptvnator',
+                        FLATPAK_ID: 'com.vivantianova.app',
                         OPENSSL_CONF: '',
                         __EGL_EXTERNAL_PLATFORM_CONFIG_DIRS:
                             FREEDESKTOP_EGL_EXTERNAL_PLATFORM_CONFIG_DIRS,

@@ -78,8 +78,8 @@ function isProcessAlive(pid: number): boolean {
 
 /**
  * Best-effort check that the live process behind `pid` looks like another
- * IPTVnator/Electron instance. After a crash the OS can hand the persisted
- * `ownerPid` to an unrelated process before IPTVnator restarts; bare
+ * Vivantia Nova/Electron instance. After a crash the OS can hand the persisted
+ * `ownerPid` to an unrelated process before Vivantia Nova restarts; bare
  * `kill(pid, 0)` liveness would then skip the row on every startup while no
  * instance can ever finalize it. When the name cannot be read the answer
  * stays `true` — never repair a row a live peer might still own.
@@ -200,7 +200,7 @@ function provablyStartedAfter(
  * ('failed').
  *
  * Rows whose owner process is still alive are skipped — but only when it
- * also looks like an IPTVnator/Electron process AND cannot be proven to have
+ * also looks like a Vivantia Nova/Electron process AND cannot be proven to have
  * started after the recording did. A recycled pid's holder is necessarily
  * younger than the recording (the pid frees only when its previous owner
  * dies), so the start-time check unmasks even a recycled pid that landed on

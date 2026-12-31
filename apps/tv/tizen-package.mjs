@@ -17,7 +17,7 @@ export function stageTizenPackage(workspace) {
     const build = resolve(workspace, 'dist/apps/tv');
     const input = resolve(workspace, tizenInput);
     const app = JSON.parse(readFileSync(build + '/appinfo.json', 'utf8'));
-    if (app.id === 'com.iptvnator.tv.serverclient')
+    if (app.id === 'com.vivantianova.tv.serverclient')
         throw new Error(
             'The native server-client storage package requires webOS.'
         );

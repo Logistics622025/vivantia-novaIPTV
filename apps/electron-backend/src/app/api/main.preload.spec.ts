@@ -496,7 +496,7 @@ describe('main preload DB IPC contract', () => {
             currentVersion: '0.22.0',
             latestVersion: '0.23.0',
             manualDownloadUrl:
-                'https://github.com/4gray/iptvnator/releases/latest',
+                'https://github.com/Logistics622025/vivantia-novaIPTV/releases/latest',
             status: 'available',
             supportedSelfUpdate: true,
         };

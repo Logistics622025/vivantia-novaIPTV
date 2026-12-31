@@ -651,7 +651,7 @@ describe('external player shutdown on app quit', () => {
         const opening = openMpvPlayer({
             title: 'Second stream',
             url: 'https://example.com/two.m3u8',
-            userAgent: 'IPTVnator test agent',
+            userAgent: 'Vivantia Nova test agent',
         });
         while (sockets.length < 1) await Promise.resolve();
         const replacementId =
@@ -1343,7 +1343,7 @@ describe('external MPV window for audio-only streams', () => {
 
         await openMpvPlayer(radioStream);
 
-        // User arguments are placed before IPTVnator's own, and mpv keeps the
+        // User arguments are placed before Vivantia Nova's own, and mpv keeps the
         // last occurrence, so an appended value would silently win.
         const args = spawnedMpvArgs();
         expect(args).toContain(argument);
