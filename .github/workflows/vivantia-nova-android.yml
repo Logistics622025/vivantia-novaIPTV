@@ -13,7 +13,13 @@ on:
       - "apps/mobile/**"
       - "apps/web/**"
       - "libs/**"
+      # The tv job builds tv-shell/ via build-tv-shell-apk.yml, so shell
+      # changes must trigger this workflow too (run 53042412909 failed in
+      # :app:mergeReleaseResources on a tv-shell resource; without this
+      # path the fix commit would not re-run the phone + TV check).
+      - "tv-shell/**"
       - ".github/workflows/vivantia-nova-android.yml"
+      - ".github/workflows/build-tv-shell-apk.yml"
       - "package.json"
       - "pnpm-lock.yaml"
 
