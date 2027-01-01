@@ -3,7 +3,7 @@ import {
     resolveRestoredRendererRoute,
 } from './renderer-reload-route.util';
 
-const rendererRoot = 'file:///Applications/Vivantia Nova.app/Contents/web/';
+const rendererRoot = 'file:///Applications/Vivantia%20Nova.app/Contents/web/';
 const packagedIndex = `${rendererRoot}index.html`;
 
 function reloadedIndex(route: string): string {
