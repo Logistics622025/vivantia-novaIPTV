@@ -261,7 +261,8 @@
             "AUTO_REFRESH_UPDATE_FAILED": "Échec de l'actualisation automatique. Aucune des {{total}} listes de lecture n'a pu être mise à jour.",
             "XTREAM_STARTUP_REFRESH_FAILED": "Impossible d’actualiser une ou plusieurs sources Xtream au démarrage.",
             "AUTO_REFRESH_UPDATE_SKIPPED": "Actualisation automatique des listes de lecture : {{updated}} sur {{total}} mises à jour, {{skipped}} ignorées (aucune URL ni chemin de fichier).",
-            "AUTO_REFRESH_ENABLED": "Actualisation automatique activée"
+            "AUTO_REFRESH_ENABLED": "Actualisation automatique activée",
+            "DEMO_HINT_DEV": "Dev build: add the synthetic demo source (Xtream http://localhost:3211, marketing/marketing) — see tools/demo/README.md."
         },
         "ADD_PLAYLIST": {
             "IMPORT_EPG": "Importer le guide des programmes indiqué dans la liste",
@@ -2551,7 +2552,8 @@
             "HERO_SLIDE_POSITION": "{{index}} sur {{count}}",
             "HERO_SHOW_SLIDE": "Afficher {{title}}",
             "HERO_PAUSE": "Mettre le diaporama en pause",
-            "HERO_PLAY": "Lancer le diaporama"
+            "HERO_PLAY": "Lancer le diaporama",
+            "FOR_YOU_ON_DEVICE": "For You (on-device)"
         },
         "SHELL": {
             "RAIL_LABEL": "Barre latérale de l’application",
@@ -2745,7 +2747,14 @@
             "RAIL_RADIO": "Radios en direct",
             "MORE_ACTIONS": "Plus d’actions",
             "RAIL_EXPLORE": "Explorer",
-            "RAIL_SPORTS": "Sport"
+            "RAIL_SPORTS": "Sport",
+            "VOICE": {
+                "START": "Voice command",
+                "STOP": "Stop listening",
+                "LISTENING": "Listening… say a command, for example \"open favorites\"",
+                "UNSUPPORTED": "Voice commands are not supported in this browser",
+                "ERROR": "Voice command failed. Check microphone permission and try again."
+            }
         },
         "SOURCES": {
             "TITLE": "Sources",

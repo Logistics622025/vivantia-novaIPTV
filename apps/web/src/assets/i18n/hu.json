@@ -261,7 +261,8 @@
             "AUTO_REFRESH_UPDATE_FAILED": "A lejátszási listák automatikus frissítése sikertelen volt: a {{total}} lista közül egyet sem sikerült frissíteni.",
             "XTREAM_STARTUP_REFRESH_FAILED": "Indításkor nem sikerült frissíteni egy vagy több Xtream-forrást.",
             "AUTO_REFRESH_UPDATE_SKIPPED": "Automatikus frissítés: {{total}} listából {{updated}} frissült, {{skipped}} pedig kimaradt (hiányzó URL-cím vagy fájlelérési út miatt).",
-            "AUTO_REFRESH_ENABLED": "Automatikus frissítés bekapcsolva"
+            "AUTO_REFRESH_ENABLED": "Automatikus frissítés bekapcsolva",
+            "DEMO_HINT_DEV": "Dev build: add the synthetic demo source (Xtream http://localhost:3211, marketing/marketing) — see tools/demo/README.md."
         },
         "ADD_PLAYLIST": {
             "IMPORT_EPG": "A lejátszási listában megadott műsorújság importálása",
@@ -2551,7 +2552,8 @@
             "HERO_SLIDE_POSITION": "{{index}} / {{count}}",
             "HERO_SHOW_SLIDE": "{{title}} megjelenítése",
             "HERO_PAUSE": "Automatikus lapozás szüneteltetése",
-            "HERO_PLAY": "Automatikus lapozás indítása"
+            "HERO_PLAY": "Automatikus lapozás indítása",
+            "FOR_YOU_ON_DEVICE": "For You (on-device)"
         },
         "SHELL": {
             "RAIL_LABEL": "Alkalmazás oldalsávja",
@@ -2745,7 +2747,14 @@
             "RAIL_RADIO": "Rádió",
             "MORE_ACTIONS": "További műveletek",
             "RAIL_EXPLORE": "Felfedezés",
-            "RAIL_SPORTS": "Sport"
+            "RAIL_SPORTS": "Sport",
+            "VOICE": {
+                "START": "Voice command",
+                "STOP": "Stop listening",
+                "LISTENING": "Listening… say a command, for example \"open favorites\"",
+                "UNSUPPORTED": "Voice commands are not supported in this browser",
+                "ERROR": "Voice command failed. Check microphone permission and try again."
+            }
         },
         "SOURCES": {
             "TITLE": "Források",

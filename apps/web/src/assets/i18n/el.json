@@ -261,7 +261,8 @@
             "AUTO_REFRESH_UPDATE_FAILED": "Η αυτόματη ανανέωση των λιστών αναπαραγωγής απέτυχε. Καμία από τις {{total}} λίστες δεν ενημερώθηκε.",
             "XTREAM_STARTUP_REFRESH_FAILED": "Δεν ήταν δυνατή η ενημέρωση μίας ή περισσότερων πηγών Xtream κατά την εκκίνηση.",
             "AUTO_REFRESH_UPDATE_SKIPPED": "Αυτόματη ανανέωση λιστών αναπαραγωγής: ενημερώθηκαν {{updated}} από {{total}}, παραλείφθηκαν {{skipped}} (χωρίς URL ή διαδρομή αρχείου).",
-            "AUTO_REFRESH_ENABLED": "Η αυτόματη ανανέωση είναι ενεργοποιημένη"
+            "AUTO_REFRESH_ENABLED": "Η αυτόματη ανανέωση είναι ενεργοποιημένη",
+            "DEMO_HINT_DEV": "Dev build: add the synthetic demo source (Xtream http://localhost:3211, marketing/marketing) — see tools/demo/README.md."
         },
         "ADD_PLAYLIST": {
             "IMPORT_EPG": "Εισαγωγή του οδηγού προγράμματος που ορίζεται στη λίστα",
@@ -2551,7 +2552,8 @@
             "HERO_SLIDE_POSITION": "{{index}} από {{count}}",
             "HERO_SHOW_SLIDE": "Εμφάνιση {{title}}",
             "HERO_PAUSE": "Παύση προβολής",
-            "HERO_PLAY": "Αναπαραγωγή προβολής"
+            "HERO_PLAY": "Αναπαραγωγή προβολής",
+            "FOR_YOU_ON_DEVICE": "For You (on-device)"
         },
         "SHELL": {
             "RAIL_LABEL": "Πλευρική γραμμή εφαρμογής",
@@ -2745,7 +2747,14 @@
             "RAIL_RADIO": "Ζωντανό ραδιόφωνο",
             "MORE_ACTIONS": "Περισσότερες ενέργειες",
             "RAIL_EXPLORE": "Εξερεύνηση",
-            "RAIL_SPORTS": "Αθλητικά"
+            "RAIL_SPORTS": "Αθλητικά",
+            "VOICE": {
+                "START": "Voice command",
+                "STOP": "Stop listening",
+                "LISTENING": "Listening… say a command, for example \"open favorites\"",
+                "UNSUPPORTED": "Voice commands are not supported in this browser",
+                "ERROR": "Voice command failed. Check microphone permission and try again."
+            }
         },
         "SOURCES": {
             "TITLE": "Πηγές",
