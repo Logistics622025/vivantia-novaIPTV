@@ -79,12 +79,16 @@ jobs:
           }).listen(4173, () => console.log('serving on 4173'));
           EOF
           nohup node "$RUNNER_TEMP/serve-spa.mjs" "$GITHUB_WORKSPACE/dist/apps/web" > "$RUNNER_TEMP/serve.log" 2>&1 &
-          for url in http://localhost:4173 http://localhost:3211; do
-            for i in $(seq 1 30); do
+          # The mock has no root route (404), so poll its /health endpoint;
+          # curl -f on / never succeeds even when the mock is up.
+          for url in http://localhost:4173 http://localhost:3211/health; do
+            attempt=0
+            while [ "$attempt" -lt 30 ]; do
+              attempt=$((attempt + 1))
               curl -sf -o /dev/null "$url" && break
               sleep 2
             done
-            curl -sf -o /dev/null "$url" || { echo "not up: $url"; tail -20 "$RUNNER_TEMP/xtream-mock.log" "$RUNNER_TEMP/serve.log"; exit 1; }
+            curl -sf -o /dev/null "$url" || { echo "not up: $url"; tail -n 20 "$RUNNER_TEMP/xtream-mock.log" "$RUNNER_TEMP/serve.log"; exit 1; }
           done
 
       - name: Capture screenshots
