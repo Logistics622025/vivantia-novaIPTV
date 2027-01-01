@@ -43,14 +43,17 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # The release job needs contents: write to publish a GitHub release, and it
-# inherits it from here. It must not declare it at the job level: GitHub
-# validates a called workflow's job permissions against the caller's grant
-# even when the job's `if:` would skip it, so a job-level contents: write
-# makes this workflow uncallable from a read-only caller such as
-# vivantia-nova-android.yml (run 53027447797 failed validation that way).
-# The build job pins itself back to contents: read below, and the release
-# job only runs on a direct manual dispatch with create_release ticked —
-# when called, it inherits the caller's read-only token and stays skipped.
+# inherits it from here. Callers via workflow_call must therefore grant
+# contents: write on the calling job: GitHub validates a called workflow's
+# requested permissions — top-level and job-level alike — against the
+# caller job's grant, even for jobs whose `if:` would skip them. A
+# read-only caller failed validation before any job ran, first with a
+# job-level grant on the release job (run 53027447797), then with this
+# top-level grant (run 53032222308). vivantia-nova-android.yml grants
+# contents: write on its tv job for this reason; the build job pins itself
+# back to contents: read below, and the release job only runs on a direct
+# manual dispatch with create_release ticked, so when called it stays
+# skipped and no running job uses the write grant.
 # Do not add jobs without an explicit permissions block: they would inherit
 # contents: write.
 permissions:
@@ -120,7 +123,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          "$SHELL_DIR/scripts/bundle-pwa.sh" dist/apps/web
+          # bash, not direct exec: the script is 100644 on GitHub (exec bit
+          # lost in web upload) and direct execution failed with exit 126 /
+          # Permission denied in run 53038472251.
+          bash "$SHELL_DIR/scripts/bundle-pwa.sh" dist/apps/web
 
       # The two remote-control suites drive the PWA just built, served by the
       # Node twin of the loopback server, with nothing but remote keys.
@@ -136,7 +142,7 @@ jobs:
         run: |
           set -uo pipefail
           LOG="$RUNNER_TEMP/devserver.log"
-          "$SHELL_DIR/devserver/run-dev.sh" > "$LOG" 2>&1 &
+          bash "$SHELL_DIR/devserver/run-dev.sh" > "$LOG" 2>&1 &
           DEV_PID=$!
           trap 'kill "$DEV_PID" 2>/dev/null || true' EXIT
           ready=0
@@ -191,7 +197,7 @@ jobs:
       - name: Backend tests (parser fixtures, routes)
         shell: bash
         working-directory: ${{ env.SHELL_DIR }}/android
-        run: ./gradlew --no-daemon :backend:check
+        run: bash ./gradlew --no-daemon :backend:check
 
       # One exact 10 MiB source-only cache, not native libraries/APKs. Fork PRs
       # may restore but never write. Every byte is reverified before compilation.
@@ -238,7 +244,7 @@ jobs:
           fi
           # Always a release (non-debuggable) build; without the secrets it is
           # signed with the versioned debug key (see app/build.gradle).
-          ./gradlew --no-daemon :app:assembleRelease
+          bash ./gradlew --no-daemon :app:assembleRelease
           APK=app/build/outputs/apk/release/app-release.apk
           test -f "$APK"
           VERSION=$(grep -oP "versionName '\K[^']+" app/build.gradle)
@@ -265,8 +271,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # No job-level permissions: inherits contents: write from the top level
-    # on a direct dispatch (see the note there). Declaring it here would
-    # break read-only workflow_call callers.
+    # (see the note there). workflow_call callers must grant contents: write
+    # on the calling job for validation, even though this job stays skipped
+    # when called.
     steps:
       - name: Download the APK
         uses: actions/download-artifact@v7
