@@ -261,7 +261,8 @@
             "AUTO_REFRESH_UPDATE_FAILED": "Аўтаабнаўленне плэйлістоў не ўдалося. Ніводзін з {{total}} плэйлістоў не быў абноўлены.",
             "XTREAM_STARTUP_REFRESH_FAILED": "Не ўдалося абнавіць адну або некалькі крыніц Xtream пры запуску.",
             "AUTO_REFRESH_UPDATE_SKIPPED": "Аўтаабнаўленне плэйлістоў: абноўлена {{updated}} з {{total}}, прапушчана {{skipped}} (няма URL або шляху да файла).",
-            "AUTO_REFRESH_ENABLED": "Аўтаабнаўленне ўключана"
+            "AUTO_REFRESH_ENABLED": "Аўтаабнаўленне ўключана",
+            "DEMO_HINT_DEV": "Dev build: add the synthetic demo source (Xtream http://localhost:3211, marketing/marketing) — see tools/demo/README.md."
         },
         "ADD_PLAYLIST": {
             "IMPORT_EPG": "Загружаць праграму перадач, пазначаную ў плэйлісце",
@@ -2551,7 +2552,8 @@
             "HERO_SLIDE_POSITION": "{{index}} з {{count}}",
             "HERO_SHOW_SLIDE": "Паказаць {{title}}",
             "HERO_PAUSE": "Прыпыніць паказ",
-            "HERO_PLAY": "Аднавіць паказ"
+            "HERO_PLAY": "Аднавіць паказ",
+            "FOR_YOU_ON_DEVICE": "For You (on-device)"
         },
         "SHELL": {
             "RAIL_LABEL": "Бакавая панэль праграмы",
@@ -2745,7 +2747,14 @@
             "RAIL_RADIO": "Радыё",
             "MORE_ACTIONS": "Яшчэ дзеянні",
             "RAIL_EXPLORE": "Даследаваць",
-            "RAIL_SPORTS": "Спорт"
+            "RAIL_SPORTS": "Спорт",
+            "VOICE": {
+                "START": "Voice command",
+                "STOP": "Stop listening",
+                "LISTENING": "Listening… say a command, for example \"open favorites\"",
+                "UNSUPPORTED": "Voice commands are not supported in this browser",
+                "ERROR": "Voice command failed. Check microphone permission and try again."
+            }
         },
         "SOURCES": {
             "TITLE": "Крыніцы",

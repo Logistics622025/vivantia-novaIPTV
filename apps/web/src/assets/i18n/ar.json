@@ -151,8 +151,8 @@
             "VALUE_PROP_LIVE": "تلفزيون مباشر مع EPG",
             "VALUE_PROP_MULTISOURCE": "مكتبة متعددة المصادر",
             "VALUE_PROP_OFFLINE": "تنزيلات دون اتصال",
-            "DASHBOARD_WELCOME_TAGLINE": "مكتبة IPTV الخاصة بك في مكان واحد.",
-            "DASHBOARD_WELCOME_DESCRIPTION": "اربط قوائم تشغيل M3U أو حسابات Xtream أو بوابات Stalker، ثم استمتع بالتلفزيون المباشر والأفلام والمسلسلات على كل شاشة.",
+            "DASHBOARD_WELCOME_TAGLINE": "قوائمك، بأجمل صورة.",
+            "DASHBOARD_WELCOME_DESCRIPTION": "فيفانتيا نوفا مشغّل للمصادر التي تمتلكها بالفعل. اربط قائمة M3U أو حساب Xtream أو بوابة Stalker الخاصة بك، ثم استمتع بالبث المباشر والأفلام والمسلسلات على كل شاشة.",
             "SOURCES_WELCOME_TITLE": "أضف المصدر الأول",
             "SOURCES_WELCOME_PLATE": "لا توجد مصادر بعد",
             "PASTE_LABEL": "الصق رابطًا أو عدة روابط، أو رسالة مزوّد الخدمة",
@@ -162,7 +162,7 @@
             "PASTE_FOUND_SEVERAL": "تم التعرّف على: {{type}} وغيره؛ تختار في الخطوة التالية",
             "PASTE_NOT_FOUND": "لم يتم التعرّف على شيء بعد. «متابعة» تفتح النموذج لملئه يدويًا.",
             "PASTE_OR_TYPE": "أو اختر نوع المصدر",
-            "SOURCES_WELCOME_BODY": "اختر نوع المصدر أدناه للبدء.",
+            "SOURCES_WELCOME_BODY": "أضف مصدر M3U أو Xtream أو Stalker الخاص بك للبدء — لا يوفّر فيفانتيا نوفا أي قنوات أو اشتراكات.",
             "SOURCE_M3U_NEEDS": "ملف محلي أو رابط يشير إلى قائمة تشغيل M3U/M3U8.",
             "SOURCE_M3U_ADD": "إضافة M3U",
             "SOURCE_XTREAM_NEEDS": "اسم المستخدم وكلمة المرور ورابط الخادم من مزود الخدمة.",
@@ -261,7 +261,8 @@
             "AUTO_REFRESH_UPDATE_FAILED": "فشل التحديث التلقائي لقوائم التشغيل. لم يتم تحديث أي من قوائم التشغيل الـ {{total}}.",
             "XTREAM_STARTUP_REFRESH_FAILED": "تعذّر تحديث مصدر Xtream واحد أو أكثر عند بدء التشغيل.",
             "AUTO_REFRESH_UPDATE_SKIPPED": "التحديث التلقائي لقوائم التشغيل: تم تحديث {{updated}} من {{total}}، وتم تخطي {{skipped}} (بدون رابط أو مسار ملف).",
-            "AUTO_REFRESH_ENABLED": "تم تفعيل التحديث التلقائي"
+            "AUTO_REFRESH_ENABLED": "تم تفعيل التحديث التلقائي",
+            "DEMO_HINT_DEV": "نسخة تطوير: أضف مصدر العرض التجريبي الاصطناعي (Xtream http://localhost:3211، marketing/marketing) — راجع tools/demo/README.md."
         },
         "ADD_PLAYLIST": {
             "IMPORT_EPG": "استيراد دليل البرامج المحدد في قائمة التشغيل",
@@ -2590,7 +2591,7 @@
             "VOICE": {
                 "START": "أمر صوتي",
                 "STOP": "إيقاف الاستماع",
-                "LISTENING": "جارٍ الاستماع\u2026 قل أمرًا، مثل \"افتح المفضلة\"",
+                "LISTENING": "جارٍ الاستماع… قل أمرًا، مثل \"افتح المفضلة\"",
                 "UNSUPPORTED": "الأوامر الصوتية غير مدعومة في هذا المتصفح",
                 "ERROR": "فشل الأمر الصوتي. تحقق من إذن الميكروفون وحاول مجددًا."
             },

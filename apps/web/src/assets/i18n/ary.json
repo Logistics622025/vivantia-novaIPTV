@@ -261,7 +261,8 @@
             "AUTO_REFRESH_UPDATE_FAILED": "فشل التحديث التلقائي ديال قوائم التشغيل. حتى وحدة من {{total}} ما تحدّاتش.",
             "XTREAM_STARTUP_REFRESH_FAILED": "ما قدرناش نحدّثو مصدر Xtream واحد ولا كثر ملي تحلّ التطبيق.",
             "AUTO_REFRESH_UPDATE_SKIPPED": "التحديث التلقائي ديال قوائم التشغيل: تحدّاو {{updated}} من {{total}}، و{{skipped}} تخطاو (بلا رابط ولا مسار ملف).",
-            "AUTO_REFRESH_ENABLED": "التحديث التلقائي مفعل"
+            "AUTO_REFRESH_ENABLED": "التحديث التلقائي مفعل",
+            "DEMO_HINT_DEV": "Dev build: add the synthetic demo source (Xtream http://localhost:3211, marketing/marketing) — see tools/demo/README.md."
         },
         "ADD_PLAYLIST": {
             "IMPORT_EPG": "استيراد دليل البرامج اللي محدد فلائحة التشغيل",
@@ -2551,7 +2552,8 @@
             "HERO_SLIDE_POSITION": "{{index}} من {{count}}",
             "HERO_SHOW_SLIDE": "وري {{title}}",
             "HERO_PAUSE": "وقف العرض",
-            "HERO_PLAY": "شغّل العرض"
+            "HERO_PLAY": "شغّل العرض",
+            "FOR_YOU_ON_DEVICE": "For You (on-device)"
         },
         "SHELL": {
             "RAIL_LABEL": "الشريط الجانبي ديال التطبيق",
@@ -2745,7 +2747,14 @@
             "RAIL_RADIO": "راديو مباشر",
             "MORE_ACTIONS": "إجراءات أخرى",
             "RAIL_EXPLORE": "ستكشف",
-            "RAIL_SPORTS": "الرياضة"
+            "RAIL_SPORTS": "الرياضة",
+            "VOICE": {
+                "START": "Voice command",
+                "STOP": "Stop listening",
+                "LISTENING": "Listening… say a command, for example \"open favorites\"",
+                "UNSUPPORTED": "Voice commands are not supported in this browser",
+                "ERROR": "Voice command failed. Check microphone permission and try again."
+            }
         },
         "SOURCES": {
             "TITLE": "المصادر",
