@@ -261,7 +261,8 @@
             "AUTO_REFRESH_UPDATE_FAILED": "재생목록 자동 새로 고침에 실패했습니다. {{total}}개의 재생목록을 모두 업데이트하지 못했습니다.",
             "XTREAM_STARTUP_REFRESH_FAILED": "시작할 때 하나 이상의 Xtream 소스를 새로고침하지 못했습니다.",
             "AUTO_REFRESH_UPDATE_SKIPPED": "재생목록 자동 새로 고침: {{total}}개 중 {{updated}}개를 업데이트하고 {{skipped}}개를 건너뛰었습니다(URL 또는 파일 경로 없음).",
-            "AUTO_REFRESH_ENABLED": "자동 새로 고침 활성화됨"
+            "AUTO_REFRESH_ENABLED": "자동 새로 고침 활성화됨",
+            "DEMO_HINT_DEV": "Dev build: add the synthetic demo source (Xtream http://localhost:3211, marketing/marketing) — see tools/demo/README.md."
         },
         "ADD_PLAYLIST": {
             "IMPORT_EPG": "재생목록에 지정된 프로그램 가이드 가져오기",
@@ -2551,7 +2552,8 @@
             "HERO_SLIDE_POSITION": "{{index}} / {{count}}",
             "HERO_SHOW_SLIDE": "{{title}} 보기",
             "HERO_PAUSE": "슬라이드쇼 일시정지",
-            "HERO_PLAY": "슬라이드쇼 재생"
+            "HERO_PLAY": "슬라이드쇼 재생",
+            "FOR_YOU_ON_DEVICE": "For You (on-device)"
         },
         "SHELL": {
             "RAIL_LABEL": "앱 사이드바",
@@ -2745,7 +2747,14 @@
             "RAIL_RADIO": "라디오",
             "MORE_ACTIONS": "추가 작업",
             "RAIL_EXPLORE": "탐색",
-            "RAIL_SPORTS": "스포츠"
+            "RAIL_SPORTS": "스포츠",
+            "VOICE": {
+                "START": "Voice command",
+                "STOP": "Stop listening",
+                "LISTENING": "Listening… say a command, for example \"open favorites\"",
+                "UNSUPPORTED": "Voice commands are not supported in this browser",
+                "ERROR": "Voice command failed. Check microphone permission and try again."
+            }
         },
         "SOURCES": {
             "TITLE": "소스",
