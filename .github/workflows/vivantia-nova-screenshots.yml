@@ -1,0 +1,97 @@
+name: Vivantia Nova Store Screenshots
+
+# Captures content-rich store screenshots (phone 1080x1920, TV 1920x1080)
+# from the built web app populated with the synthetic demo catalog
+# (tools/demo/capture-store-screenshots.mjs + xtream mock on :3211).
+# Manual dispatch only; uploads a screenshots artifact, never publishes
+# or submits anything. Exists because Chromium download is unreliable
+# in the local dev VM; CI runners install it fine.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: vivantia-nova-screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    name: Store screenshots (phone + TV)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6.1.1
+
+      - name: Set up Node
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Build web app (PWA)
+        env:
+          NX_TASKS_RUNNER_DYNAMIC_OUTPUT: false
+        run: pnpm nx build web --configuration=pwa --skip-nx-cache --output-style=static
+
+      - name: Start demo mock + static server
+        shell: bash
+        run: |
+          nohup pnpm tsx --tsconfig tsconfig.base.json apps/xtream-mock-server/src/main.ts > "$RUNNER_TEMP/xtream-mock.log" 2>&1 &
+          cat > "$RUNNER_TEMP/serve-spa.mjs" <<'EOF'
+          import { createServer } from 'node:http';
+          import { readFile } from 'node:fs/promises';
+          import { extname, join, normalize } from 'node:path';
+          const root = process.argv[2];
+          const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+          createServer(async (req, res) => {
+            const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
+            try {
+              const file = join(root, path);
+              const body = await readFile(file);
+              res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
+              res.end(body);
+            } catch {
+              const body = await readFile(join(root, 'index.html'));
+              res.writeHead(200, { 'content-type': 'text/html' });
+              res.end(body);
+            }
+          }).listen(4173, () => console.log('serving on 4173'));
+          EOF
+          nohup node "$RUNNER_TEMP/serve-spa.mjs" "$GITHUB_WORKSPACE/dist/apps/web" > "$RUNNER_TEMP/serve.log" 2>&1 &
+          for url in http://localhost:4173 http://localhost:3211; do
+            for i in $(seq 1 30); do
+              curl -sf -o /dev/null "$url" && break
+              sleep 2
+            done
+            curl -sf -o /dev/null "$url" || { echo "not up: $url"; tail -20 "$RUNNER_TEMP/xtream-mock.log" "$RUNNER_TEMP/serve.log"; exit 1; }
+          done
+
+      - name: Capture screenshots
+        run: node tools/demo/capture-store-screenshots.mjs --app http://localhost:4173 --out "$RUNNER_TEMP/screenshots-content"
+
+      - name: List screenshots
+        if: always()
+        run: ls -la "$RUNNER_TEMP/screenshots-content" || true
+
+      - name: Upload screenshots artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: vivantia-nova-store-screenshots
+          path: ${{ runner.temp }}/screenshots-content/*.png
+          if-no-files-found: error
+          retention-days: 30
