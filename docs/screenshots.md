@@ -2,9 +2,9 @@
 
 [Back to README](../README.md)
 
-IPTVnator is a player and does not supply channels or media. Images show demonstration content. Screenshots can include features from the development version.
+Vivantia Nova is a player and does not supply channels or media. Images show synthetic demonstration content only. Screenshots can include features from the development version.
 
-[Interactive website gallery](https://4gray.github.io/iptvnator/#screenshots) · [Full feature list](features.md)
+[Full feature list](features.md)
 
 ## Dashboard in light and dark themes
 
@@ -16,7 +16,7 @@ IPTVnator is a player and does not supply channels or media. Images show demonst
 
 ## Live TV and EPG
 
-![Live channels with the inline player and program timeline](../apps/website/public/screenshots/screenshot-player.webp)
+![Live channels with programme information](../apps/website/public/screenshots/live-channels.webp)
 
 ## Movies
 
@@ -28,7 +28,7 @@ IPTVnator is a player and does not supply channels or media. Images show demonst
 
 ## Program guide
 
-![Multi-channel electronic program guide](../apps/website/public/screenshots/multi-epg-view.webp)
+![Electronic programme guide timeline](../apps/website/public/screenshots/programme-guide.webp)
 
 ## Add a source
 
@@ -56,7 +56,7 @@ IPTVnator is a player and does not supply channels or media. Images show demonst
 
 ## Downloads
 
-![Download manager](../apps/website/public/screenshots/download-manager.webp)
+![Download manager queue](../apps/website/public/screenshots/downloads-queue.webp)
 
 ## External players
 
@@ -72,4 +72,4 @@ IPTVnator is a player and does not supply channels or media. Images show demonst
 
 ## Settings
 
-![Application settings](../apps/website/public/screenshots/settings.webp)
+![Application settings, appearance section](../apps/website/public/screenshots/settings-appearance.webp)

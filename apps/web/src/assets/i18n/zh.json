@@ -261,7 +261,8 @@
             "AUTO_REFRESH_UPDATE_FAILED": "播放列表自动刷新失败。{{total}} 个播放列表均未更新。",
             "XTREAM_STARTUP_REFRESH_FAILED": "启动时无法刷新一个或多个 Xtream 源。",
             "AUTO_REFRESH_UPDATE_SKIPPED": "播放列表自动刷新：{{total}} 个中已更新 {{updated}} 个，跳过 {{skipped}} 个（没有 URL 或文件路径）。",
-            "AUTO_REFRESH_ENABLED": "已启用自动刷新"
+            "AUTO_REFRESH_ENABLED": "已启用自动刷新",
+            "DEMO_HINT_DEV": "Dev build: add the synthetic demo source (Xtream http://localhost:3211, marketing/marketing) — see tools/demo/README.md."
         },
         "ADD_PLAYLIST": {
             "IMPORT_EPG": "导入播放列表中指定的节目指南",
@@ -2551,7 +2552,8 @@
             "HERO_SLIDE_POSITION": "第 {{index}} 项，共 {{count}} 项",
             "HERO_SHOW_SLIDE": "显示 {{title}}",
             "HERO_PAUSE": "暂停轮播",
-            "HERO_PLAY": "播放轮播"
+            "HERO_PLAY": "播放轮播",
+            "FOR_YOU_ON_DEVICE": "For You (on-device)"
         },
         "SHELL": {
             "RAIL_LABEL": "应用侧边栏",
@@ -2745,7 +2747,14 @@
             "RAIL_RADIO": "电台",
             "MORE_ACTIONS": "更多操作",
             "RAIL_EXPLORE": "探索",
-            "RAIL_SPORTS": "体育"
+            "RAIL_SPORTS": "体育",
+            "VOICE": {
+                "START": "Voice command",
+                "STOP": "Stop listening",
+                "LISTENING": "Listening… say a command, for example \"open favorites\"",
+                "UNSUPPORTED": "Voice commands are not supported in this browser",
+                "ERROR": "Voice command failed. Check microphone permission and try again."
+            }
         },
         "SOURCES": {
             "TITLE": "源",

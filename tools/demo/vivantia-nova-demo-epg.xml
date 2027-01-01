@@ -1,0 +1,996 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Vivantia Nova synthetic demo guide. Invented programmes only. -->
+<tv generator-info-name="vivantia-nova-demo">
+  <channel id="demo-cinema">
+    <display-name>Demo Cinema</display-name>
+    <icon src="https://demo.example.test/vivantia-nova/posters/demo-cinema.svg"/>
+  </channel>
+  <channel id="demo-drama">
+    <display-name>Demo Drama</display-name>
+    <icon src="https://demo.example.test/vivantia-nova/posters/demo-drama.svg"/>
+  </channel>
+  <channel id="demo-documentary">
+    <display-name>Demo Documentary</display-name>
+    <icon src="https://demo.example.test/vivantia-nova/posters/demo-documentary.svg"/>
+  </channel>
+  <channel id="demo-music">
+    <display-name>Demo Music</display-name>
+    <icon src="https://demo.example.test/vivantia-nova/posters/demo-music.svg"/>
+  </channel>
+  <channel id="demo-sport">
+    <display-name>Demo Sport</display-name>
+    <icon src="https://demo.example.test/vivantia-nova/posters/demo-sport.svg"/>
+  </channel>
+  <channel id="demo-news">
+    <display-name>Demo Newsroom</display-name>
+    <icon src="https://demo.example.test/vivantia-nova/posters/demo-news.svg"/>
+  </channel>
+  <channel id="demo-family">
+    <display-name>Demo Family</display-name>
+    <icon src="https://demo.example.test/vivantia-nova/posters/demo-family.svg"/>
+  </channel>
+  <channel id="demo-classics">
+    <display-name>Demo Classics</display-name>
+    <icon src="https://demo.example.test/vivantia-nova/posters/demo-classics.svg"/>
+  </channel>
+  <programme start="20261231000000 +0000" stop="20261231030000 +0000" channel="demo-cinema">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20261231030000 +0000" stop="20261231060000 +0000" channel="demo-cinema">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20261231060000 +0000" stop="20261231090000 +0000" channel="demo-cinema">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20261231090000 +0000" stop="20261231120000 +0000" channel="demo-cinema">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20261231120000 +0000" stop="20261231150000 +0000" channel="demo-cinema">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20261231150000 +0000" stop="20261231180000 +0000" channel="demo-cinema">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20261231180000 +0000" stop="20261231210000 +0000" channel="demo-cinema">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20261231210000 +0000" stop="20270101000000 +0000" channel="demo-cinema">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270101000000 +0000" stop="20270101030000 +0000" channel="demo-cinema">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270101030000 +0000" stop="20270101060000 +0000" channel="demo-cinema">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270101060000 +0000" stop="20270101090000 +0000" channel="demo-cinema">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270101090000 +0000" stop="20270101120000 +0000" channel="demo-cinema">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270101120000 +0000" stop="20270101150000 +0000" channel="demo-cinema">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270101150000 +0000" stop="20270101180000 +0000" channel="demo-cinema">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270101180000 +0000" stop="20270101210000 +0000" channel="demo-cinema">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270101210000 +0000" stop="20270102000000 +0000" channel="demo-cinema">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270102000000 +0000" stop="20270102030000 +0000" channel="demo-cinema">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270102030000 +0000" stop="20270102060000 +0000" channel="demo-cinema">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270102060000 +0000" stop="20270102090000 +0000" channel="demo-cinema">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270102090000 +0000" stop="20270102120000 +0000" channel="demo-cinema">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270102120000 +0000" stop="20270102150000 +0000" channel="demo-cinema">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270102150000 +0000" stop="20270102180000 +0000" channel="demo-cinema">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270102180000 +0000" stop="20270102210000 +0000" channel="demo-cinema">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270102210000 +0000" stop="20270103000000 +0000" channel="demo-cinema">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20261231003000 +0000" stop="20261231033000 +0000" channel="demo-drama">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20261231033000 +0000" stop="20261231063000 +0000" channel="demo-drama">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20261231063000 +0000" stop="20261231093000 +0000" channel="demo-drama">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20261231093000 +0000" stop="20261231123000 +0000" channel="demo-drama">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20261231123000 +0000" stop="20261231153000 +0000" channel="demo-drama">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20261231153000 +0000" stop="20261231183000 +0000" channel="demo-drama">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20261231183000 +0000" stop="20261231213000 +0000" channel="demo-drama">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20261231213000 +0000" stop="20270101003000 +0000" channel="demo-drama">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270101003000 +0000" stop="20270101033000 +0000" channel="demo-drama">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270101033000 +0000" stop="20270101063000 +0000" channel="demo-drama">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270101063000 +0000" stop="20270101093000 +0000" channel="demo-drama">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270101093000 +0000" stop="20270101123000 +0000" channel="demo-drama">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270101123000 +0000" stop="20270101153000 +0000" channel="demo-drama">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270101153000 +0000" stop="20270101183000 +0000" channel="demo-drama">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270101183000 +0000" stop="20270101213000 +0000" channel="demo-drama">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270101213000 +0000" stop="20270102003000 +0000" channel="demo-drama">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270102003000 +0000" stop="20270102033000 +0000" channel="demo-drama">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270102033000 +0000" stop="20270102063000 +0000" channel="demo-drama">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270102063000 +0000" stop="20270102093000 +0000" channel="demo-drama">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270102093000 +0000" stop="20270102123000 +0000" channel="demo-drama">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270102123000 +0000" stop="20270102153000 +0000" channel="demo-drama">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270102153000 +0000" stop="20270102183000 +0000" channel="demo-drama">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270102183000 +0000" stop="20270102213000 +0000" channel="demo-drama">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270102213000 +0000" stop="20270103003000 +0000" channel="demo-drama">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20261231010000 +0000" stop="20261231040000 +0000" channel="demo-documentary">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20261231040000 +0000" stop="20261231070000 +0000" channel="demo-documentary">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20261231070000 +0000" stop="20261231100000 +0000" channel="demo-documentary">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20261231100000 +0000" stop="20261231130000 +0000" channel="demo-documentary">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20261231130000 +0000" stop="20261231160000 +0000" channel="demo-documentary">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20261231160000 +0000" stop="20261231190000 +0000" channel="demo-documentary">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20261231190000 +0000" stop="20261231220000 +0000" channel="demo-documentary">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20261231220000 +0000" stop="20270101010000 +0000" channel="demo-documentary">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270101010000 +0000" stop="20270101040000 +0000" channel="demo-documentary">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270101040000 +0000" stop="20270101070000 +0000" channel="demo-documentary">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270101070000 +0000" stop="20270101100000 +0000" channel="demo-documentary">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270101100000 +0000" stop="20270101130000 +0000" channel="demo-documentary">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270101130000 +0000" stop="20270101160000 +0000" channel="demo-documentary">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270101160000 +0000" stop="20270101190000 +0000" channel="demo-documentary">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270101190000 +0000" stop="20270101220000 +0000" channel="demo-documentary">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270101220000 +0000" stop="20270102010000 +0000" channel="demo-documentary">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270102010000 +0000" stop="20270102040000 +0000" channel="demo-documentary">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270102040000 +0000" stop="20270102070000 +0000" channel="demo-documentary">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270102070000 +0000" stop="20270102100000 +0000" channel="demo-documentary">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270102100000 +0000" stop="20270102130000 +0000" channel="demo-documentary">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270102130000 +0000" stop="20270102160000 +0000" channel="demo-documentary">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270102160000 +0000" stop="20270102190000 +0000" channel="demo-documentary">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270102190000 +0000" stop="20270102220000 +0000" channel="demo-documentary">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270102220000 +0000" stop="20270103010000 +0000" channel="demo-documentary">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20261231013000 +0000" stop="20261231043000 +0000" channel="demo-music">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20261231043000 +0000" stop="20261231073000 +0000" channel="demo-music">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20261231073000 +0000" stop="20261231103000 +0000" channel="demo-music">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20261231103000 +0000" stop="20261231133000 +0000" channel="demo-music">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20261231133000 +0000" stop="20261231163000 +0000" channel="demo-music">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20261231163000 +0000" stop="20261231193000 +0000" channel="demo-music">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20261231193000 +0000" stop="20261231223000 +0000" channel="demo-music">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20261231223000 +0000" stop="20270101013000 +0000" channel="demo-music">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270101013000 +0000" stop="20270101043000 +0000" channel="demo-music">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270101043000 +0000" stop="20270101073000 +0000" channel="demo-music">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270101073000 +0000" stop="20270101103000 +0000" channel="demo-music">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270101103000 +0000" stop="20270101133000 +0000" channel="demo-music">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270101133000 +0000" stop="20270101163000 +0000" channel="demo-music">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270101163000 +0000" stop="20270101193000 +0000" channel="demo-music">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270101193000 +0000" stop="20270101223000 +0000" channel="demo-music">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270101223000 +0000" stop="20270102013000 +0000" channel="demo-music">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270102013000 +0000" stop="20270102043000 +0000" channel="demo-music">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270102043000 +0000" stop="20270102073000 +0000" channel="demo-music">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270102073000 +0000" stop="20270102103000 +0000" channel="demo-music">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270102103000 +0000" stop="20270102133000 +0000" channel="demo-music">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270102133000 +0000" stop="20270102163000 +0000" channel="demo-music">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270102163000 +0000" stop="20270102193000 +0000" channel="demo-music">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270102193000 +0000" stop="20270102223000 +0000" channel="demo-music">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270102223000 +0000" stop="20270103013000 +0000" channel="demo-music">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20261231020000 +0000" stop="20261231050000 +0000" channel="demo-sport">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20261231050000 +0000" stop="20261231080000 +0000" channel="demo-sport">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20261231080000 +0000" stop="20261231110000 +0000" channel="demo-sport">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20261231110000 +0000" stop="20261231140000 +0000" channel="demo-sport">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20261231140000 +0000" stop="20261231170000 +0000" channel="demo-sport">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20261231170000 +0000" stop="20261231200000 +0000" channel="demo-sport">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20261231200000 +0000" stop="20261231230000 +0000" channel="demo-sport">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20261231230000 +0000" stop="20270101020000 +0000" channel="demo-sport">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270101020000 +0000" stop="20270101050000 +0000" channel="demo-sport">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270101050000 +0000" stop="20270101080000 +0000" channel="demo-sport">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270101080000 +0000" stop="20270101110000 +0000" channel="demo-sport">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270101110000 +0000" stop="20270101140000 +0000" channel="demo-sport">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270101140000 +0000" stop="20270101170000 +0000" channel="demo-sport">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270101170000 +0000" stop="20270101200000 +0000" channel="demo-sport">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270101200000 +0000" stop="20270101230000 +0000" channel="demo-sport">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270101230000 +0000" stop="20270102020000 +0000" channel="demo-sport">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270102020000 +0000" stop="20270102050000 +0000" channel="demo-sport">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270102050000 +0000" stop="20270102080000 +0000" channel="demo-sport">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270102080000 +0000" stop="20270102110000 +0000" channel="demo-sport">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270102110000 +0000" stop="20270102140000 +0000" channel="demo-sport">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270102140000 +0000" stop="20270102170000 +0000" channel="demo-sport">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270102170000 +0000" stop="20270102200000 +0000" channel="demo-sport">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270102200000 +0000" stop="20270102230000 +0000" channel="demo-sport">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270102230000 +0000" stop="20270103020000 +0000" channel="demo-sport">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20261231023000 +0000" stop="20261231053000 +0000" channel="demo-news">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20261231053000 +0000" stop="20261231083000 +0000" channel="demo-news">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20261231083000 +0000" stop="20261231113000 +0000" channel="demo-news">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20261231113000 +0000" stop="20261231143000 +0000" channel="demo-news">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20261231143000 +0000" stop="20261231173000 +0000" channel="demo-news">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20261231173000 +0000" stop="20261231203000 +0000" channel="demo-news">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20261231203000 +0000" stop="20261231233000 +0000" channel="demo-news">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20261231233000 +0000" stop="20270101023000 +0000" channel="demo-news">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270101023000 +0000" stop="20270101053000 +0000" channel="demo-news">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270101053000 +0000" stop="20270101083000 +0000" channel="demo-news">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270101083000 +0000" stop="20270101113000 +0000" channel="demo-news">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270101113000 +0000" stop="20270101143000 +0000" channel="demo-news">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270101143000 +0000" stop="20270101173000 +0000" channel="demo-news">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270101173000 +0000" stop="20270101203000 +0000" channel="demo-news">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270101203000 +0000" stop="20270101233000 +0000" channel="demo-news">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270101233000 +0000" stop="20270102023000 +0000" channel="demo-news">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270102023000 +0000" stop="20270102053000 +0000" channel="demo-news">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270102053000 +0000" stop="20270102083000 +0000" channel="demo-news">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270102083000 +0000" stop="20270102113000 +0000" channel="demo-news">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270102113000 +0000" stop="20270102143000 +0000" channel="demo-news">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270102143000 +0000" stop="20270102173000 +0000" channel="demo-news">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270102173000 +0000" stop="20270102203000 +0000" channel="demo-news">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270102203000 +0000" stop="20270102233000 +0000" channel="demo-news">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270102233000 +0000" stop="20270103023000 +0000" channel="demo-news">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20261231030000 +0000" stop="20261231060000 +0000" channel="demo-family">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20261231060000 +0000" stop="20261231090000 +0000" channel="demo-family">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20261231090000 +0000" stop="20261231120000 +0000" channel="demo-family">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20261231120000 +0000" stop="20261231150000 +0000" channel="demo-family">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20261231150000 +0000" stop="20261231180000 +0000" channel="demo-family">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20261231180000 +0000" stop="20261231210000 +0000" channel="demo-family">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20261231210000 +0000" stop="20270101000000 +0000" channel="demo-family">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270101000000 +0000" stop="20270101030000 +0000" channel="demo-family">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270101030000 +0000" stop="20270101060000 +0000" channel="demo-family">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270101060000 +0000" stop="20270101090000 +0000" channel="demo-family">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270101090000 +0000" stop="20270101120000 +0000" channel="demo-family">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270101120000 +0000" stop="20270101150000 +0000" channel="demo-family">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270101150000 +0000" stop="20270101180000 +0000" channel="demo-family">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270101180000 +0000" stop="20270101210000 +0000" channel="demo-family">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270101210000 +0000" stop="20270102000000 +0000" channel="demo-family">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270102000000 +0000" stop="20270102030000 +0000" channel="demo-family">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270102030000 +0000" stop="20270102060000 +0000" channel="demo-family">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270102060000 +0000" stop="20270102090000 +0000" channel="demo-family">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270102090000 +0000" stop="20270102120000 +0000" channel="demo-family">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270102120000 +0000" stop="20270102150000 +0000" channel="demo-family">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270102150000 +0000" stop="20270102180000 +0000" channel="demo-family">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270102180000 +0000" stop="20270102210000 +0000" channel="demo-family">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270102210000 +0000" stop="20270103000000 +0000" channel="demo-family">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270103000000 +0000" stop="20270103030000 +0000" channel="demo-family">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20261231033000 +0000" stop="20261231063000 +0000" channel="demo-classics">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20261231063000 +0000" stop="20261231093000 +0000" channel="demo-classics">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20261231093000 +0000" stop="20261231123000 +0000" channel="demo-classics">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20261231123000 +0000" stop="20261231153000 +0000" channel="demo-classics">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20261231153000 +0000" stop="20261231183000 +0000" channel="demo-classics">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20261231183000 +0000" stop="20261231213000 +0000" channel="demo-classics">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20261231213000 +0000" stop="20270101003000 +0000" channel="demo-classics">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270101003000 +0000" stop="20270101033000 +0000" channel="demo-classics">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270101033000 +0000" stop="20270101063000 +0000" channel="demo-classics">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270101063000 +0000" stop="20270101093000 +0000" channel="demo-classics">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270101093000 +0000" stop="20270101123000 +0000" channel="demo-classics">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270101123000 +0000" stop="20270101153000 +0000" channel="demo-classics">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270101153000 +0000" stop="20270101183000 +0000" channel="demo-classics">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270101183000 +0000" stop="20270101213000 +0000" channel="demo-classics">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270101213000 +0000" stop="20270102003000 +0000" channel="demo-classics">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270102003000 +0000" stop="20270102033000 +0000" channel="demo-classics">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+  <programme start="20270102033000 +0000" stop="20270102063000 +0000" channel="demo-classics">
+    <title>Morning Reel</title>
+    <desc>A gentle start: invented headlines and weather.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/morning-reel.svg"/>
+  </programme>
+  <programme start="20270102063000 +0000" stop="20270102093000 +0000" channel="demo-classics">
+    <title>The Gilded Hour</title>
+    <desc>A fictional drama about a clockmaker and a promise.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg"/>
+  </programme>
+  <programme start="20270102093000 +0000" stop="20270102123000 +0000" channel="demo-classics">
+    <title>Harbour Lights</title>
+    <desc>An invented coastal mystery in three acts.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg"/>
+  </programme>
+  <programme start="20270102123000 +0000" stop="20270102153000 +0000" channel="demo-classics">
+    <title>Studio Session</title>
+    <desc>Synthetic live music from the demo studio.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/studio-session.svg"/>
+  </programme>
+  <programme start="20270102153000 +0000" stop="20270102183000 +0000" channel="demo-classics">
+    <title>The Observatory</title>
+    <desc>Episode of the invented astronomy serial.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/the-observatory.svg"/>
+  </programme>
+  <programme start="20270102183000 +0000" stop="20270102213000 +0000" channel="demo-classics">
+    <title>Night Train North</title>
+    <desc>A fictional journey through snow and signal lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/night-train-north.svg"/>
+  </programme>
+  <programme start="20270102213000 +0000" stop="20270103003000 +0000" channel="demo-classics">
+    <title>Paper Moons</title>
+    <desc>An invented romance under festival lights.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/paper-moons.svg"/>
+  </programme>
+  <programme start="20270103003000 +0000" stop="20270103033000 +0000" channel="demo-classics">
+    <title>Late Reel</title>
+    <desc>Closing titles and tomorrow’s demo schedule.</desc>
+    <icon src="https://demo.example.test/vivantia-nova/posters/late-reel.svg"/>
+  </programme>
+</tv>
