@@ -249,7 +249,7 @@ function createNativeFixture({
         buildManifest.sourceRuntime
     );
     fs.cpSync(noticeSourceDir, nativeDir, { recursive: true });
-    fs.writeFileSync(join(appOutDir, 'iptvnator.bin'), 'electron');
+    fs.writeFileSync(join(appOutDir, 'vivantia-nova.bin'), 'electron');
     return {
         buildManifest,
         fixtureRoot,
@@ -279,8 +279,8 @@ function pureValidationOptions(options = {}) {
 function validElfInspector(nativeDir, manifest, overrides = {}) {
     const libDir = join(nativeDir, 'lib');
     const records = new Map([
-        ['iptvnator', { needed: ['libc.so.6'], rpath: [], runpath: [] }],
-        ['iptvnator.bin', { needed: ['libc.so.6'], rpath: [], runpath: [] }],
+        ['vivantia-nova', { needed: ['libc.so.6'], rpath: [], runpath: [] }],
+        ['vivantia-nova.bin', { needed: ['libc.so.6'], rpath: [], runpath: [] }],
         [
             FRAME_COPY_ARTIFACTS.addon,
             { needed: ['libX11.so.6'], rpath: [], runpath: [] },
@@ -600,8 +600,8 @@ test('prepares portable and Flatpak manifests with the exact bundled closure', (
     const portable = createNativeFixture();
     const flatpak = createNativeFixture();
     fs.renameSync(
-        join(flatpak.appOutDir, 'iptvnator.bin'),
-        join(flatpak.appOutDir, 'iptvnator')
+        join(flatpak.appOutDir, 'vivantia-nova.bin'),
+        join(flatpak.appOutDir, 'vivantia-nova')
     );
     t.after(() => {
         for (const fixture of [portable, flatpak]) {

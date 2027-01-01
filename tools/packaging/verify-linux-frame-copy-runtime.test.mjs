@@ -266,7 +266,7 @@ function elfHeader(architecture) {
 
 function createSystemPayload({
     architecture = 'x64',
-    electronBinaryName = 'iptvnator.bin',
+    electronBinaryName = 'vivantia-nova.bin',
 } = {}) {
     const root = fs.mkdtempSync(
         path.join(os.tmpdir(), 'iptvnator-verifier-layout-')
@@ -808,7 +808,7 @@ test('reads Pacman architecture and dependencies from the extracted .PKGINFO', (
     fs.writeFileSync(
         path.join(root, '.PKGINFO'),
         [
-            'pkgname = iptvnator',
+            'pkgname = vivantia-nova',
             'arch = x86_64',
             'depend = mpv>=0.35',
             'depend = glibc',
@@ -1328,14 +1328,14 @@ test('requires exact Snap graphics layouts and plugs used by the app', () => {
     writeSnapDesktopRuntimeScripts(root);
 
     const validSnapYaml = [
-        'name: iptvnator',
+        'name: vivantia-nova',
         'base: core22',
         'confinement: strict',
         'summary: "*literal &anchor !tag <<: is quoted"',
         '# *commented-alias &commented-anchor !commented-tag',
         'apps:',
-        '  iptvnator:',
-        '    command: iptvnator',
+        '  vivantia-nova:',
+        '    command: vivantia-nova',
         '    environment:',
         '      SNAP_DESKTOP_RUNTIME: $SNAP/gnome-platform',
         '    plugs:',
@@ -1720,15 +1720,15 @@ test('requires exact Snap graphics layouts and plugs used by the app', () => {
 });
 
 const SNAP_METADATA_WITH_LITERAL_HASHES = [
-    'name: iptvnator',
+    'name: vivantia-nova',
     'base: core22',
     'confinement: strict',
     'summary: "quoted # is scalar data"',
     'description: | # block scalar header comment',
     '  Block scalar # stays literal.',
     'apps:',
-    '  iptvnator:',
-    '    command: iptvnator',
+    '  vivantia-nova:',
+    '    command: vivantia-nova',
     '    environment:',
     '      SNAP_DESKTOP_RUNTIME: $SNAP/gnome-platform',
     '    plugs:',
@@ -1812,12 +1812,12 @@ test('artifact verification enforces Snap metadata for x64 and ARM payloads', ()
         fs.writeFileSync(
             snapYamlPath,
             [
-                'name: iptvnator',
+                'name: vivantia-nova',
                 'base: core22',
                 'confinement: strict',
                 'apps:',
-                '  iptvnator:',
-                '    command: iptvnator',
+                '  vivantia-nova:',
+                '    command: vivantia-nova',
                 '    environment:',
                 '      SNAP_DESKTOP_RUNTIME: $SNAP/gnome-platform',
                 '    plugs:',
@@ -1908,7 +1908,7 @@ test('verifies an outer Flatpak artifact with an unwrapped Electron ELF', () => 
                     );
                     fs.mkdirSync(nativeDir, { recursive: true });
                     fs.writeFileSync(
-                        path.join(appDir, 'iptvnator'),
+                        path.join(appDir, 'vivantia-nova'),
                         elfHeader('arm64')
                     );
                     fs.writeFileSync(
@@ -2145,7 +2145,7 @@ test('requires marker-only foreign packages, scans Electron, and never probes', 
             profileName: 'portable',
             packageDependencies: [],
             elfInspector(binaryPath) {
-                if (path.basename(binaryPath) === 'iptvnator.bin') {
+                if (path.basename(binaryPath) === 'vivantia-nova.bin') {
                     return {
                         soname: null,
                         needed: ['/tmp/libmpv.so.2'],
@@ -2191,7 +2191,7 @@ test('requires marker-only foreign packages, scans Electron, and never probes', 
 test('validates a marker-only Flatpak with an unwrapped Electron ELF', () => {
     const fixture = createSystemPayload({
         architecture: 'arm64',
-        electronBinaryName: 'iptvnator',
+        electronBinaryName: 'vivantia-nova',
     });
     try {
         assert.deepEqual(

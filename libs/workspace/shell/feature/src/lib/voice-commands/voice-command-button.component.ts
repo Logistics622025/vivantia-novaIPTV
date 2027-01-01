@@ -75,7 +75,7 @@ import { VoiceCommandService } from './voice-command.service';
         }
         .voice-button.is-listening {
             background: var(--app-selection-color, #ebbb66);
-            color: var(--app-on-selection, #1a1204);
+            color: var(--app-selection-on-color, #1a1204);
             animation: voice-pulse 1.2s ease-in-out infinite;
         }
         .voice-button:disabled {

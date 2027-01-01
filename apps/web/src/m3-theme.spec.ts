@@ -267,7 +267,7 @@ describe('theme preset text palettes', () => {
                 '--app-widget-bg',
                 '--app-selection-color',
             ].map((name) => hexToken(contexts['light'], name))
-        ).toEqual(['#eef0f3', '#f5f6f8', '#ffffff', '#2f7bff']);
+        ).toEqual(['#eef0f3', '#f5f6f8', '#ffffff', '#a9782e']);
         expect(
             [
                 '--app-shell-bg',
@@ -275,7 +275,7 @@ describe('theme preset text palettes', () => {
                 '--app-widget-bg',
                 '--app-selection-color',
             ].map((name) => hexToken(contexts['dark'], name))
-        ).toEqual(['#0d0f12', '#161a22', '#1e2330', '#78adff']);
+        ).toEqual(['#05070d', '#0e1424', '#141b30', '#ebbb66']);
         for (const [name, colors] of [
             ['cream', ['#e9e1d4', '#f3eee4', '#fcf8f0', '#8a5a3b']],
             ['mocha', ['#171310', '#251f1b', '#302823', '#d5ad89']],

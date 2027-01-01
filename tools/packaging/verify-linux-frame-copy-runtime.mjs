@@ -1116,7 +1116,7 @@ export function validateExtractedSnapMetadata(extractionRoot) {
     const apps = singleYamlMappingEntry(lines, 'apps', 0, 0, lines.length);
     const app =
         apps &&
-        singleYamlMappingEntry(lines, 'iptvnator', 2, apps.index + 1, apps.end);
+        singleYamlMappingEntry(lines, 'vivantia-nova', 2, apps.index + 1, apps.end);
     const appPlugs =
         app &&
         singleYamlMappingEntry(lines, 'plugs', 4, app.index + 1, app.end);
@@ -1687,7 +1687,7 @@ export function verifyExtractedLinuxFrameCopyRuntime({
             targetNames: profile.targets,
             artifactFormat,
             hostPlatform: 'linux',
-            executableName: 'iptvnator',
+            executableName: 'vivantia-nova',
             elfInspector,
         })
     );

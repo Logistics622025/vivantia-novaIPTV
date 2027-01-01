@@ -1422,7 +1422,7 @@ function inspectLinuxElfIsolation(
     options,
     errors
 ) {
-    const executableName = options.executableName ?? 'iptvnator';
+    const executableName = options.executableName ?? 'vivantia-nova';
     let launcherLayout;
     try {
         launcherLayout = resolveLinuxLauncherLayout(
