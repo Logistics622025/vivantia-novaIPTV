@@ -9,6 +9,12 @@ name: Vivantia Nova Store Screenshots
 
 on:
   workflow_dispatch:
+  # workflow_dispatch only works from the default branch; this lets the
+  # capture run on the PR that introduces/changes it or the demo tooling.
+  pull_request:
+    paths:
+      - '.github/workflows/vivantia-nova-screenshots.yml'
+      - 'tools/demo/**'
 
 concurrency:
   group: vivantia-nova-screenshots-${{ github.ref }}
