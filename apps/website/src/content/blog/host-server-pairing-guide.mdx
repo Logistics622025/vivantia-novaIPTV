@@ -3,7 +3,7 @@ title: Share Your Library from Your Computer - Pair Phones, Browsers and TVs
 description: Turn the IPTVnator desktop app into a server for your home. Start it, share it on your network, pair a phone or browser with a QR code, approve an Android TV from your phone, and reach it from outside with HTTPS or Cloudflare Tunnel.
 pubDate: 2026-12-13
 author: 4gray
-heroImage: /iptvnator/blog/guides/screenshots/guide-server-approve.webp
+heroImage: /vivantia-novaIPTV/blog/guides/screenshots/guide-server-approve.webp
 tags:
     - guide
     - security
@@ -29,7 +29,7 @@ import LinkCards from '../../components/blog/LinkCards.astro';
 Your playlists live on the computer, but you want them on the phone, in a browser on the
 laptop and on the Android TV in the living room. Since 0.26 the desktop app can **host the
 library itself**: every paired device sees the same sources, and household
-[profiles](/iptvnator/blog/profiles-guide/) work across all of them.
+[profiles](/vivantia-novaIPTV/blog/profiles-guide/) work across all of them.
 
 <ContentDisclaimer />
 
@@ -44,7 +44,7 @@ library itself**: every paired device sees the same sources, and household
   ]}
 />
 
-![Host a server with the Home network mode chosen](/iptvnator/blog/guides/screenshots/guide-server-host.webp)
+![Host a server with the Home network mode chosen](/vivantia-novaIPTV/blog/guides/screenshots/guide-server-host.webp)
 
 The server runs while IPTVnator is open, even when the window is minimized. Quitting the app
 stops it.
@@ -67,17 +67,17 @@ sources over:
 If you started it for **This computer only**, open **Share on home network**, pick the network
 address and choose **Restart and share**. Devices connected at that moment reconnect by themselves.
 
-![Server running for this computer only, with Share on home network](/iptvnator/blog/guides/screenshots/guide-server-running-local.webp)
+![Server running for this computer only, with Share on home network](/vivantia-novaIPTV/blog/guides/screenshots/guide-server-running-local.webp)
 
 The panel now shows the address other devices use. **Copy address** puts it on the clipboard.
 
-![Server on the home network with its address and Copy address](/iptvnator/blog/guides/screenshots/guide-server-home-network.webp)
+![Server on the home network with its address and Copy address](/vivantia-novaIPTV/blog/guides/screenshots/guide-server-home-network.webp)
 
 ## 4. Pair a phone or a browser
 
 Every device pairs once. Press **Pair a device** on the computer to show a pairing QR code.
 
-![Pair a device panel with the QR code](/iptvnator/blog/guides/screenshots/guide-server-pair-qr.webp)
+![Pair a device panel with the QR code](/vivantia-novaIPTV/blog/guides/screenshots/guide-server-pair-qr.webp)
 
 - **Android:** open **Settings → Connectivity → Scan QR code** in IPTVnator and scan it.
 - **Browser:** scan the code with the phone camera, or use **Copy pairing link** and open it on
@@ -85,12 +85,12 @@ Every device pairs once. Press **Pair a device** on the computer to show a pairi
 
 The device then shows a short **confirmation code**.
 
-![Pairing page in a browser with Pair this browser and the confirmation code](/iptvnator/blog/guides/screenshots/guide-server-browser-pair.webp)
+![Pairing page in a browser with Pair this browser and the confirmation code](/vivantia-novaIPTV/blog/guides/screenshots/guide-server-browser-pair.webp)
 
 Back on the computer, a pairing request appears with the same code. Compare the two and press
 **Codes match, approve** only if they are identical.
 
-![Pairing request on the computer with Codes match, approve](/iptvnator/blog/guides/screenshots/guide-server-approve.webp)
+![Pairing request on the computer with Codes match, approve](/vivantia-novaIPTV/blog/guides/screenshots/guide-server-approve.webp)
 
 A pairing code expires after a short while. If it does, press **Pair a device** again.
 
@@ -115,16 +115,16 @@ No IPTVnator on the phone? When the server runs with **Custom HTTPS**, set a
 approval page: sign in with that password, compare the code with the TV and approve. Over plain
 home-network HTTP this page refuses and points you to the app or the computer.
 
-![Approve TVs from your phone with the phone approval password](/iptvnator/blog/guides/screenshots/guide-server-phone-approval.webp)
+![Approve TVs from your phone with the phone approval password](/vivantia-novaIPTV/blog/guides/screenshots/guide-server-phone-approval.webp)
 
-![TV approval page on a phone with the code and Codes match, approve TV](/iptvnator/blog/guides/screenshots/guide-server-tv-approval-phone.webp)
+![TV approval page on a phone with the code and Codes match, approve TV](/vivantia-novaIPTV/blog/guides/screenshots/guide-server-tv-approval-phone.webp)
 
 ## 6. Manage paired devices
 
 **Paired devices** lists every phone, browser and TV with access. **Revoke access** removes one;
 that device has to pair again to come back.
 
-![Paired devices with Revoke access and Allow this device to approve pairing](/iptvnator/blog/guides/screenshots/guide-server-paired-devices.webp)
+![Paired devices with Revoke access and Allow this device to approve pairing](/vivantia-novaIPTV/blog/guides/screenshots/guide-server-paired-devices.webp)
 
 ## 7. Away from home: HTTPS or Cloudflare Tunnel
 
@@ -139,9 +139,9 @@ and pick another **Server mode**:
   **Cloudflare tunnel token** from your tunnel in the Cloudflare dashboard to let IPTVnator start
   the connector, or leave it off and run your own.
 
-![Custom HTTPS mode with the public address, certificate and key](/iptvnator/blog/guides/screenshots/guide-server-custom-https.webp)
+![Custom HTTPS mode with the public address, certificate and key](/vivantia-novaIPTV/blog/guides/screenshots/guide-server-custom-https.webp)
 
-![Cloudflare Tunnel mode with the public address and Access fields](/iptvnator/blog/guides/screenshots/guide-server-cloudflare.webp)
+![Cloudflare Tunnel mode with the public address and Access fields](/vivantia-novaIPTV/blog/guides/screenshots/guide-server-cloudflare.webp)
 
 <Alert type="warning" title="Protect the public address first">
 Put a sign-in in front of the public address (for Cloudflare, an Access policy with
@@ -154,8 +154,8 @@ must sign in.
 
 <LinkCards
   links={[
-    { label: 'Run the server in Docker instead', href: '/iptvnator/download/docker/', hint: 'For a NAS or home server that is always on.', icon: 'docs' },
-    { label: 'Profiles for the whole household', href: '/iptvnator/blog/profiles-guide/', hint: 'Profiles need a server, and this is one.', icon: 'docs' },
-    { label: 'Download IPTVnator', href: '/iptvnator/download/', hint: 'The desktop app for Windows, macOS and Linux.', icon: 'download' },
+    { label: 'Run the server in Docker instead', href: '/vivantia-novaIPTV/download/docker/', hint: 'For a NAS or home server that is always on.', icon: 'docs' },
+    { label: 'Profiles for the whole household', href: '/vivantia-novaIPTV/blog/profiles-guide/', hint: 'Profiles need a server, and this is one.', icon: 'docs' },
+    { label: 'Download IPTVnator', href: '/vivantia-novaIPTV/download/', hint: 'The desktop app for Windows, macOS and Linux.', icon: 'download' },
   ]}
 />

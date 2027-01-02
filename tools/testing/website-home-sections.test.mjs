@@ -24,10 +24,10 @@ test('hero: generic download CTA, self-host link and project facts', async () =>
   const html = await readFile(join(distRoot, 'index.html'), 'utf8');
   const primary = html.match(/<a[^>]*data-hero-primary[^>]*>[\s\S]*?<\/a>/)?.[0];
   assert.ok(primary, 'hero primary button');
-  assert.match(primary, /href="\/iptvnator\/download\/"/, 'server-rendered CTA goes to the download hub');
+  assert.match(primary, /href="\/vivantia-novaIPTV\/download\/"/, 'server-rendered CTA goes to the download hub');
   assert.match(primary, /Download for desktop/);
   assert.match(html, /data-hero-secondary[^>]*>\s*All platforms/);
-  assert.match(html, /href="\/iptvnator\/download\/docker\/"[^>]*>\s*Self-host the web app/);
+  assert.match(html, /href="\/vivantia-novaIPTV\/download\/docker\/"[^>]*>\s*Self-host the web app/);
   assert.match(html, /<dd[^>]*>20<\/dd>/, 'languages fact');
   assert.match(html, /<dd[^>]*>MIT<\/dd>/, 'license fact');
   assert.doesNotMatch(html, /img\.shields\.io/, 'no badge images');
@@ -39,7 +39,7 @@ test('features bento links every feature page and shows interface fragments', as
   const section = html.match(/<section id="features"[\s\S]*?<\/section>/)?.[0];
   assert.ok(section, 'features section');
   for (const slug of ['m3u-player', 'xtream-codes-player', 'stalker-portal-player', 'epg', 'remote-control']) {
-    assert.match(section, new RegExp(`href="/iptvnator/features/${slug}/"`));
+    assert.match(section, new RegExp(`href="/vivantia-novaIPTV/features/${slug}/"`));
   }
   assert.match(section, /Aurora News/, 'EPG fragment uses fictional channels');
   assert.match(section, /REC/, 'recording fragment');
@@ -50,11 +50,11 @@ test('download panel: one row per platform with release file names and package c
   const html = await readFile(join(distRoot, 'index.html'), 'utf8');
   const section = html.match(/<section id="download"[\s\S]*?<\/section>/)?.[0];
   assert.ok(section, 'download section');
-  assert.match(section, /Get IPTVnator \d+\.\d+\.\d+/);
+  assert.match(section, /Get Vivantia Nova \d+\.\d+\.\d+/);
   for (const platform of PLATFORMS) {
     const row = section.match(new RegExp(`<div[^>]*data-platform-row="${platform}"[\\s\\S]*?data-platform-link[^>]*>[\\s\\S]*?</a>`))?.[0];
     assert.ok(row, `${platform} row`);
-    assert.match(row, new RegExp(`href="/iptvnator/download/${platform}/"`));
+    assert.match(row, new RegExp(`href="/vivantia-novaIPTV/download/${platform}/"`));
     assert.match(row, /iptvnator-\d+\.\d+\.\d+-/, 'lists a release file name');
     assert.match(row, /class="hidden[^"]*"[^>]*data-detected-badge/, 'the Detected badge is hidden until the browser decides');
   }
@@ -63,13 +63,13 @@ test('download panel: one row per platform with release file names and package c
   assert.match(section, /yay -S iptvnator-bin/);
 });
 
-test('footer carries the disclaimer, the mascot and the site links', async () => {
+test('footer carries the disclaimer, the logo and the site links', async () => {
   const html = await readFile(join(distRoot, 'index.html'), 'utf8');
   const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer, 'footer');
   assert.match(footer, /does not provide, host or sell/);
-  assert.match(footer, /iptvnator-1-mascot/, 'the mascot lives in the footer');
-  for (const href of ['/iptvnator/features/', '/iptvnator/compare/', '/iptvnator/download/', '/iptvnator/blog/']) {
+  assert.match(footer, /favicon-256x256\.png/, 'the logo lives in the footer');
+  for (const href of ['/vivantia-novaIPTV/features/', '/vivantia-novaIPTV/compare/', '/vivantia-novaIPTV/download/', '/vivantia-novaIPTV/blog/']) {
     assert.match(footer, new RegExp(`href="${href}"`));
   }
 });
@@ -117,7 +117,7 @@ test('browser: the download CTA and the Detected row follow the visitor OS, phon
         message: `${platform}: platform-specific UI is initialized`,
         timeout: 5000,
       }).toEqual({
-        primary: `/iptvnator/download/${platform}/`,
+        primary: `/vivantia-novaIPTV/download/${platform}/`,
         label: `Download for ${agent.label}`,
         detected: [platform],
       });
@@ -131,7 +131,7 @@ test('browser: the download CTA and the Detected row follow the visitor OS, phon
         userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Mobile Safari/537.36',
         viewport: { width: 390, height: 844 },
         hasTouch: true,
-        primary: '/iptvnator/download/#tv',
+        primary: '/vivantia-novaIPTV/download/#tv',
         label: 'Put it on your TV',
       },
       {
@@ -153,7 +153,7 @@ test('browser: the download CTA and the Detected row follow the visitor OS, phon
       const page = await browser.newPage({ userAgent: device.userAgent, viewport: device.viewport, hasTouch: device.hasTouch });
       await page.goto(`${origin}${BASE}/`, { waitUntil: 'networkidle' });
       const state = await readState(page);
-      assert.equal(state.primary, device.primary ?? '/iptvnator/download/', `${device.name} primary CTA`);
+      assert.equal(state.primary, device.primary ?? '/vivantia-novaIPTV/download/', `${device.name} primary CTA`);
       assert.equal(state.label, device.label ?? 'Download for desktop', `${device.name} primary label`);
       assert.deepEqual(state.detected, [], `${device.name} highlights no platform row`);
       await page.close();

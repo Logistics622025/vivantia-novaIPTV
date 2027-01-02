@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
  */
 
 const distRoot = new URL('../../dist/apps/website/', import.meta.url);
-const SITE = 'https://4gray.github.io/iptvnator';
+const SITE = 'https://logistics622025.github.io/vivantia-novaIPTV';
 const COMPARISONS = [
   'm3u-vs-xtream-vs-stalker',
   'playback-engines',
@@ -66,11 +66,11 @@ for (const slug of COMPARISONS) {
 
   test(`comparison page ${slug}: links to the hub and the other comparisons`, async () => {
     const html = await readDist(`compare/${slug}/index.html`);
-    assert.match(html, /href="\/iptvnator\/compare\/"/);
+    assert.match(html, /href="\/vivantia-novaIPTV\/compare\/"/);
     for (const other of COMPARISONS.filter((candidate) => candidate !== slug)) {
-      assert.ok(html.includes(`href="/iptvnator/compare/${other}/"`));
+      assert.ok(html.includes(`href="/vivantia-novaIPTV/compare/${other}/"`));
     }
-    assert.match(html, /href="\/iptvnator\/blog\/[a-z0-9-]+\/"/, 'Expected a link into the guides.');
+    assert.match(html, /href="\/vivantia-novaIPTV\/blog\/[a-z0-9-]+\/"/, 'Expected a link into the guides.');
   });
 }
 
@@ -78,16 +78,16 @@ test('compare hub links to every comparison and to the feature pages', async () 
   const html = await readDist('compare/index.html');
   assert.ok(html.includes(`<link rel="canonical" href="${SITE}/compare/"`));
   for (const slug of COMPARISONS) {
-    assert.ok(html.includes(`href="/iptvnator/compare/${slug}/"`));
+    assert.ok(html.includes(`href="/vivantia-novaIPTV/compare/${slug}/"`));
   }
-  assert.match(html, /href="\/iptvnator\/features\/[a-z0-9-]+\/"/);
+  assert.match(html, /href="\/vivantia-novaIPTV\/features\/[a-z0-9-]+\/"/);
 });
 
 test('the header and the features hub link into the comparisons', async () => {
   const home = await readDist('index.html');
-  assert.match(home, /href="\/iptvnator\/compare\/"/);
+  assert.match(home, /href="\/vivantia-novaIPTV\/compare\/"/);
   const features = await readDist('features/index.html');
-  assert.match(features, /href="\/iptvnator\/compare\/"/);
+  assert.match(features, /href="\/vivantia-novaIPTV\/compare\/"/);
 });
 
 test('sitemap lists the comparison pages', async () => {

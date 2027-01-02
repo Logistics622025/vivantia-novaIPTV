@@ -5,10 +5,10 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const repository = '4gray/iptvnator';
+const repository = 'Logistics622025/vivantia-novaIPTV';
 const sourceUrl = `https://github.com/${repository}`;
-const base = 'https://4gray.github.io/iptvnator/webos';
-const nightlyId = 'com.iptvnator.tv.nightly';
+const base = 'https://logistics622025.github.io/vivantia-novaIPTV/webos';
+const nightlyId = 'com.vivantianova.tv.nightly';
 const nightlyTag = /^v(\d+)\.(\d+)\.\d+-nightly\.\d{8}\.([1-9]\d{0,8})$/;
 
 function releaseAsset(release, name, repo) {
@@ -31,10 +31,10 @@ export function stablePackage(release) {
     return {
         ...releaseAsset(
             release,
-            `iptvnator-tv-webos-${version}.ipk`,
+            `vivantia-nova-tv-webos-${version}.ipk`,
             repository
         ),
-        appId: 'com.iptvnator.tv.prototype',
+        appId: 'com.vivantianova.tv',
         // v0.26.0 shipped before TV and desktop versioning were unified.
         tvVersion: version === '0.26.0' ? '0.1.25' : version,
         label: `Stable v${version}`,
@@ -64,7 +64,7 @@ export function nightlyPackage(releases) {
             release.assets.some(
                 ({ name }) =>
                     name ===
-                    `iptvnator-tv-webos-${release.tag_name.slice(1)}.ipk`
+                    `vivantia-nova-tv-webos-${release.tag_name.slice(1)}.ipk`
             )
         )
     )
@@ -75,7 +75,7 @@ export function nightlyPackage(releases) {
         ...releaseAsset(
             latest,
             `${nightlyId}_${tvVersion}_all.ipk`,
-            repository + '-nightly'
+            repository
         ),
         appId: nightlyId,
         tvVersion,
@@ -175,7 +175,7 @@ if (import.meta.main) {
     await publish(stablePackage(github(`${repository}/releases/latest`)));
     // The publisher retains 20 nightlies. Leave room for incomplete drafts.
     const nightly = nightlyPackage(
-        github(`${repository}-nightly/releases?per_page=100`)
+        github(`${repository}/releases?per_page=100`)
     );
     if (nightly) await publish(nightly);
     else console.log('Waiting for the first separate Nightly TV package.');

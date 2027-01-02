@@ -9,10 +9,14 @@
  * act, these scripts never talk to any social platform.
  */
 
-import { groupNotes, REPO_URL } from './release-notes.mjs';
+import { groupNotes } from './release-notes.mjs';
+
+// Announcements link to this fork's releases; release-notes REPO_URL stays
+// upstream because the historical release index validates against it.
+const REPO_URL = 'https://github.com/Logistics622025/vivantia-novaIPTV';
 import { releaseSlug } from './release-notes-render.mjs';
 
-export const WEBSITE_URL = 'https://4gray.github.io/iptvnator';
+export const WEBSITE_URL = 'https://logistics622025.github.io/vivantia-novaIPTV';
 
 /**
  * Telegram truncates nothing — it rejects messages over 4096 characters, so

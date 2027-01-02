@@ -14,13 +14,13 @@ import astroConfig from '../../apps/website/astro.config.mjs';
 
 const distRoot = new URL('../../dist/apps/website/', import.meta.url);
 const { version: publishedVersion } = JSON.parse(await readFile(new URL('../../apps/website/released-version.json', import.meta.url), 'utf8'));
-const SITE = 'https://4gray.github.io/iptvnator';
+const SITE = 'https://logistics622025.github.io/vivantia-novaIPTV';
 
 const readDist = (relativePath) => readFile(new URL(relativePath, distRoot), 'utf8');
 
 const assetLink = (suffix) =>
   new RegExp(
-    `https://github\\.com/4gray/iptvnator/releases/download/v\\d+\\.\\d+\\.\\d+/iptvnator-\\d+\\.\\d+\\.\\d+${suffix}`
+    `https://github\\.com/Logistics622025/vivantia-novaIPTV/releases/download/v\\d+\\.\\d+\\.\\d+/iptvnator-\\d+\\.\\d+\\.\\d+${suffix}`
   );
 
 const PAGES = {
@@ -61,7 +61,7 @@ for (const [platform, page] of Object.entries(PAGES)) {
   test(`${platform} download page: title, canonical and direct asset links`, async () => {
     const html = await readDist(page.path);
 
-    assert.match(html, new RegExp(`<title>[^<]*IPTVnator for ${page.label}[^<]*</title>`));
+    assert.match(html, new RegExp(`<title>[^<]*Vivantia Nova for ${page.label}[^<]*</title>`));
     assert.ok(html.includes(`<link rel="canonical" href="${SITE}/download/${platform}/"`));
     assert.match(html, /<meta name="robots" content="index, follow/);
 
@@ -78,7 +78,7 @@ for (const [platform, page] of Object.entries(PAGES)) {
     assert.ok(app, 'Expected a SoftwareApplication entry.');
     assert.match(String(app.operatingSystem), page.operatingSystem);
     assert.match(String(app.softwareVersion), /^\d+\.\d+\.\d+$/);
-    assert.match(String(app.downloadUrl), /^https:\/\/github\.com\/4gray\/iptvnator\/releases\//);
+    assert.match(String(app.downloadUrl), /^https:\/\/github\.com\/Logistics622025\/vivantia-novaIPTV\/releases\//);
     assert.equal(app.isAccessibleForFree, true);
 
     const faq = schema.find((entry) => entry['@type'] === 'FAQPage');
@@ -93,10 +93,10 @@ for (const [platform, page] of Object.entries(PAGES)) {
   test(`${platform} download page: links to the other platforms and the hub`, async () => {
     const html = await readDist(page.path);
     for (const other of Object.keys(PAGES).filter((candidate) => candidate !== platform)) {
-      assert.ok(html.includes(`href="/iptvnator/download/${other}/"`));
+      assert.ok(html.includes(`href="/vivantia-novaIPTV/download/${other}/"`));
     }
-    assert.match(html, /href="\/iptvnator\/download\/"/);
-    assert.match(html, /href="\/iptvnator\/blog\/beware-unofficial-iptvnator-websites\/"/);
+    assert.match(html, /href="\/vivantia-novaIPTV\/download\/"/);
+    assert.match(html, /href="\/vivantia-novaIPTV\/blog\/beware-unofficial-iptvnator-websites\/"/);
   });
 }
 
@@ -104,11 +104,11 @@ test('docker page: canonical, schema, quick start and links', async () => {
   const html = await readDist('download/docker/index.html');
   assert.ok(html.includes(`<link rel="canonical" href="${SITE}/download/docker/"`));
   assert.match(html, /docker compose -f docker\/docker-compose\.yml up --build -d/);
-  assert.match(html, /4gray\/iptvnator:latest/);
-  assert.match(html, /href="https:\/\/hub\.docker\.com\/r\/4gray\/iptvnator"/);
-  assert.match(html, /href="https:\/\/github\.com\/4gray\/iptvnator\/blob\/master\/docker\/README\.md"/);
-  assert.match(html, /href="\/iptvnator\/compare\/desktop-vs-browser\/"/);
-  assert.match(html, /href="\/iptvnator\/download\/"/);
+  assert.match(html, /no published image yet/);
+  assert.match(html, /href="https:\/\/github\.com\/Logistics622025\/vivantia-novaIPTV\/tree\/master\/docker"/);
+  assert.match(html, /href="https:\/\/github\.com\/Logistics622025\/vivantia-novaIPTV\/blob\/master\/docker\/README\.md"/);
+  assert.match(html, /href="\/vivantia-novaIPTV\/compare\/desktop-vs-browser\/"/);
+  assert.match(html, /href="\/vivantia-novaIPTV\/download\/"/);
 
   const schema = extractJsonLd(html);
   const app = schema.find((entry) => entry['@type'] === 'SoftwareApplication');
@@ -122,10 +122,10 @@ test('docker page: canonical, schema, quick start and links', async () => {
 
 test('the homepage and the platform pages link to the docker page', async () => {
   const home = await readDist('index.html');
-  assert.match(home, /href="\/iptvnator\/download\/docker\/"/);
+  assert.match(home, /href="\/vivantia-novaIPTV\/download\/docker\/"/);
   for (const platform of Object.keys(PAGES)) {
     const html = await readDist(PAGES[platform].path);
-    assert.match(html, /href="\/iptvnator\/download\/docker\/"/, `${platform} page should link to the docker page`);
+    assert.match(html, /href="\/vivantia-novaIPTV\/download\/docker\/"/, `${platform} page should link to the docker page`);
   }
 });
 
@@ -133,9 +133,9 @@ test('download hub links to every platform page', async () => {
   const html = await readDist('download/index.html');
   assert.ok(html.includes(`<link rel="canonical" href="${SITE}/download/"`));
   for (const platform of Object.keys(PAGES)) {
-    assert.ok(html.includes(`href="/iptvnator/download/${platform}/"`));
+    assert.ok(html.includes(`href="/vivantia-novaIPTV/download/${platform}/"`));
   }
-  assert.match(html, /href="\/iptvnator\/download\/docker\/"/);
+  assert.match(html, /href="\/vivantia-novaIPTV\/download\/docker\/"/);
   assert.match(html, /brew install --cask iptvnator/);
   assert.match(html, /sudo snap install iptvnator/);
 });
@@ -143,7 +143,7 @@ test('download hub links to every platform page', async () => {
 test('homepage download cards point at the platform pages', async () => {
   const html = await readDist('index.html');
   for (const platform of Object.keys(PAGES)) {
-    assert.ok(html.includes(`href="/iptvnator/download/${platform}/"`));
+    assert.ok(html.includes(`href="/vivantia-novaIPTV/download/${platform}/"`));
   }
   const schema = extractJsonLd(html);
   const app = schema.find((entry) => entry['@type'] === 'SoftwareApplication');

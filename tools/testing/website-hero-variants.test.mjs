@@ -9,7 +9,7 @@ import { JSDOM } from 'jsdom';
  */
 
 const distRoot = new URL('../../dist/apps/website/', import.meta.url);
-const BASE = '/iptvnator/';
+const BASE = '/vivantia-novaIPTV/';
 const COVER = `${BASE}blog/v0-26/announce.png`;
 
 const readDoc = async (relativePath) =>
@@ -45,7 +45,7 @@ test('the featured card offers WebP when its hero has siblings', async () => {
 
 test('link previews and JSON-LD keep the original cover', async () => {
   const doc = await readDoc('blog/v0-26-release-notes/index.html');
-  const url = `https://4gray.github.io${COVER}`;
+  const url = `https://logistics622025.github.io${COVER}`;
   assert.equal(doc.querySelector('meta[property="og:image"]').content, url);
   assert.equal(doc.querySelector('meta[name="twitter:image"], meta[property="twitter:image"]').content, url);
   const schemas = [...doc.querySelectorAll('script[type="application/ld+json"]')].flatMap((script) =>
