@@ -91,7 +91,7 @@ test('404: useful links, and Retune shows the test card and comes back', async (
 
 test('download hub: a Mac gets two equal buttons, and macOS leaves the other screens', async (t) => {
   await withPage(t, '/download/', {}, async (page) => {
-    assert.deepEqual(await page.locator('h1').allTextContents(), ['IPTVnator for macOS']);
+    assert.deepEqual(await page.locator('h1').allTextContents(), ['Vivantia Nova for macOS']);
     const widths = await page.locator('[data-stage="macos"] [data-download]').evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().width)));
     assert.equal(widths.length, 2);
     assert.equal(widths[0], widths[1]);
