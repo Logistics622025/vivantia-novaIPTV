@@ -26,7 +26,7 @@ const nightlyReleases = [
         body: '## Nightly\n\nNewest master build\n\n<!-- iptvnator-commit: abc -->',
         draft: false,
         html_url:
-            'https://github.com/Logistics622025/vivantia-novaIPTV-nightly/releases/tag/v0.23.1-nightly.20260915.7',
+            'https://github.com/Logistics622025/vivantia-novaIPTV/releases/tag/v0.23.1-nightly.20260915.7',
         name: 'Nightly 0.23.1-nightly.20260915.7',
         prerelease: true,
         published_at: '2026-09-15T00:00:00.000Z',
@@ -36,9 +36,9 @@ const nightlyReleases = [
         body: 'not a nightly',
         draft: false,
         html_url:
-            'https://github.com/Logistics622025/vivantia-novaIPTV-nightly/releases/tag/v9.9.9',
+            'https://github.com/Logistics622025/vivantia-novaIPTV/releases/tag/v9.9.9',
         name: 'stray tag',
-        prerelease: false,
+        prerelease: true,
         published_at: '2026-09-14T12:00:00.000Z',
         tag_name: 'v9.9.9',
     },
@@ -46,7 +46,7 @@ const nightlyReleases = [
         body: '## Nightly\n\nOlder master build',
         draft: false,
         html_url:
-            'https://github.com/Logistics622025/vivantia-novaIPTV-nightly/releases/tag/v0.23.1-nightly.20260914.5',
+            'https://github.com/Logistics622025/vivantia-novaIPTV/releases/tag/v0.23.1-nightly.20260914.5',
         name: 'Nightly 0.23.1-nightly.20260914.5',
         prerelease: true,
         published_at: '2026-09-14T00:00:00.000Z',
@@ -54,12 +54,14 @@ const nightlyReleases = [
     },
 ];
 
-/** Answers the stable and nightly repositories with their own lists. */
+/**
+ * Both channels publish to the same repository, so one combined,
+ * newest-first list answers every request and each channel's catalog
+ * filters it down to its own releases.
+ */
 function createChannelReleaseFetcher() {
-    return jest.fn(async (url: string) => {
-        const releases = url.includes('/iptvnator-nightly/')
-            ? nightlyReleases
-            : githubReleases;
+    return jest.fn(async (_url: string) => {
+        const releases = [...nightlyReleases, ...githubReleases];
 
         return {
             json: jest.fn().mockResolvedValue(releases),
@@ -744,7 +746,7 @@ describe('AppUpdateService', () => {
         expect(updater.setFeedURL).toHaveBeenCalledWith({
             provider: 'github',
             owner: 'Logistics622025',
-            repo: 'iptvnator',
+            repo: 'vivantia-novaIPTV',
         });
         expect(updater.allowPrerelease).toBe(false);
         expect(updater.channel).toBe('latest');
@@ -754,14 +756,14 @@ describe('AppUpdateService', () => {
         );
     });
 
-    it('follows the nightly repository and its prerelease channel when configured', async () => {
+    it('follows the nightly channel and its prerelease feed when configured', async () => {
         const { service, updater } = createService({ channel: 'nightly' });
 
         expect(service.getStatus()).toMatchObject({
             channel: 'nightly',
             installedChannel: 'stable',
             manualDownloadUrl:
-                'https://github.com/Logistics622025/vivantia-novaIPTV-nightly/releases',
+                'https://github.com/Logistics622025/vivantia-novaIPTV/releases',
         });
 
         await service.checkForUpdates();
@@ -769,7 +771,7 @@ describe('AppUpdateService', () => {
         expect(updater.setFeedURL).toHaveBeenCalledWith({
             provider: 'github',
             owner: 'Logistics622025',
-            repo: 'iptvnator-nightly',
+            repo: 'vivantia-novaIPTV',
         });
         expect(updater.allowPrerelease).toBe(true);
         expect(updater.channel).toBe('nightly');
@@ -802,7 +804,7 @@ describe('AppUpdateService', () => {
 
         expect(updater.checkForUpdates).toHaveBeenCalledTimes(1);
         expect(updater.setFeedURL).toHaveBeenLastCalledWith(
-            expect.objectContaining({ repo: 'iptvnator-nightly' })
+            expect.objectContaining({ repo: 'vivantia-novaIPTV' })
         );
         const pushed = (
             win.webContents.send.mock.calls as [
@@ -838,7 +840,7 @@ describe('AppUpdateService', () => {
             channel: 'nightly',
             latestVersion: '0.23.0',
             manualDownloadUrl:
-                'https://github.com/Logistics622025/vivantia-novaIPTV-nightly/releases',
+                'https://github.com/Logistics622025/vivantia-novaIPTV/releases',
             status: ELECTRON_BRIDGE_APP_UPDATE_STATUSES.Downloading,
             // The retained download still belongs to the channel it was found on.
             verdictChannel: 'stable',
@@ -876,7 +878,7 @@ describe('AppUpdateService', () => {
             });
             expect(updater.checkForUpdates).toHaveBeenCalledTimes(2);
             expect(updater.setFeedURL).toHaveBeenLastCalledWith(
-                expect.objectContaining({ repo: 'iptvnator-nightly' })
+                expect.objectContaining({ repo: 'vivantia-novaIPTV' })
             );
             expect(win.webContents.send).not.toHaveBeenCalledWith(
                 expect.anything(),
@@ -1124,7 +1126,7 @@ describe('AppUpdateService', () => {
         expect(fetcher).toHaveBeenCalledTimes(2);
     });
 
-    it('reads release notes from the repository the requested version belongs to', async () => {
+    it('reads release notes for the channel the requested version belongs to', async () => {
         const fetcher = createChannelReleaseFetcher();
         const { service } = createService({ fetcher });
 

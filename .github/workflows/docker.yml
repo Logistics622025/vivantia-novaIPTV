@@ -57,6 +57,8 @@ jobs:
             - name: Prepare Docker metadata
               id: docker-meta
               shell: bash
+              env:
+                  DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
               run: |
                   set -euo pipefail
 
@@ -64,16 +66,23 @@ jobs:
                   short_sha="${GITHUB_SHA::12}"
                   publish="false"
                   platforms="linux/amd64"
-                  tags="4gray/iptvnator:pr-${{ github.event.pull_request.number || 'manual' }}"
+                  # Publishing needs this fork's own Docker Hub account:
+                  # without DOCKERHUB_USERNAME/DOCKERHUB_TOKEN secrets the
+                  # workflow is build-only (never pushes to upstream).
+                  image="vivantia-nova"
+                  if [[ -n "${DOCKERHUB_USERNAME}" ]]; then
+                    image="${DOCKERHUB_USERNAME}/vivantia-nova"
+                  fi
+                  tags="${image}:pr-${{ github.event.pull_request.number || 'manual' }}"
 
                   if [[ "${GITHUB_EVENT_NAME}" == "push" && "${GITHUB_REF}" == "refs/heads/master" ]]; then
                     publish="true"
                     platforms="linux/amd64,linux/arm64"
                     tags=$(cat <<TAGS
-                  4gray/iptvnator:latest
-                  4gray/iptvnator:${version}-pwa
-                  4gray/iptvnator:${version}-pwa-${short_sha}
-                  4gray/iptvnator:sha-${short_sha}
+                  ${image}:latest
+                  ${image}:${version}-pwa
+                  ${image}:${version}-pwa-${short_sha}
+                  ${image}:sha-${short_sha}
                   TAGS
                   )
                   elif [[ "${GITHUB_EVENT_NAME}" == "push" && "${GITHUB_REF}" == refs/tags/v* ]]; then
@@ -81,21 +90,27 @@ jobs:
                     platforms="linux/amd64,linux/arm64"
                     tag_version="${GITHUB_REF_NAME#v}"
                     tags=$(cat <<TAGS
-                  4gray/iptvnator:${tag_version}
-                  4gray/iptvnator:v${tag_version}
+                  ${image}:${tag_version}
+                  ${image}:v${tag_version}
                   TAGS
                   )
                     if [[ "${tag_version}" != *-* ]]; then
-                      tags="${tags}"$'\n'"4gray/iptvnator:stable"
+                      tags="${tags}"$'\n'"${image}:stable"
                     fi
                   elif [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" && "${{ inputs.push }}" == "true" ]]; then
                     publish="true"
                     platforms="linux/amd64,linux/arm64"
                     tags=$(cat <<TAGS
-                  4gray/iptvnator:manual-${short_sha}
-                  4gray/iptvnator:sha-${short_sha}
+                  ${image}:manual-${short_sha}
+                  ${image}:sha-${short_sha}
                   TAGS
                   )
+                  fi
+
+                  if [[ "${publish}" == "true" && -z "${DOCKERHUB_USERNAME}" ]]; then
+                    echo "::notice::DOCKERHUB_USERNAME secret not set; building image only, not publishing."
+                    publish="false"
+                    platforms="linux/amd64"
                   fi
 
                   {

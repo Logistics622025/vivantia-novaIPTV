@@ -914,6 +914,17 @@ jobs:
                   APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
                   APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
               run: |
+                  if [ -z "${CSC_NAME}" ] && [ -z "${CSC_LINK}" ]; then
+                      # No Apple signing configured on this fork yet: build
+                      # unsigned instead of failing. Configure CSC_NAME +
+                      # CSC_LINK/CSC_KEY_PASSWORD + notarization secrets to
+                      # get signed/notarized builds automatically.
+                      echo "::notice::No macOS signing credentials configured; building unsigned."
+                      echo "MACOS_SIGNING=unsigned" >> "${GITHUB_ENV}"
+                      exit 0
+                  fi
+                  echo "MACOS_SIGNING=signed" >> "${GITHUB_ENV}"
+
                   if [ -z "${CSC_NAME}" ]; then
                       echo "::error::Missing CSC_NAME repository variable for deterministic macOS code signing."
                       exit 1
@@ -948,7 +959,7 @@ jobs:
                   fi
 
             - name: Prepare macOS notarization credentials
-              if: matrix.os == 'macos' && github.event_name != 'pull_request'
+              if: matrix.os == 'macos' && github.event_name != 'pull_request' && env.MACOS_SIGNING == 'signed'
               shell: bash
               env:
                   APPLE_API_KEY_CONTENT: ${{ secrets.APPLE_API_KEY }}
@@ -1006,6 +1017,20 @@ jobs:
                   fs.writeFileSync(path, JSON.stringify(config, null, 4) + '\n');
                   NODE
 
+            - name: Disable macOS signing when credentials are absent
+              if: matrix.os == 'macos' && github.event_name != 'pull_request' && env.MACOS_SIGNING == 'unsigned'
+              run: |
+                  node -e "
+                    const fs = require('fs');
+                    const pkg = JSON.parse(fs.readFileSync('electron-builder.json', 'utf8'));
+                    pkg.mac = pkg.mac || {};
+                    pkg.mac.forceCodeSigning = false;
+                    pkg.mac.notarize = false;
+                    pkg.mac.identity = null;
+                    fs.writeFileSync('electron-builder.json', JSON.stringify(pkg, null, 4));
+                  "
+                  echo "CSC_IDENTITY_AUTO_DISCOVERY=false" >> "${GITHUB_ENV}"
+
             - name: Make Electron app (macOS)
               if: matrix.os == 'macos' && github.event_name != 'pull_request'
               env:
@@ -1022,7 +1047,7 @@ jobs:
               run: pnpm run make:app -- --publishPolicy=never
 
             - name: Verify signed macOS app
-              if: matrix.os == 'macos' && github.event_name != 'pull_request'
+              if: matrix.os == 'macos' && github.event_name != 'pull_request' && env.MACOS_SIGNING == 'signed'
               shell: bash
               run: |
                   set -euo pipefail

@@ -3,7 +3,7 @@ title: IPTVnator on LG and Samsung TVs Without a Home Server
 description: Since 0.26 the LG webOS and Samsung Tizen apps connect to your sources by themselves. Add an Xtream account or an M3U playlist right on the TV, keep lists on the TV, and know when a home server still helps.
 pubDate: 2026-12-13
 author: 4gray
-heroImage: /iptvnator/blog/guides/screenshots/guide-tv-home.webp
+heroImage: /vivantia-novaIPTV/blog/guides/screenshots/guide-tv-home.webp
 tags:
     - guide
     - xtream-codes
@@ -45,7 +45,7 @@ The TV apps are experimental and are installed in **Developer Mode**.
 
 **LG webOS.** [Download the 0.26 IPK](https://github.com/4gray/iptvnator/releases/download/v0.26.0/iptvnator-tv-webos-0.26.0.ipk).
 Turn on Developer Mode and pair the TV with LG's webOS CLI as described in
-[Install IPTVnator on LG webOS](/iptvnator/blog/lg-webos-install-guide/#enable-developer-mode-and-pair-the-tv),
+[Install IPTVnator on LG webOS](/vivantia-novaIPTV/blog/lg-webos-install-guide/#enable-developer-mode-and-pair-the-tv),
 then run from the download folder:
 
 ```sh
@@ -65,7 +65,7 @@ On first launch with no sources, the app opens **Sources** and looks for a home 
 network for a moment. When it says **No backend found**, that is fine: you can continue without
 one.
 
-![First launch of the TV app with no sources](/iptvnator/blog/guides/screenshots/guide-tv-first-launch.webp)
+![First launch of the TV app with no sources](/vivantia-novaIPTV/blog/guides/screenshots/guide-tv-first-launch.webp)
 
 ## 2. Add an Xtream account
 
@@ -79,42 +79,42 @@ one.
   ]}
 />
 
-![Home server section of the form with the backend URL left empty](/iptvnator/blog/guides/screenshots/guide-tv-add-xtream-no-server.webp)
+![Home server section of the form with the backend URL left empty](/vivantia-novaIPTV/blog/guides/screenshots/guide-tv-add-xtream-no-server.webp)
 
-![Xtream form filled in, with Save and connect](/iptvnator/blog/guides/screenshots/guide-tv-add-xtream.webp)
+![Xtream form filled in, with Save and connect](/vivantia-novaIPTV/blog/guides/screenshots/guide-tv-add-xtream.webp)
 
 ## 3. Or add an M3U playlist
 
 Choose **M3U**, give it a name and enter the **Playlist URL**. Same rule: no backend URL.
 
-![Add a source form for an M3U playlist URL](/iptvnator/blog/guides/screenshots/guide-tv-add-m3u.webp)
+![Add a source form for an M3U playlist URL](/vivantia-novaIPTV/blog/guides/screenshots/guide-tv-add-m3u.webp)
 
 On Samsung, choosing **STALKER** without a home server shows a note that the portal needs one,
 and the form won't save it until you enter a backend URL. On LG the built-in service handles
 Stalker portals, so this note doesn't appear.
 
-![Stalker form on a TV without a home server](/iptvnator/blog/guides/screenshots/guide-tv-stalker-needs-server.webp)
+![Stalker form on a TV without a home server](/vivantia-novaIPTV/blog/guides/screenshots/guide-tv-stalker-needs-server.webp)
 
 ## 4. Watch
 
 Home fills with your movies, series and live channels.
 
-![TV Home with rails of posters](/iptvnator/blog/guides/screenshots/guide-tv-home.webp)
+![TV Home with rails of posters](/vivantia-novaIPTV/blog/guides/screenshots/guide-tv-home.webp)
 
 The app keeps the lists **on the TV**, even a large provider's, so Home, Movies, Series and Live TV
 open straight away next time. Lists older than six hours refresh in the background. The header
 shows when a list was last updated, and **Update now** refreshes it on the spot.
 
-![Movies grid with the last update time and Update now](/iptvnator/blog/guides/screenshots/guide-tv-movies-updated.webp)
+![Movies grid with the last update time and Update now](/vivantia-novaIPTV/blog/guides/screenshots/guide-tv-movies-updated.webp)
 
-![Live TV with a test channel](/iptvnator/blog/guides/screenshots/guide-tv-live.webp)
+![Live TV with a test channel](/vivantia-novaIPTV/blog/guides/screenshots/guide-tv-live.webp)
 
 ## Switching from a home server
 
 If you set the TV up with a home server before, open **Settings → Connection** and choose
 **Stop using home server**. The TV forgets the address and connects to your sources directly.
 
-![Settings → Connection on a TV without a home server](/iptvnator/blog/guides/screenshots/guide-tv-settings.webp)
+![Settings → Connection on a TV without a home server](/vivantia-novaIPTV/blog/guides/screenshots/guide-tv-settings.webp)
 
 ## When a home server still helps
 
@@ -127,8 +127,8 @@ If you set the TV up with a home server before, open **Settings → Connection**
 
 <LinkCards
   links={[
-    { label: 'Install IPTVnator on LG webOS', href: '/iptvnator/blog/lg-webos-install-guide/', hint: 'Developer Mode and pairing the TV with the webOS CLI.', icon: 'docs' },
-    { label: 'Share your library from your computer', href: '/iptvnator/blog/host-server-pairing-guide/', hint: 'A home server on the desktop app, with QR pairing.', icon: 'docs' },
-    { label: 'What is new in 0.26', href: '/iptvnator/blog/v0-26-release-notes/', hint: 'TV apps without a home server and the rest of the release.', icon: 'docs' },
+    { label: 'Install IPTVnator on LG webOS', href: '/vivantia-novaIPTV/blog/lg-webos-install-guide/', hint: 'Developer Mode and pairing the TV with the webOS CLI.', icon: 'docs' },
+    { label: 'Share your library from your computer', href: '/vivantia-novaIPTV/blog/host-server-pairing-guide/', hint: 'A home server on the desktop app, with QR pairing.', icon: 'docs' },
+    { label: 'What is new in 0.26', href: '/vivantia-novaIPTV/blog/v0-26-release-notes/', hint: 'TV apps without a home server and the rest of the release.', icon: 'docs' },
   ]}
 />

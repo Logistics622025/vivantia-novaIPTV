@@ -25,7 +25,7 @@ function release(version, bytes = Buffer.from('sample')) {
         published_at: '2026-01-01T00:00:00Z',
         assets: [
             {
-                name: `iptvnator-tv-webos-${version}.ipk`,
+                name: `vivantia-nova-tv-webos-${version}.ipk`,
                 state: 'uploaded',
                 digest:
                     'sha256:' +
@@ -80,7 +80,7 @@ function archive(root) {
 function nightly(run, bytes) {
     const result = release(`1.2.3-nightly.20260102.${run}`, bytes);
     result.prerelease = true;
-    result.assets[0].name = `com.iptvnator.tv.nightly_1.2.${run}_all.ipk`;
+    result.assets[0].name = `com.vivantianova.tv.nightly_1.2.${run}_all.ipk`;
     return result;
 }
 
@@ -97,10 +97,10 @@ test('Nightly skips legacy packages and picks the highest published numeric tag'
         release('1.3.0'),
     ]);
     assert.equal(selected.tvVersion, '1.2.10');
-    assert.equal(selected.appId, 'com.iptvnator.tv.nightly');
+    assert.equal(selected.appId, 'com.vivantianova.tv.nightly');
     assert.equal(
         selected.url,
-        'https://github.com/4gray/iptvnator-nightly/releases/download/v1.2.3-nightly.20260102.10/com.iptvnator.tv.nightly_1.2.10_all.ipk'
+        'https://github.com/Logistics622025/vivantia-novaIPTV/releases/download/v1.2.3-nightly.20260102.10/com.vivantianova.tv.nightly_1.2.10_all.ipk'
     );
     assert.throws(
         () => nightlyPackage([{ ...nightly(11), assets: [] }, nightly(9)]),
@@ -118,7 +118,7 @@ test(
         const output = join(root, 'webos');
         mkdirSync(output);
         writeFileSync(join(output, 'repo.json'), 'stable');
-        const id = 'com.iptvnator.tv.nightly';
+        const id = 'com.vivantianova.tv.nightly';
         const bytes = ipk(root, id, '1.2.10');
         const pkg = nightlyPackage([nightly(10, bytes)]);
         buildRepository(pkg, bytes, output);
@@ -130,7 +130,7 @@ test(
         assert.equal(manifest.ipkUrl, pkg.url);
         assert.equal(
             manifest.iconUri,
-            'https://4gray.github.io/iptvnator/webos/nightly/icon.png'
+            'https://logistics622025.github.io/vivantia-novaIPTV/webos/nightly/icon.png'
         );
         assert.equal(manifest.ipkHash.sha256, pkg.digest.slice(7));
         assert.equal(readFileSync(join(output, 'repo.json'), 'utf8'), 'stable');
@@ -148,7 +148,7 @@ test(
         const info = JSON.parse(readFileSync(path, 'utf8'));
         writeFileSync(
             path,
-            JSON.stringify({ ...info, id: 'com.iptvnator.tv.prototype' })
+            JSON.stringify({ ...info, id: 'com.vivantianova.tv' })
         );
         const stable = archive(root);
         assert.throws(
@@ -169,7 +169,7 @@ test(
     (t) => {
         const root = mkdtempSync(join(tmpdir(), 'webos-repo-'));
         t.after(() => rmSync(root, { recursive: true, force: true }));
-        const id = 'com.iptvnator.tv.prototype';
+        const id = 'com.vivantianova.tv';
         const output = join(root, 'webos');
         for (const [version, tv] of [
             ['0.26.0', '0.1.25'],
@@ -183,7 +183,7 @@ test(
             );
             assert.equal(paging.itemsTotal, 1);
             const [{ manifest, shortDescription }] = packages;
-            assert.equal(shortDescription, `IPTVnator TV · Stable v${version}`);
+            assert.equal(shortDescription, `Vivantia Nova TV · Stable v${version}`);
             assert.equal(manifest.id, id);
             assert.equal(manifest.title, 'Synthetic TV');
             assert.equal(manifest.version, tv);
@@ -191,11 +191,11 @@ test(
             assert.equal(manifest.ipkHash.sha256, pkg.digest.slice(7));
             assert.equal(
                 manifest.ipkUrl,
-                `https://github.com/4gray/iptvnator/releases/download/v${version}/${pkg.name}`
+                `https://github.com/Logistics622025/vivantia-novaIPTV/releases/download/v${version}/${pkg.name}`
             );
             assert.equal(
                 manifest.iconUri,
-                'https://4gray.github.io/iptvnator/webos/icon.png'
+                'https://logistics622025.github.io/vivantia-novaIPTV/webos/icon.png'
             );
             assert.equal(
                 readFileSync(join(output, 'icon.png'), 'utf8'),

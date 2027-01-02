@@ -8,7 +8,8 @@
     "description": "Vivantia Nova — cinema-grade IPTV player for M3U, Xtream Codes and Stalker portals.",
     "homepage": "https://github.com/Logistics622025/vivantia-novaIPTV",
     "author": {
-        "name": "Vivantia Nova"
+        "name": "Vivantia Nova",
+        "email": "support@vivantianova.example"
     },
     "keywords": [
         "angular",

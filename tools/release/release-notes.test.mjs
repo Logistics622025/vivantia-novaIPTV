@@ -497,11 +497,11 @@ describe('renderBlogScaffold', () => {
         assert.match(content, /## TODO headline \(playback\)/);
         assert.match(
             content,
-            /\/iptvnator\/blog\/v0-24\/screenshots\/up-next-rail-dark\.png/
+            /\/vivantia-novaIPTV\/blog\/v0-24\/screenshots\/up-next-rail-dark\.png/
         );
         assert.match(
             content,
-            /\/iptvnator\/blog\/v0-24\/screenshots\/up-next-rail-light\.png/
+            /\/vivantia-novaIPTV\/blog\/v0-24\/screenshots\/up-next-rail-light\.png/
         );
         assert.match(content, /<Alert type="info" title="About the screenshots">/);
         assert.match(content, /import BlogImageSlider from/);

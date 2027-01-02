@@ -261,7 +261,8 @@
             "AUTO_REFRESH_UPDATE_FAILED": "プレイリストの自動更新に失敗しました。{{total}} 件のプレイリストをいずれも更新できませんでした。",
             "XTREAM_STARTUP_REFRESH_FAILED": "起動時に一部の Xtream ソースを更新できませんでした。",
             "AUTO_REFRESH_UPDATE_SKIPPED": "プレイリストの自動更新：{{total}} 件中 {{updated}} 件を更新し、{{skipped}} 件をスキップしました（URL もファイルパスもありません）。",
-            "AUTO_REFRESH_ENABLED": "自動更新が有効です"
+            "AUTO_REFRESH_ENABLED": "自動更新が有効です",
+            "DEMO_HINT_DEV": "Dev build: add the synthetic demo source (Xtream http://localhost:3211, marketing/marketing) — see tools/demo/README.md."
         },
         "ADD_PLAYLIST": {
             "IMPORT_EPG": "プレイリストに指定された番組表をインポート",
@@ -2551,7 +2552,8 @@
             "HERO_SLIDE_POSITION": "{{index}} / {{count}}",
             "HERO_SHOW_SLIDE": "{{title}} を表示",
             "HERO_PAUSE": "スライドショーを一時停止",
-            "HERO_PLAY": "スライドショーを再生"
+            "HERO_PLAY": "スライドショーを再生",
+            "FOR_YOU_ON_DEVICE": "For You (on-device)"
         },
         "SHELL": {
             "RAIL_LABEL": "アプリのサイドバー",
@@ -2745,7 +2747,14 @@
             "RAIL_RADIO": "ラジオ",
             "MORE_ACTIONS": "その他の操作",
             "RAIL_EXPLORE": "探索",
-            "RAIL_SPORTS": "スポーツ"
+            "RAIL_SPORTS": "スポーツ",
+            "VOICE": {
+                "START": "Voice command",
+                "STOP": "Stop listening",
+                "LISTENING": "Listening… say a command, for example \"open favorites\"",
+                "UNSUPPORTED": "Voice commands are not supported in this browser",
+                "ERROR": "Voice command failed. Check microphone permission and try again."
+            }
         },
         "SOURCES": {
             "TITLE": "ソース",

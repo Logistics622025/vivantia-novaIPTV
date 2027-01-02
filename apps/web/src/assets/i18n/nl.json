@@ -261,7 +261,8 @@
             "AUTO_REFRESH_UPDATE_FAILED": "Automatisch vernieuwen van afspeellijsten mislukt. Geen van de {{total}} afspeellijsten kon worden bijgewerkt.",
             "XTREAM_STARTUP_REFRESH_FAILED": "Een of meer Xtream-bronnen konden bij het opstarten niet worden vernieuwd.",
             "AUTO_REFRESH_UPDATE_SKIPPED": "Automatisch vernieuwen van afspeellijsten: {{updated}} van {{total}} bijgewerkt, {{skipped}} overgeslagen (geen URL of bestandspad).",
-            "AUTO_REFRESH_ENABLED": "Automatisch vernieuwen ingeschakeld"
+            "AUTO_REFRESH_ENABLED": "Automatisch vernieuwen ingeschakeld",
+            "DEMO_HINT_DEV": "Dev build: add the synthetic demo source (Xtream http://localhost:3211, marketing/marketing) — see tools/demo/README.md."
         },
         "ADD_PLAYLIST": {
             "IMPORT_EPG": "De programmagids uit de afspeellijst importeren",
@@ -2551,7 +2552,8 @@
             "HERO_SLIDE_POSITION": "{{index}} van {{count}}",
             "HERO_SHOW_SLIDE": "{{title}} tonen",
             "HERO_PAUSE": "Diavoorstelling pauzeren",
-            "HERO_PLAY": "Diavoorstelling afspelen"
+            "HERO_PLAY": "Diavoorstelling afspelen",
+            "FOR_YOU_ON_DEVICE": "For You (on-device)"
         },
         "SHELL": {
             "RAIL_LABEL": "Zijbalk van de app",
@@ -2745,7 +2747,14 @@
             "RAIL_RADIO": "Radiozenders",
             "MORE_ACTIONS": "Meer acties",
             "RAIL_EXPLORE": "Verkennen",
-            "RAIL_SPORTS": "Sport"
+            "RAIL_SPORTS": "Sport",
+            "VOICE": {
+                "START": "Voice command",
+                "STOP": "Stop listening",
+                "LISTENING": "Listening… say a command, for example \"open favorites\"",
+                "UNSUPPORTED": "Voice commands are not supported in this browser",
+                "ERROR": "Voice command failed. Check microphone permission and try again."
+            }
         },
         "SOURCES": {
             "TITLE": "Bronnen",

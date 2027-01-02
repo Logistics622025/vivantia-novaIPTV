@@ -261,7 +261,8 @@
             "AUTO_REFRESH_UPDATE_FAILED": "Не удалось выполнить автообновление плейлистов. Ни один из {{total}} плейлистов не был обновлён.",
             "XTREAM_STARTUP_REFRESH_FAILED": "Не удалось обновить один или несколько источников Xtream при запуске.",
             "AUTO_REFRESH_UPDATE_SKIPPED": "Автообновление плейлистов: обновлено {{updated}} из {{total}}, пропущено {{skipped}} (нет URL или пути к файлу).",
-            "AUTO_REFRESH_ENABLED": "Автообновление включено"
+            "AUTO_REFRESH_ENABLED": "Автообновление включено",
+            "DEMO_HINT_DEV": "Dev build: add the synthetic demo source (Xtream http://localhost:3211, marketing/marketing) — see tools/demo/README.md."
         },
         "ADD_PLAYLIST": {
             "IMPORT_EPG": "Загружать программу передач, указанную в плейлисте",
@@ -2551,7 +2552,8 @@
             "HERO_SLIDE_POSITION": "{{index}} из {{count}}",
             "HERO_SHOW_SLIDE": "Показать {{title}}",
             "HERO_PAUSE": "Приостановить показ",
-            "HERO_PLAY": "Возобновить показ"
+            "HERO_PLAY": "Возобновить показ",
+            "FOR_YOU_ON_DEVICE": "For You (on-device)"
         },
         "SHELL": {
             "RAIL_LABEL": "Боковая панель приложения",
@@ -2745,7 +2747,14 @@
             "RAIL_RADIO": "Радио",
             "MORE_ACTIONS": "Ещё действия",
             "RAIL_EXPLORE": "Исследовать",
-            "RAIL_SPORTS": "Спорт"
+            "RAIL_SPORTS": "Спорт",
+            "VOICE": {
+                "START": "Voice command",
+                "STOP": "Stop listening",
+                "LISTENING": "Listening… say a command, for example \"open favorites\"",
+                "UNSUPPORTED": "Voice commands are not supported in this browser",
+                "ERROR": "Voice command failed. Check microphone permission and try again."
+            }
         },
         "SOURCES": {
             "TITLE": "Источники",

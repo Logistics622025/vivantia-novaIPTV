@@ -68,7 +68,7 @@ test('isolated Flatpak preserves the Electron ELF for Zypak', async (t) => {
 test('resolves normalized string and Target-like launcher layouts', () => {
     assert.deepEqual(resolveLinuxLauncherLayout([' FlatPak ']), {
         targetNames: ['flatpak'],
-        electronBinaryName: 'iptvnator',
+        electronBinaryName: 'vivantia-nova',
         wrapperRequired: false,
     });
     assert.deepEqual(

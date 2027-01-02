@@ -151,8 +151,8 @@
             "VALUE_PROP_LIVE": "Live TV with EPG",
             "VALUE_PROP_MULTISOURCE": "Multi-source library",
             "VALUE_PROP_OFFLINE": "Offline downloads",
-            "DASHBOARD_WELCOME_TAGLINE": "Your IPTV library, in one place.",
-            "DASHBOARD_WELCOME_DESCRIPTION": "Connect M3U playlists, Xtream accounts or Stalker portals, then enjoy live TV, movies and series on every screen.",
+            "DASHBOARD_WELCOME_TAGLINE": "Your playlists, beautifully.",
+            "DASHBOARD_WELCOME_DESCRIPTION": "Vivantia Nova is a player for the sources you already have. Connect your M3U playlist, Xtream account or Stalker portal, then enjoy live TV, movies and series on every screen.",
             "SOURCES_WELCOME_TITLE": "Add your first source",
             "SOURCES_WELCOME_PLATE": "No sources yet",
             "PASTE_LABEL": "Paste one or more links, or your provider's message",
@@ -162,7 +162,7 @@
             "PASTE_FOUND_SEVERAL": "Recognized: {{type}} and more; you pick one next",
             "PASTE_NOT_FOUND": "Nothing recognized yet. Continue opens the form to fill in by hand.",
             "PASTE_OR_TYPE": "Or choose a source type",
-            "SOURCES_WELCOME_BODY": "Pick a source type below to get started.",
+            "SOURCES_WELCOME_BODY": "Add your own M3U, Xtream or Stalker source to get started — Vivantia Nova provides no channels or subscriptions.",
             "SOURCE_M3U_NEEDS": "Local file or URL pointing to an M3U/M3U8 playlist.",
             "SOURCE_M3U_ADD": "Add M3U",
             "SOURCE_XTREAM_NEEDS": "Username, password and server URL from your provider.",
@@ -261,7 +261,8 @@
             "AUTO_REFRESH_UPDATE_FAILED": "Playlist auto-refresh failed. None of the {{total}} playlists could be updated.",
             "XTREAM_STARTUP_REFRESH_FAILED": "Couldn’t refresh one or more Xtream sources on startup.",
             "AUTO_REFRESH_UPDATE_SKIPPED": "Playlist auto-refresh: {{updated}} of {{total}} playlists updated, {{skipped}} skipped (no URL or file path).",
-            "AUTO_REFRESH_ENABLED": "Auto-refresh enabled"
+            "AUTO_REFRESH_ENABLED": "Auto-refresh enabled",
+            "DEMO_HINT_DEV": "Dev build: add the synthetic demo source (Xtream http://localhost:3211, marketing/marketing) — see tools/demo/README.md."
         },
         "ADD_PLAYLIST": {
             "IMPORT_EPG": "Import the programme guide specified in the playlist",
@@ -2590,7 +2591,7 @@
             "VOICE": {
                 "START": "Voice command",
                 "STOP": "Stop listening",
-                "LISTENING": "Listening\u2026 say a command, for example \"open favorites\"",
+                "LISTENING": "Listening… say a command, for example \"open favorites\"",
                 "UNSUPPORTED": "Voice commands are not supported in this browser",
                 "ERROR": "Voice command failed. Check microphone permission and try again."
             },

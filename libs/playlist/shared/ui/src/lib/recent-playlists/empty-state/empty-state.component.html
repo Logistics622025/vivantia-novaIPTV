@@ -44,6 +44,11 @@
     "
     [headingLevel]="type() === 'welcome-dashboard' ? 2 : 1"
 >
+    @if (showDemoHint) {
+        <p class="welcome__demo-hint">
+            {{ 'HOME.PLAYLISTS.DEMO_HINT_DEV' | translate }}
+        </p>
+    }
     @if (connectLibraryAvailable) {
         <p class="welcome__local-hint">
             {{ 'HOME.PLAYLISTS.LOCAL_SOURCE_ALTERNATIVE' | translate }}

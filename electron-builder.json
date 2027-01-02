@@ -98,6 +98,7 @@
     },
     "linux": {
         "category": "AudioVideo;Video",
+        "maintainer": "Vivantia Nova <support@vivantianova.example>",
         "executableName": "vivantia-nova",
         "executableArgs": ["--ozone-platform=x11"],
         "target": [

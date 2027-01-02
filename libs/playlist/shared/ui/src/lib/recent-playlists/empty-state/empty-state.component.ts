@@ -1,6 +1,7 @@
 import {
     Component,
     input,
+    isDevMode,
     output,
     ChangeDetectionStrategy,
 } from '@angular/core';
@@ -106,6 +107,8 @@ export class EmptyStateComponent {
     /** Text pasted into the welcome field, for the add-source dialog. */
     readonly pasteSubmitted = output<string>();
 
+    /** Synthetic demo-source hint, development builds only. */
+    readonly showDemoHint = isDevMode();
     readonly sourceCards = SOURCE_CARDS;
     readonly typesLabelId = `welcome-types-${nextId++}`;
 

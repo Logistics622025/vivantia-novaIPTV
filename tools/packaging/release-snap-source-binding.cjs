@@ -1179,7 +1179,7 @@ function inspectSnapPayload(
         }
         const staticErrors = validatePackaged(resourcesDirectory, {
             artifactFormat: 'snap',
-            executableName: 'iptvnator',
+            executableName: 'vivantia-nova',
             foreignArch: architecture !== 'x64',
             hostPlatform: 'linux',
             platform: 'linux',

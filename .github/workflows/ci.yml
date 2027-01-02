@@ -1047,6 +1047,24 @@ jobs:
                       coverage/**/junit.xml
                   retention-days: 14
 
+            # Codecov uploads need this repository's own token: without the
+            # CODECOV_TOKEN secret the upload is rejected ("Token required -
+            # not valid tokenless upload") and fail_ci_if_error would fail
+            # the whole unit gate. Skip Codecov (the coverage artifact above
+            # is still uploaded) until the secret is configured.
+            - name: Check for a Codecov token
+              id: codecov-token
+              if: ${{ !cancelled() && steps.unit-coverage.outcome == 'success' }}
+              env:
+                  CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+              run: |
+                  if [ -n "${CODECOV_TOKEN}" ]; then
+                      echo "present=true" >> "${GITHUB_OUTPUT}"
+                  else
+                      echo "present=false" >> "${GITHUB_OUTPUT}"
+                      echo "No CODECOV_TOKEN secret; skipping Codecov upload."
+                  fi
+
             # Skipped and still queued master commits have no coverage report.
             # Without a base Codecov passes the project check unseen, so name
             # the newest master commit under this branch that has one. Forks and
@@ -1056,6 +1074,7 @@ jobs:
               if: >-
                   ${{ !cancelled() &&
                       steps.unit-coverage.outcome == 'success' &&
+                      steps.codecov-token.outputs.present == 'true' &&
                       github.event_name == 'pull_request' &&
                       github.event.pull_request.head.repo.full_name == github.repository &&
                       github.event.pull_request.user.login != 'dependabot[bot]' }}
@@ -1073,7 +1092,7 @@ jobs:
                   token: ${{ secrets.CODECOV_TOKEN }}
 
             - name: Upload unit coverage to Codecov
-              if: ${{ !cancelled() && steps.unit-coverage.outcome == 'success' }}
+              if: ${{ !cancelled() && steps.unit-coverage.outcome == 'success' && steps.codecov-token.outputs.present == 'true' }}
               uses: codecov/codecov-action@v7
               with:
                   files: ./coverage/merged/lcov.info,./coverage/merged/cobertura-coverage.xml

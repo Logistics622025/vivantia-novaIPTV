@@ -1,0 +1,71 @@
+#EXTM3U x-tvg-url="vivantia-nova-demo-epg.xml"
+# Vivantia Nova synthetic demo playlist — invented titles only.
+# For screenshots/dev/store review. Never bundle as a default source.
+#EXTINF:-1 tvg-id="demo-cinema" tvg-name="Demo Cinema" tvg-logo="https://demo.example.test/vivantia-nova/posters/demo-cinema.svg" group-title="Demo Live",Demo Cinema
+https://demo.example.test/vivantia-nova/streams/demo-cinema.m3u8
+#EXTINF:-1 tvg-id="demo-drama" tvg-name="Demo Drama" tvg-logo="https://demo.example.test/vivantia-nova/posters/demo-drama.svg" group-title="Demo Live",Demo Drama
+https://demo.example.test/vivantia-nova/streams/demo-drama.m3u8
+#EXTINF:-1 tvg-id="demo-documentary" tvg-name="Demo Documentary" tvg-logo="https://demo.example.test/vivantia-nova/posters/demo-documentary.svg" group-title="Demo Live",Demo Documentary
+https://demo.example.test/vivantia-nova/streams/demo-documentary.m3u8
+#EXTINF:-1 tvg-id="demo-music" tvg-name="Demo Music" tvg-logo="https://demo.example.test/vivantia-nova/posters/demo-music.svg" group-title="Demo Live",Demo Music
+https://demo.example.test/vivantia-nova/streams/demo-music.m3u8
+#EXTINF:-1 tvg-id="demo-sport" tvg-name="Demo Sport" tvg-logo="https://demo.example.test/vivantia-nova/posters/demo-sport.svg" group-title="Demo Live",Demo Sport
+https://demo.example.test/vivantia-nova/streams/demo-sport.m3u8
+#EXTINF:-1 tvg-id="demo-news" tvg-name="Demo Newsroom" tvg-logo="https://demo.example.test/vivantia-nova/posters/demo-news.svg" group-title="Demo Live",Demo Newsroom
+https://demo.example.test/vivantia-nova/streams/demo-news.m3u8
+#EXTINF:-1 tvg-id="demo-family" tvg-name="Demo Family" tvg-logo="https://demo.example.test/vivantia-nova/posters/demo-family.svg" group-title="Demo Live",Demo Family
+https://demo.example.test/vivantia-nova/streams/demo-family.m3u8
+#EXTINF:-1 tvg-id="demo-classics" tvg-name="Demo Classics" tvg-logo="https://demo.example.test/vivantia-nova/posters/demo-classics.svg" group-title="Demo Live",Demo Classics
+https://demo.example.test/vivantia-nova/streams/demo-classics.m3u8
+#EXTINF:-1 tvg-id="movie-the-gilded-hour" tvg-name="The Gilded Hour" tvg-logo="https://demo.example.test/vivantia-nova/posters/the-gilded-hour.svg" group-title="Demo Movies",The Gilded Hour
+https://demo.example.test/vivantia-nova/streams/movie-the-gilded-hour.mp4
+#EXTINF:-1 tvg-id="movie-midnight-meridian" tvg-name="Midnight Meridian" tvg-logo="https://demo.example.test/vivantia-nova/posters/midnight-meridian.svg" group-title="Demo Movies",Midnight Meridian
+https://demo.example.test/vivantia-nova/streams/movie-midnight-meridian.mp4
+#EXTINF:-1 tvg-id="movie-a-city-of-lanterns" tvg-name="A City of Lanterns" tvg-logo="https://demo.example.test/vivantia-nova/posters/a-city-of-lanterns.svg" group-title="Demo Movies",A City of Lanterns
+https://demo.example.test/vivantia-nova/streams/movie-a-city-of-lanterns.mp4
+#EXTINF:-1 tvg-id="movie-the-last-cartographer" tvg-name="The Last Cartographer" tvg-logo="https://demo.example.test/vivantia-nova/posters/the-last-cartographer.svg" group-title="Demo Movies",The Last Cartographer
+https://demo.example.test/vivantia-nova/streams/movie-the-last-cartographer.mp4
+#EXTINF:-1 tvg-id="movie-velvet-static" tvg-name="Velvet Static" tvg-logo="https://demo.example.test/vivantia-nova/posters/velvet-static.svg" group-title="Demo Movies",Velvet Static
+https://demo.example.test/vivantia-nova/streams/movie-velvet-static.mp4
+#EXTINF:-1 tvg-id="movie-harbour-lights" tvg-name="Harbour Lights" tvg-logo="https://demo.example.test/vivantia-nova/posters/harbour-lights.svg" group-title="Demo Movies",Harbour Lights
+https://demo.example.test/vivantia-nova/streams/movie-harbour-lights.mp4
+#EXTINF:-1 tvg-id="movie-the-ninth-reel" tvg-name="The Ninth Reel" tvg-logo="https://demo.example.test/vivantia-nova/posters/the-ninth-reel.svg" group-title="Demo Movies",The Ninth Reel
+https://demo.example.test/vivantia-nova/streams/movie-the-ninth-reel.mp4
+#EXTINF:-1 tvg-id="movie-paper-moons" tvg-name="Paper Moons" tvg-logo="https://demo.example.test/vivantia-nova/posters/paper-moons.svg" group-title="Demo Movies",Paper Moons
+https://demo.example.test/vivantia-nova/streams/movie-paper-moons.mp4
+#EXTINF:-1 tvg-id="series-the-observatory" tvg-name="The Observatory S01E01" tvg-logo="https://demo.example.test/vivantia-nova/posters/the-observatory.svg" group-title="Demo Series",The Observatory S01E01
+https://demo.example.test/vivantia-nova/streams/series-the-observatory-s01e01.mp4
+#EXTINF:-1 tvg-id="series-the-observatory" tvg-name="The Observatory S01E02" tvg-logo="https://demo.example.test/vivantia-nova/posters/the-observatory.svg" group-title="Demo Series",The Observatory S01E02
+https://demo.example.test/vivantia-nova/streams/series-the-observatory-s01e02.mp4
+#EXTINF:-1 tvg-id="series-the-observatory" tvg-name="The Observatory S01E03" tvg-logo="https://demo.example.test/vivantia-nova/posters/the-observatory.svg" group-title="Demo Series",The Observatory S01E03
+https://demo.example.test/vivantia-nova/streams/series-the-observatory-s01e03.mp4
+#EXTINF:-1 tvg-id="series-the-observatory" tvg-name="The Observatory S01E04" tvg-logo="https://demo.example.test/vivantia-nova/posters/the-observatory.svg" group-title="Demo Series",The Observatory S01E04
+https://demo.example.test/vivantia-nova/streams/series-the-observatory-s01e04.mp4
+#EXTINF:-1 tvg-id="series-the-observatory" tvg-name="The Observatory S01E05" tvg-logo="https://demo.example.test/vivantia-nova/posters/the-observatory.svg" group-title="Demo Series",The Observatory S01E05
+https://demo.example.test/vivantia-nova/streams/series-the-observatory-s01e05.mp4
+#EXTINF:-1 tvg-id="series-the-observatory" tvg-name="The Observatory S01E06" tvg-logo="https://demo.example.test/vivantia-nova/posters/the-observatory.svg" group-title="Demo Series",The Observatory S01E06
+https://demo.example.test/vivantia-nova/streams/series-the-observatory-s01e06.mp4
+#EXTINF:-1 tvg-id="series-cedar-and-smoke" tvg-name="Cedar & Smoke S01E01" tvg-logo="https://demo.example.test/vivantia-nova/posters/cedar-and-smoke.svg" group-title="Demo Series",Cedar & Smoke S01E01
+https://demo.example.test/vivantia-nova/streams/series-cedar-and-smoke-s01e01.mp4
+#EXTINF:-1 tvg-id="series-cedar-and-smoke" tvg-name="Cedar & Smoke S01E02" tvg-logo="https://demo.example.test/vivantia-nova/posters/cedar-and-smoke.svg" group-title="Demo Series",Cedar & Smoke S01E02
+https://demo.example.test/vivantia-nova/streams/series-cedar-and-smoke-s01e02.mp4
+#EXTINF:-1 tvg-id="series-cedar-and-smoke" tvg-name="Cedar & Smoke S01E03" tvg-logo="https://demo.example.test/vivantia-nova/posters/cedar-and-smoke.svg" group-title="Demo Series",Cedar & Smoke S01E03
+https://demo.example.test/vivantia-nova/streams/series-cedar-and-smoke-s01e03.mp4
+#EXTINF:-1 tvg-id="series-cedar-and-smoke" tvg-name="Cedar & Smoke S01E04" tvg-logo="https://demo.example.test/vivantia-nova/posters/cedar-and-smoke.svg" group-title="Demo Series",Cedar & Smoke S01E04
+https://demo.example.test/vivantia-nova/streams/series-cedar-and-smoke-s01e04.mp4
+#EXTINF:-1 tvg-id="series-cedar-and-smoke" tvg-name="Cedar & Smoke S01E05" tvg-logo="https://demo.example.test/vivantia-nova/posters/cedar-and-smoke.svg" group-title="Demo Series",Cedar & Smoke S01E05
+https://demo.example.test/vivantia-nova/streams/series-cedar-and-smoke-s01e05.mp4
+#EXTINF:-1 tvg-id="series-cedar-and-smoke" tvg-name="Cedar & Smoke S01E06" tvg-logo="https://demo.example.test/vivantia-nova/posters/cedar-and-smoke.svg" group-title="Demo Series",Cedar & Smoke S01E06
+https://demo.example.test/vivantia-nova/streams/series-cedar-and-smoke-s01e06.mp4
+#EXTINF:-1 tvg-id="series-night-train-north" tvg-name="Night Train North S01E01" tvg-logo="https://demo.example.test/vivantia-nova/posters/night-train-north.svg" group-title="Demo Series",Night Train North S01E01
+https://demo.example.test/vivantia-nova/streams/series-night-train-north-s01e01.mp4
+#EXTINF:-1 tvg-id="series-night-train-north" tvg-name="Night Train North S01E02" tvg-logo="https://demo.example.test/vivantia-nova/posters/night-train-north.svg" group-title="Demo Series",Night Train North S01E02
+https://demo.example.test/vivantia-nova/streams/series-night-train-north-s01e02.mp4
+#EXTINF:-1 tvg-id="series-night-train-north" tvg-name="Night Train North S01E03" tvg-logo="https://demo.example.test/vivantia-nova/posters/night-train-north.svg" group-title="Demo Series",Night Train North S01E03
+https://demo.example.test/vivantia-nova/streams/series-night-train-north-s01e03.mp4
+#EXTINF:-1 tvg-id="series-night-train-north" tvg-name="Night Train North S01E04" tvg-logo="https://demo.example.test/vivantia-nova/posters/night-train-north.svg" group-title="Demo Series",Night Train North S01E04
+https://demo.example.test/vivantia-nova/streams/series-night-train-north-s01e04.mp4
+#EXTINF:-1 tvg-id="series-night-train-north" tvg-name="Night Train North S01E05" tvg-logo="https://demo.example.test/vivantia-nova/posters/night-train-north.svg" group-title="Demo Series",Night Train North S01E05
+https://demo.example.test/vivantia-nova/streams/series-night-train-north-s01e05.mp4
+#EXTINF:-1 tvg-id="series-night-train-north" tvg-name="Night Train North S01E06" tvg-logo="https://demo.example.test/vivantia-nova/posters/night-train-north.svg" group-title="Demo Series",Night Train North S01E06
+https://demo.example.test/vivantia-nova/streams/series-night-train-north-s01e06.mp4

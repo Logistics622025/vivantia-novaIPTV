@@ -9,7 +9,7 @@ colors:
   selection-gold-light: "#a9782e"
   selection-text-light: "#7a4a00"
   on-selection-light: "#fff3d6"
-  focus-ring-light: "#a9782e"
+  focus-ring-light: "#8a5f1d"
   shell-graphite: "#05070d"
   rail-graphite: "#0a0e1a"
   content-graphite: "#0e1424"

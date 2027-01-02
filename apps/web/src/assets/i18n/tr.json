@@ -261,7 +261,8 @@
             "AUTO_REFRESH_UPDATE_FAILED": "Oynatma listelerinin otomatik yenilenmesi başarısız oldu. {{total}} oynatma listesinin hiçbiri güncellenemedi.",
             "XTREAM_STARTUP_REFRESH_FAILED": "Başlangıçta bir veya daha fazla Xtream kaynağı yenilenemedi.",
             "AUTO_REFRESH_UPDATE_SKIPPED": "Oynatma listesi otomatik yenileme: {{total}} listeden {{updated}} tanesi güncellendi, {{skipped}} tanesi atlandı (URL veya dosya yolu yok).",
-            "AUTO_REFRESH_ENABLED": "Otomatik yenileme etkin"
+            "AUTO_REFRESH_ENABLED": "Otomatik yenileme etkin",
+            "DEMO_HINT_DEV": "Dev build: add the synthetic demo source (Xtream http://localhost:3211, marketing/marketing) — see tools/demo/README.md."
         },
         "ADD_PLAYLIST": {
             "IMPORT_EPG": "Oynatma listesinde belirtilen program rehberini içe aktar",
@@ -2551,7 +2552,8 @@
             "HERO_SLIDE_POSITION": "{{index}} / {{count}}",
             "HERO_SHOW_SLIDE": "{{title}} göster",
             "HERO_PAUSE": "Slayt gösterisini duraklat",
-            "HERO_PLAY": "Slayt gösterisini oynat"
+            "HERO_PLAY": "Slayt gösterisini oynat",
+            "FOR_YOU_ON_DEVICE": "For You (on-device)"
         },
         "SHELL": {
             "RAIL_LABEL": "Uygulama kenar çubuğu",
@@ -2745,7 +2747,14 @@
             "RAIL_RADIO": "Canlı radyo",
             "MORE_ACTIONS": "Diğer işlemler",
             "RAIL_EXPLORE": "Keşfet",
-            "RAIL_SPORTS": "Spor"
+            "RAIL_SPORTS": "Spor",
+            "VOICE": {
+                "START": "Voice command",
+                "STOP": "Stop listening",
+                "LISTENING": "Listening… say a command, for example \"open favorites\"",
+                "UNSUPPORTED": "Voice commands are not supported in this browser",
+                "ERROR": "Voice command failed. Check microphone permission and try again."
+            }
         },
         "SOURCES": {
             "TITLE": "Kaynaklar",

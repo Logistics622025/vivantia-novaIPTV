@@ -1234,7 +1234,7 @@ test('hashes the final source archive bytes and reads the exact packaged Snap bi
     const electronHeader = Buffer.alloc(20);
     electronHeader.set([0x7f, 0x45, 0x4c, 0x46, 2, 1]);
     electronHeader.writeUInt16LE(62, 18);
-    fs.writeFileSync(path.join(appRoot, 'iptvnator.bin'), electronHeader);
+    fs.writeFileSync(path.join(appRoot, 'vivantia-nova.bin'), electronHeader);
     const packagedSourceRuntime = {
         ...sourceRuntime,
         origin: 'vendored-lgpl-source-build',
@@ -1253,12 +1253,12 @@ test('hashes the final source archive bytes and reads the exact packaged Snap bi
     const snapYamlPath = path.join(snapSourceRoot, 'meta', 'snap.yaml');
     fs.mkdirSync(path.dirname(snapYamlPath), { recursive: true });
     const validSnapYaml = [
-        'name: iptvnator',
+        'name: vivantia-nova',
         'base: core22',
         'confinement: strict',
         'apps:',
-        '  iptvnator:',
-        '    command: iptvnator',
+        '  vivantia-nova:',
+        '    command: vivantia-nova',
         '    environment:',
         '      SNAP_DESKTOP_RUNTIME: $SNAP/gnome-platform',
         '    plugs:',
@@ -1379,7 +1379,7 @@ test('hashes the final source archive bytes and reads the exact packaged Snap bi
     );
     assert.deepEqual(staticValidationCalls[0].options, {
         artifactFormat: 'snap',
-        executableName: 'iptvnator',
+        executableName: 'vivantia-nova',
         foreignArch: false,
         hostPlatform: 'linux',
         platform: 'linux',

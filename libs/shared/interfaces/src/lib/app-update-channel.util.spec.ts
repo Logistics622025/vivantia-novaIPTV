@@ -23,18 +23,18 @@ describe('app update channel util', () => {
     it('maps each channel to its repository and pages', () => {
         expect(appUpdateRepository('stable')).toEqual({
             owner: 'Logistics622025',
-            repo: 'iptvnator',
+            repo: 'vivantia-novaIPTV',
         });
         expect(appUpdateRepository('nightly')).toEqual({
             owner: 'Logistics622025',
-            repo: 'iptvnator-nightly',
+            repo: 'vivantia-novaIPTV',
         });
         // /releases/latest never resolves to a prerelease.
         expect(appUpdateReleasesPageUrl('stable')).toBe(
             'https://github.com/Logistics622025/vivantia-novaIPTV/releases/latest'
         );
         expect(appUpdateReleasesPageUrl('nightly')).toBe(
-            'https://github.com/Logistics622025/vivantia-novaIPTV-nightly/releases'
+            'https://github.com/Logistics622025/vivantia-novaIPTV/releases'
         );
         expect(appUpdateReleasesApiUrl('nightly')).toBe(
             'https://api.github.com/repos/Logistics622025/vivantia-novaIPTV/releases'
@@ -43,7 +43,7 @@ describe('app update channel util', () => {
             'https://github.com/Logistics622025/vivantia-novaIPTV/releases'
         );
         expect(appUpdateReleasesListUrl('nightly')).toBe(
-            'https://github.com/Logistics622025/vivantia-novaIPTV-nightly/releases'
+            'https://github.com/Logistics622025/vivantia-novaIPTV/releases'
         );
     });
 

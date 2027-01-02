@@ -79,7 +79,7 @@ const STOP_WORDS = new Set([
     'لا',
 ]);
 
-export function normalizeRecommendationTitle(title: string): string {
+function normalizeRecommendationTitle(title: string): string {
     return title
         .toLowerCase()
         .normalize('NFKD')
@@ -115,6 +115,72 @@ function groupKeys(item: {
     return keys;
 }
 
+interface SeedAffinity {
+    readonly group: ReadonlyMap<string, number>;
+    readonly token: ReadonlyMap<string, number>;
+    readonly type: ReadonlyMap<string, number>;
+    readonly seedTitles: ReadonlySet<string>;
+}
+
+function addWeight(map: Map<string, number>, key: string, weight: number): void {
+    map.set(key, (map.get(key) ?? 0) + weight);
+}
+
+function buildSeedAffinity(seeds: readonly OnDeviceSeed[]): SeedAffinity {
+    const group = new Map<string, number>();
+    const token = new Map<string, number>();
+    const type = new Map<string, number>();
+    const seedTitles = new Set<string>();
+    for (const seed of seeds) {
+        seedTitles.add(
+            `${seed.type}:${normalizeRecommendationTitle(seed.title)}`
+        );
+        addWeight(type, seed.type, seed.weight);
+        for (const key of groupKeys(seed)) {
+            addWeight(group, key, seed.weight);
+        }
+        for (const word of new Set(titleTokens(seed.title))) {
+            addWeight(token, word, seed.weight);
+        }
+    }
+    return { group, token, type, seedTitles };
+}
+
+function affinityScore(
+    keys: Iterable<string>,
+    affinity: ReadonlyMap<string, number>
+): number {
+    let score = 0;
+    for (const key of keys) {
+        score += affinity.get(key) ?? 0;
+    }
+    return score;
+}
+
+function scoreCandidate<T extends OnDeviceCandidate>(
+    candidate: T,
+    affinity: SeedAffinity
+): OnDeviceRecommendation<T> | null {
+    const groupScore = affinityScore(groupKeys(candidate), affinity.group);
+    const tokenScore = affinityScore(
+        new Set(titleTokens(candidate.title)),
+        affinity.token
+    );
+    if (groupScore === 0 && tokenScore === 0) {
+        return null;
+    }
+    const typeScore = Math.min(affinity.type.get(candidate.type) ?? 0, 6);
+    const reasons: ('group' | 'title' | 'type')[] = [];
+    if (groupScore > 0) reasons.push('group');
+    if (tokenScore > 0) reasons.push('title');
+    if (typeScore > 0) reasons.push('type');
+    return {
+        item: candidate,
+        score: groupScore * 4 + tokenScore * 2 + typeScore,
+        reasons,
+    };
+}
+
 export function rankOnDeviceRecommendations<T extends OnDeviceCandidate>(
     seeds: readonly OnDeviceSeed[],
     candidates: readonly T[],
@@ -129,55 +195,23 @@ export function rankOnDeviceRecommendations<T extends OnDeviceCandidate>(
         return [];
     }
 
-    const groupAffinity = new Map<string, number>();
-    const tokenAffinity = new Map<string, number>();
-    const typeAffinity = new Map<string, number>();
-    const seedTitles = new Set<string>();
-    for (const seed of seeds) {
-        seedTitles.add(
-            `${seed.type}:${normalizeRecommendationTitle(seed.title)}`
-        );
-        typeAffinity.set(
-            seed.type,
-            (typeAffinity.get(seed.type) ?? 0) + seed.weight
-        );
-        for (const key of groupKeys(seed)) {
-            groupAffinity.set(key, (groupAffinity.get(key) ?? 0) + seed.weight);
-        }
-        for (const token of new Set(titleTokens(seed.title))) {
-            tokenAffinity.set(
-                token,
-                (tokenAffinity.get(token) ?? 0) + seed.weight
-            );
-        }
-    }
-
+    const affinity = buildSeedAffinity(seeds);
     const bestByTitle = new Map<string, OnDeviceRecommendation<T>>();
     for (const candidate of candidates) {
         const titleKey = `${candidate.type}:${normalizeRecommendationTitle(candidate.title)}`;
-        if (seedTitles.has(titleKey) || options.excludeTitles?.has(titleKey)) {
+        if (
+            affinity.seedTitles.has(titleKey) ||
+            options.excludeTitles?.has(titleKey)
+        ) {
             continue;
         }
-        let groupScore = 0;
-        for (const key of groupKeys(candidate)) {
-            groupScore += groupAffinity.get(key) ?? 0;
-        }
-        let tokenScore = 0;
-        for (const token of new Set(titleTokens(candidate.title))) {
-            tokenScore += tokenAffinity.get(token) ?? 0;
-        }
-        if (groupScore === 0 && tokenScore === 0) {
+        const scored = scoreCandidate(candidate, affinity);
+        if (!scored) {
             continue;
         }
-        const typeScore = Math.min(typeAffinity.get(candidate.type) ?? 0, 6);
-        const score = groupScore * 4 + tokenScore * 2 + typeScore;
-        const reasons: ('group' | 'title' | 'type')[] = [];
-        if (groupScore > 0) reasons.push('group');
-        if (tokenScore > 0) reasons.push('title');
-        if (typeScore > 0) reasons.push('type');
         const existing = bestByTitle.get(titleKey);
-        if (!existing || score > existing.score) {
-            bestByTitle.set(titleKey, { item: candidate, score, reasons });
+        if (!existing || scored.score > existing.score) {
+            bestByTitle.set(titleKey, scored);
         }
     }
 
